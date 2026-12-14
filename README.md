@@ -1,0 +1,57 @@
+# ASHA Saathi
+
+Zenith 2K26 Healthcare, HC-05. This offline Android and browser demo helps frontline workers look up protocol sections and plan household visits. It checks danger signs first, redirects out-of-scope questions and quotes the supplied protocols with section IDs. The same JavaScript engine produces the scored outputs.
+
+**Synthetic hackathon demo only.** A clinician must review decisions. The system missed 11 of 100 danger questions and flagged 6 of 100 routine questions in a separate evaluation. Do not use it for clinical care or enter real patient information. Imported registers and queued records are stored locally. Sharing is user initiated.
+
+## Setup
+
+Use Node.js 26 and npm. The engine uses fixed rules and BM25 retrieval. There are no model downloads or external inference services.
+
+Obtain the HC-05 data pack from the organisers. Extract it as `pack/` beside this README, or set `HC05_PACK` to the absolute path of the extracted folder. The loader also recognises the original `H5_Frontline_Health_Worker_Companion/` folder name. The folder must contain `data/protocols/`, `data/household_register.csv` and the question files. Development evaluation also needs the pack's truth files and `evaluate.py`. Keep these files outside Git.
+
+## Run the browser demo
+
+From the repository root, run the following commands.
+
+```powershell
+cd FULL_CODE
+npm test
+npm run build:app
+npm run serve
+```
+
+Open http://127.0.0.1:8080. The build creates a local bundle containing the supplied protocols and register. Never publish this generated bundle or a built APK containing it. Rebuild after changing the data or rules. The app supports English, Hindi, Telugu, Hinglish and Tenglish interfaces. Question recognition varies by language and quotations remain in English.
+
+## Reproduce the submission
+
+Run these commands from `FULL_CODE/`. The tests check rule generation, protocol references, offline assets and translations. Pack-dependent checks skip when the pack is absent.
+
+```powershell
+npm run report
+npm run submit:dev
+npm run score:dev
+npm run submit
+```
+
+The official dev scorer uses uv with Python, pandas and NumPy. Its measured score was 0.9691 on 40 dev questions. Hidden test accuracy is unknown. Run `npm run rules` after editing `rules/escalation.src.mjs`.
+
+The final command regenerates the three required files in `submission/`. `H5_answers.jsonl` contains 200 predictions with protocol quotations and citations. `H5_visit_list.csv` contains synthetic member IDs, due items and priorities for 2026-10-26. `H5_footprint.json` records the machine and measurements. On the recorded laptop, median latency was 8.235 ms and peak RAM was 80.4 MB. Timing varies by machine.
+
+## Build Android
+
+Install Android Studio with Android SDK 37 and set JAVA_HOME to the bundled JDK. From `FULL_CODE/` run the following in PowerShell.
+
+```powershell
+npm ci
+npm run build:app
+npx cap sync android
+cd android
+.\gradlew.bat assembleDebug
+```
+
+The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. The Android manifest omits internet permission. Verify the current build on a device before demonstrating it. Device latency and memory have not been established for this version.
+
+## Credits and licence
+
+Claude and OpenAI Codex assisted with implementation, testing and documentation. The MIT licence applies to original project code only. The organisers' data and protocol quotations are excluded from that licence.

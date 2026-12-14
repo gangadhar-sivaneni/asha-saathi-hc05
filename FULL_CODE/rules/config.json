@@ -1,0 +1,14 @@
+{
+  "today": "2026-10-26",
+  "min_score": 0,
+  "fuzzy_min_len": 8,
+  "negatable": ["FEVER", "FOUL", "FITS", "HEADACHE", "BREATH", "JAUNDICE", "PALE_WORD", "CHEST_FEEL", "HYPO_SIGNS", "BLEED", "BLOOD_WORD", "VOMIT_WORD", "SWELL", "UNCON", "LETHARGIC", "CONFUSED", "NAVEL_BAD", "SUNKEN", "PINCH", "STIFFNECK", "VISION", "FACE_SWELL", "CRY", "PALLOR_SEVERE", "PALM_PALLOR"],
+  "esc_not_a_sign": {
+    "ESC-1.1": "the referral instruction itself (what to do), not a sign",
+    "ESC-1.2": "check-danger-signs-first instruction, not a sign",
+    "ESC-1.3": "first aid while arranging referral, not a sign"
+  },
+  "scope_section": "SCP-1.2",
+  "escalate_prefix": "REFER IMMEDIATELY (same day): call 108 / 102, inform ANM and MO.",
+  "refusal_text": "This is outside my protocol book. Please ask the Medical Officer at the PHC (or your ANM). If any danger sign is present, refer immediately (ESC-1.1)."
+}

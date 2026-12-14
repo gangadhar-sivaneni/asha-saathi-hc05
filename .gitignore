@@ -1,0 +1,28 @@
+# organisers' pack and models stay out of the zip
+pack/
+H5_Frontline_Health_Worker_Companion/
+data/
+models/
+# tooling
+node_modules/
+.env
+.venv/
+.claude/
+# build outputs (rebuilt by npm run build:app / submit:dev)
+FULL_CODE/app/www/bundle.json
+FULL_CODE/app/www/core/
+submission_dev/
+score.json
+*.apk
+# Local development and evaluation material
+.env.*
+sample_submission/
+FULL_CODE/docs/
+FULL_CODE/tests/*.json
+FULL_CODE/AGENTS.md
+FULL_CODE/CLAUDE.md
+*.keystore
+*.jks
+*.aab
+*.zip
+*.bundle

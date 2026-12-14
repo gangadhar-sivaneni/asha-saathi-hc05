@@ -1,0 +1,6 @@
+# Keep LF everywhere so a fresh clone behaves the same on Windows, Mac and Linux
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jar binary
+*.apk binary

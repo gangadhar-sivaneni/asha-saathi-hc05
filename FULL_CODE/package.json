@@ -1,0 +1,23 @@
+{
+  "name": "hc05-asha-saathi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HC-05 offline frontline health-worker companion (Zenith 2K26)",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "rules": "node rules/escalation.src.mjs",
+    "report": "node scripts/dev_report.js",
+    "submit": "node scripts/make_submission.js --split test",
+    "submit:dev": "node scripts/make_submission.js --split dev --out ../submission_dev",
+    "score:dev": "node scripts/score_dev.js",
+    "build:app": "node scripts/build_app.js",
+    "serve": "node scripts/serve.js"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/share": "^9.0.2"
+  }
+}

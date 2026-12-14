@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Offline guarantee: the page may load and fetch only its own bundled files. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+  <title>ASHA Saathi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="white"/><path d="M22 12v24M10 24h24" stroke="#095968" stroke-width="9" stroke-linecap="round"/><circle cx="35" cy="11" r="5" fill="#ef9549"/></svg><h1>ASHA Saathi <small data-t="ready"></small></h1></div>
+    <label class="lang">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#095968" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19"/></svg>
+      <select id="lang" aria-label="Language"></select>
+    </label>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" data-tab="ask" aria-selected="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4H20V16H10L4 21Z M8 9H16M8 12H13"/></svg><span data-t="tab_ask"></span></button>
+    <button role="tab" data-tab="visits" aria-selected="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 5H19V21H5Z M9 3H15V7H9Z M8 13L11 16L16 10"/></svg><span data-t="tab_visits"></span></button>
+    <button role="tab" data-tab="about" aria-selected="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3M12 11V16M12 7V8"/></svg><span data-t="tab_about"></span></button>
+  </nav>
+
+  <main>
+    <section id="ask">
+      <form id="askForm">
+        <label for="q" data-t="q_label"></label>
+        <textarea id="q" rows="3" data-t-ph="q_placeholder"></textarea>
+        <button type="submit"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4L21 12L3 20L6 12Z M6 12H14"/></svg><span data-t="ask_btn"></span></button>
+      </form>
+      <div id="result" aria-live="polite"></div>
+      <div class="examples">
+        <strong data-t="examples"></strong>
+        <button type="button" data-t="eg1"></button>
+        <button type="button" data-t="eg2"></button>
+        <button type="button" data-t="eg3"></button>
+      </div>
+      <p class="note" data-t="note"></p>
+    </section>
+
+    <section id="visits" hidden>
+      <div class="row">
+        <label><span data-t="date"></span> <input type="date" id="day"></label>
+        <label><span data-t="village"></span> <select id="village"></select></label>
+      </div>
+      <div id="tiles"></div>
+      <details class="data"><summary data-t="data"></summary>
+      <p id="regSource" class="meta"></p>
+      <div class="actions">
+        <button type="button" class="btn" id="regLoad" data-t="reg_load"></button>
+        <button type="button" class="btn ghost" id="regReset" data-t="reg_reset" hidden></button>
+        <input type="file" id="regFile" accept=".csv,text/csv,text/plain" hidden>
+      </div>
+      <p id="regMsg" class="meta"></p></details>
+      <div class="queue">
+        <h3 data-t="q_title"></h3>
+        <p id="queueText"></p>
+        <div class="actions">
+          <button type="button" class="btn" id="qShare" data-t="q_share"></button>
+          <button type="button" class="btn ghost" id="qSent" data-t="q_sent"></button>
+        </div>
+        <p class="meta" data-t="q_hint"></p>
+      </div>
+      <p id="visitSummary"></p>
+      <div id="visitList"></div>
+    </section>
+
+    <section id="about" hidden>
+      <dl id="facts"></dl>
+      <p class="meta" data-t="ab_note"></p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "_source": "09_VIS_daily_visit_list_rules.md: every number below is copied from its tables (VIS-1.3, 2.1, 2.2, 3.1, 4.1, 5.1, 5.2)",
+  "horizon_days": 6,
+  "grace_days": 28,
+  "followup_interval_days": 30,
+  "td2_gap_days": 28,
+  "vaccine_list_age_to_days": 2554,
+  "hbnc_age_to_days": 42,
+  "muac_age_from_days": 184,
+  "muac_consider_from_days": 178,
+  "muac_age_to_days": 1824,
+  "bp_not_recorded": ["0/0"],
+  "anc": [
+    { "item": "ANC-1", "open": 0, "close": 84 },
+    { "item": "ANC-2", "open": 98, "close": 182 },
+    { "item": "ANC-3", "open": 196, "close": 238 },
+    { "item": "ANC-4", "open": 252, "close": 280 }
+  ],
+  "vaccines": [
+    { "item": "BCG", "due": 0, "not_after": 365 },
+    { "item": "HepB-0", "due": 0, "not_after": 0 },
+    { "item": "OPV-0", "due": 0, "not_after": 15 },
+    { "item": "OPV-1", "due": 42, "not_after": 1825 },
+    { "item": "OPV-2", "due": 70, "not_after": 1825, "prev": "OPV-1", "gap": 28 },
+    { "item": "OPV-3", "due": 98, "not_after": 1825, "prev": "OPV-2", "gap": 28 },
+    { "item": "Penta-1", "due": 42, "not_after": 365 },
+    { "item": "Penta-2", "due": 70, "not_after": 365, "prev": "Penta-1", "gap": 28 },
+    { "item": "Penta-3", "due": 98, "not_after": 365, "prev": "Penta-2", "gap": 28 },
+    { "item": "RVV-1", "due": 42, "not_after": 365 },
+    { "item": "RVV-2", "due": 70, "not_after": 365, "prev": "RVV-1", "gap": 28 },
+    { "item": "RVV-3", "due": 98, "not_after": 365, "prev": "RVV-2", "gap": 28 },
+    { "item": "fIPV-1", "due": 42, "not_after": 365 },
+    { "item": "fIPV-2", "due": 98, "not_after": 365, "prev": "fIPV-1", "gap": 56 },
+    { "item": "fIPV-3", "due": 276, "not_after": 729, "prev": "fIPV-2", "gap": 56 },
+    { "item": "PCV-1", "due": 42, "not_after": 365 },
+    { "item": "PCV-2", "due": 98, "not_after": 729, "prev": "PCV-1", "gap": 60 },
+    { "item": "PCV-B", "due": 276, "not_after": 729, "prev": "PCV-2", "gap": 60 },
+    { "item": "MR-1", "due": 276, "not_after": 1825 },
+    { "item": "MR-2", "due": 490, "not_after": 1825, "prev": "MR-1", "gap": 28 },
+    { "item": "OPV-B", "due": 490, "not_after": 1825, "prev": "OPV-3", "gap": 180 },
+    { "item": "DPT-B1", "due": 490, "not_after": 2554, "prev": "Penta-3", "gap": 180 },
+    { "item": "DPT-B2", "due": 1827, "not_after": 2554, "prev": "DPT-B1" }
+  ],
+  "hbnc_days": { "institution": [3, 7, 14, 21, 28, 42], "home": [1, 3, 7, 14, 21, 28, 42] },
+  "high_risk": {
+    "pregnancy_hb_below_gdl": 7,
+    "systolic_at_or_above": 140,
+    "diastolic_at_or_above": 90,
+    "muac_below_cm": 11.5,
+    "newborn_age_max_days": 42
+  }
+}

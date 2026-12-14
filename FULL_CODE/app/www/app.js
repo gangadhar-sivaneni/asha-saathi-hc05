@@ -1,0 +1,192 @@
+import { makeAssistant } from './core/pipeline.js';
+import { visitList } from './core/visits.js';
+import { parseCSV, toCSV } from './core/csv.js';
+
+const $ = id => document.getElementById(id);
+// h('div', {class: 'x'}, 'text', child) -> element. textContent only: protocol text is never parsed as HTML.
+const h = (tag, props = {}, ...kids) => {
+  const e = Object.assign(document.createElement(tag), props);
+  if (props.class) e.className = props.class;
+  e.append(...kids.flat().filter(k => k != null && k !== false));
+  return e;
+};
+const store = {
+  get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+};
+
+const [data, STR] = await Promise.all([fetch('bundle.json'), fetch('strings.json')].map(p => p.then(r => r.json())));
+const t0 = performance.now();
+const ask = makeAssistant(data);
+const startupMs = performance.now() - t0;
+const times = [];
+
+// ---- Language: any missing string falls back to English. Protocol quotes stay English (the only source allowed).
+const LANGS = { en: 'English', hi: 'हिन्दी', te: 'తెలుగు', hinglish: 'Hinglish', tenglish: 'Tenglish' };
+const deviceLang = { hi: 'hi', te: 'te' }[(navigator.language || '').slice(0, 2)] ?? 'en';
+let lang = localStorage.getItem('lang') in LANGS ? localStorage.getItem('lang') : deviceLang;
+const t = (k, vars = {}) => (STR[lang]?.[k] ?? STR.en[k] ?? k).replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? '');
+$('lang').append(...Object.entries(LANGS).map(([k, name]) => h('option', { value: k }, name)));
+
+// ---- Register: the built-in sample, or the user's own CSV (kept on this phone only)
+let custom = store.get('register', null);
+const register = () => custom ?? data.register;
+const defaultDay = () => (custom ? new Date().toISOString().slice(0, 10) : data.config.today);
+
+// ---- Records waiting to be sent: ticked visits and danger alerts. Nothing leaves the phone by itself.
+const queue = () => store.get('queue', []);
+const saveQueue = q => { store.set('queue', q); renderQueue(); };
+
+// ---- Tabs
+const tabs = document.querySelectorAll('nav button');
+tabs.forEach(b => b.addEventListener('click', () => {
+  tabs.forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== b.dataset.tab;
+  if (b.dataset.tab === 'about') renderAbout();
+}));
+
+// ---- Ask
+let last = null;
+document.querySelectorAll('.examples button').forEach(button => button.addEventListener('click', () => {
+  $('q').value = button.textContent;
+  $('q').focus();
+  last = null;
+  renderResult();
+}));
+function renderResult() {
+  if (!last) return $('result').replaceChildren();
+  const r = last;
+  const body = r.type === 'ESCALATE'
+    ? [h('p', { class: 'text' }, t('lead_ESCALATE')), r.signs && h('p', { class: 'text' }, `${t('sign_label')}: ${r.signs}`)]
+    : r.type === 'REFUSED'
+      ? [h('p', { class: 'text' }, t('lead_REFUSED')), r.reason && h('p', { class: 'meta' }, r.reason)]
+      : [h('p', { class: 'text' }, r.text)];
+  const meta = r.type === 'ESCALATE' ? `${t('meta_ESCALATE')} ${r.rule_ids[0]}` : t(`meta_${r.type}`);
+  $('result').replaceChildren(h('div', { class: `card ${r.type.toLowerCase()}` },
+    h('h2', {}, h('span', { ariaHidden: 'true' }, ({ ESCALATE: '⚠ ', REFUSED: 'ⓘ ', ANSWER: '✓ ' })[r.type]), r.type === 'ESCALATE' ? t('head_ESCALATE') : r.type === 'REFUSED' ? t('head_REFUSED') : t('head_ANSWER')),
+    body,
+    r.escalate && h('div', { class: 'calls' }, [108, 102].map(n =>
+      h('a', { href: 'tel:' + n }, t('call', { n })))),
+    r.sources.map(s => h('details', {}, h('summary', {}, `${s.id} · ${s.title}`), h('pre', {}, s.text))),
+    h('p', { class: 'meta' }, `${meta} · ${r.latency_ms.toFixed(1)} ${t('ms_phone')}`)));
+}
+$('askForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = $('q').value.trim();
+  if (!q) return;
+  last = ask(q);
+  times.unshift(last.latency_ms);
+  times.length = Math.min(times.length, 10);
+  renderResult();
+  if (last.escalate) saveQueue([...queue(), { time: new Date().toISOString(), kind: 'danger_alert', member_id: '', item: last.rule_ids[0], village: '', detail: `${q} | ${last.cited.join(' ')}` }]);
+});
+
+// ---- Visits
+const doneKey = v => `done:${v.member_id}|${v.due_item}`;
+const STATUS = { overdue: 'st_overdue', due_today: 'st_due_today', due_this_week: 'st_due_this_week' };
+
+function fillVillages() {
+  const cur = $('village').value;
+  const vs = [...new Set(register().map(m => m.village).filter(Boolean))].sort();
+  $('village').replaceChildren(h('option', { value: '' }, t('all')), ...vs.map(v => h('option', { value: v }, v)));
+  $('village').value = vs.includes(cur) ? cur : '';
+}
+
+function renderVisits() {
+  const all = visitList(register(), data.vis, $('day').value || defaultDay());
+  const list = all.filter(v => !$('village').value || v.village === $('village').value);
+  const counts = [list.filter(v => v.priority === 1).length,
+    list.filter(v => ['overdue', 'due_today'].includes(v.status)).length,
+    list.filter(v => v.status === 'due_this_week').length];
+  $('tiles').replaceChildren(...['first', 'group_2', 'st_due_this_week'].map((key, i) =>
+    h('div', {}, h('strong', {}, String(counts[i])), t(key))));
+  $('visitSummary').textContent = t('visits_summary', { n: list.length });
+  $('regSource').textContent = custom ? t('reg_custom', { n: custom.length }) : t('reg_builtin');
+  $('regReset').hidden = !custom;
+  $('visitList').replaceChildren(...[1, 2, 3].map(p => {
+    const rows = list.filter(v => v.priority === p);
+    return rows.length ? h('div', {}, h('h3', {}, `${t(`group_${p}`)} (${rows.length})`), rows.map(v => {
+      const box = h('input', { type: 'checkbox', checked: store.get(doneKey(v), false), ariaLabel: t('visited') + ' ' + v.name });
+      box.addEventListener('change', () => {
+        store.set(doneKey(v), box.checked);
+        const q = queue().filter(r => !(r.kind === 'visit_done' && r.member_id === v.member_id && r.item === v.due_item));
+        saveQueue(box.checked ? [...q, { time: new Date().toISOString(), kind: 'visit_done', member_id: v.member_id, item: v.due_item, village: v.village, detail: '' }] : q);
+      });
+      return h('label', { class: `visit p${v.priority}` }, box, h('small', {}, `P${p}`),
+        h('span', {}, h('b', {}, `${v.due_item} · ${v.name}`), h('br'), `${v.village} · ${v.member_id} · ${t(STATUS[v.status])} · ${t('due')} ${v.due_date}`));
+    })) : null;
+  }).filter(Boolean));
+}
+$('day').addEventListener('change', renderVisits);
+$('village').addEventListener('change', renderVisits);
+
+// Register import: reads the file here on the phone; nothing is uploaded anywhere.
+$('regLoad').addEventListener('click', () => $('regFile').click());
+$('regFile').addEventListener('change', async () => {
+  const file = $('regFile').files[0];
+  $('regFile').value = '';
+  if (!file) return;
+  try {
+    const rows = parseCSV(await file.text());
+    if (!rows.length || !('member_id' in rows[0]) || !('dob' in rows[0])) throw new Error('columns');
+    custom = rows.map(r => Object.fromEntries(Object.entries(r).filter(([, v]) => v !== '')));
+    store.set('register', custom);
+    $('day').value = defaultDay();
+    $('regMsg').textContent = t('reg_ok', { n: custom.length });
+    fillVillages(); renderVisits();
+  } catch {
+    $('regMsg').textContent = t('reg_err');
+  }
+});
+$('regReset').addEventListener('click', () => {
+  custom = null; localStorage.removeItem('register');
+  $('day').value = defaultDay(); $('regMsg').textContent = '';
+  fillVillages(); renderVisits();
+});
+
+// Share the waiting records as CSV text through the phone's own share sheet (WhatsApp / SMS / email),
+// so this app never needs the INTERNET permission. "Mark as sent" clears them once the user has sent them.
+const COLS = ['time', 'kind', 'member_id', 'item', 'village', 'detail'];
+function renderQueue() {
+  const n = queue().length;
+  $('queueText').textContent = n ? t('q_count', { n }) : t('q_empty');
+  $('qShare').disabled = $('qSent').disabled = !n;
+}
+$('qShare').addEventListener('click', async () => {
+  const text = `ASHA Saathi records\n${toCSV(queue(), COLS)}`;
+  const native = window.Capacitor?.Plugins?.Share ?? null; // Capacitor's native bridge lists installed plugins here
+  try {
+    if (native) await native.share({ title: 'ASHA Saathi records', text, dialogTitle: t('q_share') });
+    else if (navigator.share) await navigator.share({ title: 'ASHA Saathi records', text });
+    else {
+      const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/csv' })), download: 'asha-saathi-records.csv' });
+      a.click();
+    }
+  } catch { /* the user closed the share sheet */ }
+});
+$('qSent').addEventListener('click', () => saveQueue([]));
+
+// ---- About
+function renderAbout() {
+  const med = times.length ? [...times].sort((a, b) => a - b)[Math.floor(times.length / 2)].toFixed(1) : '-';
+  const facts = [
+    ['version', '1.0'],
+    ['ab_net', t('ab_net_v')], ['ab_model', t('ab_model_v')],
+    ['ab_sections', data.sections.length], ['ab_rules', data.escalation.length], ['ab_refusal', data.refusal.length],
+    ['ab_register', register().length], ['ab_start', `${startupMs.toFixed(1)} ms`],
+    ['ab_last', times.map(x => x.toFixed(1)).join(', ') || '-'], ['ab_median', `${med} ms`], ['ab_built', data.built_at],
+  ];
+  $('facts').replaceChildren(...facts.flatMap(([k, v]) => [h('dt', {}, t(k)), h('dd', {}, String(v))]));
+}
+
+// ---- Apply the language to everything on screen
+function applyLang() {
+  document.documentElement.lang = { hi: 'hi', te: 'te' }[lang] ?? 'en';
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
+  document.querySelectorAll('[data-t-ph]').forEach(e => { e.placeholder = t(e.dataset.tPh); });
+  $('lang').value = lang;
+  fillVillages(); renderVisits(); renderQueue(); renderResult(); renderAbout();
+}
+$('lang').addEventListener('change', () => { lang = $('lang').value; localStorage.setItem('lang', lang); applyLang(); });
+$('day').value = defaultDay();
+applyLang();
