@@ -226,7 +226,8 @@ th {background:var(--foam)}
   nav button {font-size:.77rem}
   .compose button,.compose #voice,.shortcuts button {font-size:.84rem}
   .row {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
-  :lang(te) .compose #voice {flex:1.2}
+  .compose #voice {flex:1.35}
+  .compose button {flex-direction:column;line-height:1.3}
   .compose button {gap:4px;padding-inline:5px}
 }
 @media(min-width:640px) {
