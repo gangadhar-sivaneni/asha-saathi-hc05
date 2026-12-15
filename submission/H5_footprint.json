@@ -4,13 +4,13 @@
   ],
   "model_size_mb": 0,
   "data_size_mb": 0.237,
-  "peak_ram_mb": 97,
-  "median_latency_ms_cpu": 9.413,
-  "p95_latency_ms_cpu": 15.96,
-  "startup_ms": 62.3,
+  "peak_ram_mb": 103.2,
+  "median_latency_ms_cpu": 9.997,
+  "p95_latency_ms_cpu": 16.724,
+  "startup_ms": 56,
   "offline": true,
   "measured_on": "Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz (4 threads), 15.8 GB RAM, win32, node v26.14.0",
   "questions": 200,
   "split": "test",
-  "measured_at": "2026-12-15T07:56:36.631Z"
+  "measured_at": "2026-12-15T10:50:57.895Z"
 }

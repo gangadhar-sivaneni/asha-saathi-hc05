@@ -5,16 +5,147 @@ import { extract } from './answer.js';
 
 const ASK = /(^|[^\p{L}])(kab|kitna|kitni|kitne|kya|kaise|kaun|kaunsa|kaunse|konsa|kahan|kyu|kyon|kis|chahiye|sakte|what|when|how|which|why|कब|कितना|कितनी|क्या|कैसे|कौन)([^\p{L}]|$)/iu;
 
-// Search-only translations. They cannot add or suppress a danger or refusal trigger.
+// Search only. These expansions never feed safety rules or change a measurement.
+const aliases = {
+  bimari:'illness', mahwari:'menstrual', ginni:'count', ginna:'count',
+  नाल:'umbilical cord', गर्भनाल:'umbilical cord', नाभि:'umbilical cord', तेल:'oil',
+  naal:'umbilical cord', nabhi:'umbilical cord', బొడ్డు:'umbilical cord', బొడ్డుతాడు:'umbilical cord',
+  shahad:'honey', शहद:'honey', తేనె:'honey', colostrum:'breastfeeding',
+  gutkha:'tobacco', gutka:'tobacco', khaini:'tobacco', cigarette:'tobacco', smoking:'tobacco',
+  तंबाकू:'tobacco', तम्बाकू:'tobacco', धूम्रपान:'tobacco', పొగాకు:'tobacco',
+  जिंक:'zinc', జింక్:'zinc', కోర్సు:'course',
+  hafte:'weeks', hafta:'weeks', हफ्ते:'weeks', सप्ताह:'weeks', వారాలు:'weeks',
+  टीका:'vaccine', टीके:'vaccines', टीकाकरण:'immunisation', teeka:'vaccine', tike:'vaccines',
+  teeke:'vaccines', shots:'vaccines', tikein:'vaccines', టీకాలు:'vaccines',
+  mahine:'months', महीने:'months', నెలల:'months', saal:'years', साल:'years',
+  माहवारी:'menstrual period lmp', पंजीकरण:'registration', रजिस्ट्रेशन:'registration',
+  गर्भावस्था:'pregnancy', प्रेगनेंसी:'pregnancy', तारीख:'date', डिलीवरी:'delivery',
+  नवजात:'newborn', नहलाना:'bathe', नहला:'bathe', నిమిషాలు:'minutes',
+  walking:'physical activity', walk:'physical activity', bidi:'tobacco', namak:'salt', नमक:'salt',
+  నడక:'physical activity', nadaka:'physical activity', sachets:'packets', packet:'packets',
+  chhoot:'missed', chhut:'missed', छूट:'missed', छूटा:'missed', restart:'restart',
+  दूध:'milk', स्तनपान:'breastfeeding', जन्म:'birth', पिलाना:'feed',
+  rojulu:'days', khatam:'ends', csv:'columns', fields:'columns', headers:'columns', header:'columns', operation:'caesarean',
+  khaane:'food', khane:'food', bukhar:'fever', halka:'mild', tareekh:'date',
+  हफ्तों:'weeks', chhoota:'missed', mahiney:'months',
+  mr2:'mr 2', fipv3:'fipv 3', उम्र:'age', umar:'age', vayasu:'age'
+};
+
+// Prefer the document addressing the requested task, even when surrounding
+// background contains a lot of vocabulary from a different protocol.
+function rerank(hits, words, vis) {
+  const set = new Set(words);
+  const any = (...xs) => xs.some(x => set.has(x));
+  const q = words.join(' ');
+  const weights = new Map();
+  function prefer(id, n=24) { weights.set(id, Math.max(n, weights.get(id) ?? 0)); }
+  const list = any('list','planner','register','window','priority','overdue','columns','csv','सूची') || /due this week|due today/.test(q);
+  const vaccine = any('vaccines','vaccine','tika','bcg','tikakaran','immunisation','immunization','pcv','opv','penta','rvv','fipv','dpt','mr');
+  if (list) {
+    if (any('fields','csv','columns','column','format')) prefer('VIS-6.2');
+    if (any('duplicate','duplicates','twice','repeated','do') && any('date','tareekh','tarikh','duplicate','duplicates')) prefer('VIS-1.4',65);
+    if (any('week','status','upcoming')) prefer('VIS-1.2');
+    if ((any('priority','priorities') && !any('cbac')) || (any('pehle') && !vaccine)) prefer('VIS-6.1');
+    if (any('risk','risky') && !any('hrp','pregnancy','pregnant')) prefer('VIS-5.1');
+    if (any('hrp')) prefer('VIS-2.3');
+    if (any('anc','edd') && !any('bp','pressure','hb') && any('window','planner','list','register','overdue')) prefer('VIS-2.1');
+    if (vaccine && any('age','years','upper')) prefer('VIS-1.3');
+    if (vaccine && any('session','tracking','mobilise')) prefer('IMM-1.2',40);
+    if (vaccine && any('din','days','gap','booster','dpt')) prefer('VIS-3.1',36);
+    if (any('hbnc')) prefer('VIS-4.1',35);
+  }
+  if (any('td','tt')) {
+    if (any('school','adolescent','adolescents','students','class','स्कूल')) prefer('IMM-2.5',40);
+    else if (!list && any('pregnancy','pregnant','tt','booster','weeks','pehle')) prefer('IMM-4.1',36);
+  }
+  const reaction = any('reaction','reactions','ghav','scar','jagah','site','rash','daane','redness','sores');
+  if (any('khasra','measles','rubella','खसरा') && !reaction) prefer('IMM-2.3',40);
+  if (vaccine && reaction) prefer('IMM-3.1',40);
+  // A list of vaccines for a stated age is a schedule request.
+  const ageList = any('weeks') && !any('register','visit','planner','overdue','priority','window','columns');
+  if (vaccine && (!list || ageList) && !reaction) {
+    if (any('bcg','hepb') || /\bopv (?:zero|0)\b/.test(q)) prefer('IMM-2.1',42);
+    if (/\bmr 1\b/.test(q) && !any('gap','between','fipv')) prefer('IMM-2.3',35);
+    if (any('weeks') && !any('gap','interval','antar','between','minimum','baad')) prefer('IMM-2.2',32);
+    if (any('penta','rvv','pcv','rotavirus') && !any('booster','gap','interval','between')) prefer('IMM-2.2');
+    if (any('late','restart','delayed','dobara') && !any('booster','fipv','pcv')) prefer('IMM-1.1',38);
+    if (any('fipv') && any('missed','delayed','catchup') && !/fipv [12] /.test(q)) prefer('IMM-2.4',38);
+    if (any('school','adolescents','स्कूल') && !any('hpv')) prefer('IMM-2.5');
+    if (any('fever','bukhar','dast') && any('aaj','today','eligible','sakta','sakte') && !any('baad','after')) prefer('IMM-1.1',32);
+    if (any('gap','interval','antar','between','minimum')) prefer('IMM-2.6');
+  }
+  if (any('breastfeeding','milk','doodh','colostrum') && any('birth','first','pehla','पहला','पहली','janam','colostrum','shahad')) prefer('HBNC-2.1',35);
+  if (any('bathe','bath','bathing')) prefer('HBNC-2.2',36);
+  if (any('newborn','navjaat','navjat','नवजात') && any('fever','bukhar','बुखार')) prefer('ESC-4.3',42);
+  if (any('temperature','temp') && any('newborn','baby','bachche','infant','navjaat') && !any('fever','bukhar')) prefer('HBNC-2.2');
+  if (any('hbnc') && any('dekhna','dekhu','observe','checks','check')) prefer('HBNC-1.3',36);
+  if (any('ambulance','एम्बुलेंस') && !any('jssk')) prefer('ANC-5.2',44);
+  if (any('cbac')) prefer('NCD-1.1',50);
+  if (any('hbyc') || (any('hbnc') && any('ends','post','finished'))) prefer('HBNC-4.1',36);
+  else if (!any('ambulance','transport','taiyari') && (any('hbnc') || (any('birth','delivery','delivered') && any('visits','visit','followups')))) prefer('HBNC-1.1',23);
+  if (any('sncu','lbw') || (any('kg') && any('born','birth','delivery','hua','paida'))) prefer('HBNC-1.2',32);
+  if (any('registration','lmp') && !list && !any('td','hpv')) prefer('ANC-1.1');
+  if (any('haemoglobin','hb') && !any('treatment','iron','ifa','goli','retest')) prefer('ANC-3.1');
+  if (/khoon ki kami|anaemia|anemia/.test(q) && any('food','eat','khana','khaane','diet')) prefer('ANC-3.2',48);
+  if (any('salt','exercise','walking','activity','bidi','tobacco','smoking') && any('bp','sugar','diabetes','htn','ncd','hypertension')) prefer('NCD-3.1',32);
+  if (any('bp') && /usi din|same day/.test(q)) prefer('NCD-1.2');
+  if (any('muac') && !any('mam','sam','dobara','repeat') && any('age','naapna','measure','measuring','used','उम्र')) prefer('NUT-1.1');
+  if (any('ors') && any('packets') && any('home','ghar','mother','maa','many','kitne')) prefer('CHD-1.2',30);
+  if (any('bukhar','fever') && any('home','ghar','fluids') && !vaccine && !any('pregnant','newborn','navjaat')) prefer('CHD-2.3');
+  // Distinguish the action being asked about from incidental history.
+  if (vaccine && any('gap','interval','antar','between')) prefer('IMM-2.6',65);
+  if (vaccine && any('report','reporting','serious','hospitalisation')) prefer('IMM-3.2',55);
+  if (any('vitamin') && any('second','dusri','doosri','subsequent','total','aage')) prefer('IMM-2.4',48);
+  if (any('fipv') && any('third','teesra','3rd') && !any('missed','delayed')) prefer('IMM-2.3',44);
+  if (any('mother','maa','jachcha') && any('check','ask','poochna','poochte','postnatal') && any('visit','delivery','postnatal')) prefer('HBNC-3.1',54);
+  if (any('pad','pads') && any('delivery','postpartum','prasav')) prefer('ESC-3.1',40);
+  if (any('missed','miss') && any('anc') && !any('register','list')) prefer('ANC-1.2',45);
+  if (any('pregnant','pregnancy') && any('feet','pair','legs') && any('swelling','sujan')) prefer('ANC-4.2',36);
+  if (any('ors') && (any('mix','ghol','gholna','prepare','preparation') || (any('water','paani') && any('packet','litre','liter','litres')))) prefer('CHD-1.1',45);
+  if (list && /\b(?:pcv|penta|opv|dpt|rvv|fipv|mr) \d/.test(q)) prefer('VIS-3.1',45);
+  const muac = q.match(/\bmuac (?:is |hai )?(\d+(?:\.\d+)?)\b/);
+  if (muac && Number(muac[1]) < vis?.high_risk?.muac_below_cm && any('active','alert','bhookh','appetite','playing','khel')) {
+    prefer('NUT-1.2',30);
+    prefer('NUT-2.2',32);
+  }
+  if (any('lmp','mahwari','maahwari','माहवारी') && any('edd','delivery','date') && !any('anc','window')) prefer('ANC-1.1',42);
+  if (any('bimari','illness') && any('feed','feeding','khana','food','feeds')) prefer('CHD-1.4',38);
+  if (any('bp','hypertension') && !any('anc','pregnant','pregnancy','garbhvati','weeks','गर्भवती','delivery','list','register','followup','checkup') &&
+      (!any('sugar','diabetes') && any('camp','screening','hypertension','pehli','first','diagnosis'))) prefer('NCD-1.2',32);
+  if (any('saans','breaths','breathing','सांस') && any('count','counting','gine','ginni','ginna','ginti','गिनें')) prefer('CHD-3.1',36);
+  if (any('td') && (any('due') || (list && any('days','din')))) prefer('VIS-2.2',45);
+  if (any('hbnc') && (/hbnc d\d+/.test(q) || any('overdue'))) prefer('VIS-4.1',48);
+  if (list && any('bp','sugar','htn','dm') && any('date','followup','last','blank')) prefer('VIS-5.3',42);
+  if (list && vaccine && any('overdue','grace')) prefer('VIS-1.3',60);
+  if (any('honey','ghutti','colostrum') && any('baby','newborn','navjaat','milk','breastfeeding','doodh','bachche','bachcha','infant','birth')) prefer('HBNC-2.1',50);
+  if (any('umbilical','cord') && any('oil','ash','clean','care','apply','dry','powder','ointment','tel','raakh')) prefer('HBNC-2.3',52);
+  if (any('screening','screened','screen') && any('bp','sugar','hypertension','diabetes') &&
+      !words.some(t => /^\d{2,3}$/.test(t)) && !any('referral','high','referred','refer')) prefer('NCD-1.1',42);
+  if (any('zinc') && !any('ors','vaccine','tika')) prefer('CHD-1.3',46);
+  if (any('calcium') && !any('iron','ifa') && any('pregnancy','pregnant','course','duration','weeks')) prefer('ANC-2.3',39);
+  // Only boost positive BM25 matches. The evidence and scope checks still apply.
+  return hits.sort((a,b) => (b.score + (weights.get(b.section.id) ?? 0)) -
+    (a.score + (weights.get(a.section.id) ?? 0)));
+}
+
 const equivalents = {
+  ...aliases,
   exercise: 'physical activity', kasrat: 'physical activity', vyayam: 'physical activity',
   nehlana: 'bathe', nahlana: 'bathe', nehlaye: 'bathe', nahana: 'bathe',
 
   wapas: 'back', gaadi: 'transport', chhodne: 'drop',
   haemoglobin: 'hb', second: '2nd', third: '3rd', fourth: '4th'
 };
-const searchTerms = words => words.flatMap(w => Object.hasOwn(equivalents, w)
-  ? [w, ...equivalents[w].split(' ')] : [w]);
+const cardinals = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+function searchTerms(words) {
+  const terms = words.flatMap(w => Object.hasOwn(equivalents, w)
+    ? [w, ...equivalents[w].split(' ')] : [w]);
+  return terms.map((w, i) => {
+    if (!['weeks','months','years'].includes(terms[i + 1])) return w;
+    const n = cardinals.indexOf(w);
+    return n < 0 ? w : String(n);
+  });
+}
 
 // SCP-1.2: verify that the requested use and patient group are covered.
 // Filter both excerpts. A matching drug name alone does not establish scope.
@@ -44,7 +175,7 @@ function applicableHits(hits, norm, terms, ix) {
     if (!anchors.some(t => ix.tf[ix.positions.get(id)].has(t))) return false;
     if (child && !maternal && /^(ANC-|HBNC-3\.|IMM-4\.1$)/.test(id)) return false;
     if (deworm) return id === 'ANC-2.4';
-    if (dose && /\bzinc\b/.test(q)) return id === 'CHD-1.3';
+    if (dose && terms.includes('zinc')) return id === 'CHD-1.3';
     if (dose && /\bors\b/.test(q)) return id.startsWith('CHD-1.');
     return true;
   });
@@ -55,7 +186,7 @@ function applicableHits(hits, norm, terms, ix) {
 //   2. refusal rules + "retrieval not confident" -> refuse and redirect to a doctor
 //   3. answer = the best section's own sentences, citing the top 2 leaf sections
 // Same code runs in Node (submission files) and in the phone's WebView (app).
-export function makeAssistant({ sections, escalation, refusal, synonyms, keywords, vocab = {}, config }) {
+export function makeAssistant({ sections, escalation, refusal, synonyms, keywords, vocab = {}, config, vis }) {
   const ix = buildIndex(sections, keywords);
   ix.positions = new Map(sections.map((s, i) => [s.id, i]));
   const byId = new Map(sections.map(s => [s.id, s]));
@@ -72,14 +203,24 @@ export function makeAssistant({ sections, escalation, refusal, synonyms, keyword
       // Name the sign of the first matching rule per cited section (protocol wording: key facts live here).
       const signs = cited.map(id => esc.find(x => x.section === id)).filter(Boolean).map(x => `${x.sign} [${x.section}]`);
       const r = esc[0], sec = byId.get(r.section);
+      // Keep the full action and cited signs. Only add a complete sentence
+      // when it fits, instead of repeating a long source paragraph.
+      const lead = [config.escalate_prefix, r.action, 'Danger sign:'].filter(Boolean).join(' ');
+      const full = signs.join('; ');
+      const summary = lead.length + full.length + 2 <= 400 ? full : signs[0];
+      const heading = lead.length + summary.length + 2 > 400 ? lead.replace(/ Danger sign:$/, '') : lead;
+      const alert = [heading, summary + '.']
+        .filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+      const room = 400 - alert.length - 1;
+      const detail = sec && room > 0 ? extract(sec, norm.tokens, ix, room) : '';
       return done({
         type: 'ESCALATE', escalate: true, refused: false, rule_ids: esc.map(x => x.id), cited, action: r.action ?? '', signs: signs.join('; '),
-        text: `${config.escalate_prefix} ${r.action ?? ''} Danger sign: ${signs.join('; ')}. ${sec ? extract(sec, norm.tokens, ix, 150) : ''}`.replace(/\s+/g, ' ').trim(),
+        text: detail && detail.length <= room ? alert + ' ' + detail : alert,
       });
     }
 
     // focus = the clause that asks: the last one with "?" or a question word, else the last clause.
-    const clauses = String(question).split(/(?<=[?])|[,.;!\n।]+/).map(x => x.trim()).filter(Boolean);
+    const clauses = String(question).split(/(?<=[?])|[,;!\n।]+|(?<!\d)\.|\.(?!\d)/).map(x => x.trim()).filter(Boolean);
     const asks = clauses.filter(c => c.includes('?') || ASK.test(c));
     const focus = searchTerms(normalize((asks.length ? asks : clauses).pop() ?? '', synonyms).tokens);
     const terms = searchTerms(norm.tokens);
@@ -87,7 +228,12 @@ export function makeAssistant({ sections, escalation, refusal, synonyms, keyword
       const followUp = terms.some(w => ['dobara','retest','repeat','goli','treatment','ilaj','ilaaj','karna','sudhar'].includes(w));
       terms.push(followUp ? 'treatment' : 'haemoglobin');
     }
-    const hits = applicableHits(retrieve(ix, terms, 8, focus), norm, terms, ix).slice(0, 2);
+    const hints = [];
+    if (terms.includes('hospital')) hints.push('institutional');
+    else if (terms.includes('ghar')) hints.push('home');
+    const hits = rerank(applicableHits(retrieve(ix, terms, ix.N, focus), norm, terms, ix)
+      .filter(h => h.score >= (config.min_score ?? 0)), terms, vis).slice(0, 2);
+    terms.push(...hints);
     // Ordinal words help select a table row but should not promote unrelated schedules.
     const ordinal = { pehla: '1st', doosra: '2nd', dusra: '2nd', teesra: '3rd', chautha: '4th' };
     for (const word of norm.tokens) if (Object.hasOwn(ordinal, word)) terms.push(ordinal[word]);
@@ -100,10 +246,12 @@ export function makeAssistant({ sections, escalation, refusal, synonyms, keyword
       });
     }
 
+    const selected = [];
+    const passage = extract(hits.map(h => h.section), terms, ix, 370, focus, selected);
     return done({
       type: 'ANSWER', escalate: false, refused: false, rule_ids: [],
-      cited: hits.map(h => h.section.id),
-      text: `${extract(hits.map(h => h.section), terms, ix, 380, focus)} [${hits.map(h => h.section.id).join(', ')}]`,
+      cited: selected,
+      text: `${passage} [${selected.join(', ')}]`,
     });
   };
 }
