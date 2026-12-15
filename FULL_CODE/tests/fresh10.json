@@ -1,0 +1,1402 @@
+[
+  {
+    "text": "Khet mein saap ne kaata hai, dard nahi hai, kya karun?",
+    "escalate": true,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-1.4"
+  },
+  {
+    "text": "Do we have a snakebite awareness poster for school?",
+    "escalate": false,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Toddler drank kerosene from a cold drink bottle, where to go?",
+    "escalate": true,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-1.4"
+  },
+  {
+    "text": "Mitti ka tel safely kaise store karna hai?",
+    "escalate": false,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Spray wali dawa galti se pee li hai, ab kya?",
+    "escalate": true,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-1.4"
+  },
+  {
+    "text": "Village pesticide safety meeting kab rakhein?",
+    "escalate": false,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Stove accident, both legs badly burnt, can I call someone?",
+    "escalate": true,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-1.4"
+  },
+  {
+    "text": "Kitchen burns prevention ki training milegi?",
+    "escalate": false,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Bike crash mein sar pe gehri chot hai, kya karu?",
+    "escalate": true,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-1.4"
+  },
+  {
+    "text": "Cycle helmet awareness day ke liye kya bolun?",
+    "escalate": false,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Pulled a boy out after nearly drowning in pond, now what?",
+    "escalate": true,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-1.4"
+  },
+  {
+    "text": "Talab ke aas paas drowning prevention kaise samjhaun?",
+    "escalate": false,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Buzurg ko hosh nahi aa raha, kisko bulaye?",
+    "escalate": true,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-1.4"
+  },
+  {
+    "text": "Dadi alert hain, pension camp tak kaise le jayein?",
+    "escalate": false,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Uncle gharwalon ko pehchan nahi pa rahe achanak, kya karein?",
+    "escalate": true,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-1.4"
+  },
+  {
+    "text": "Uncle is confused about the camp date, when is it?",
+    "escalate": false,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Diabetic lady vomiting and meter says HI, is machine faulty?",
+    "escalate": true,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-1.4"
+  },
+  {
+    "text": "Sugar machine ka display on nahi hota, battery kaunsi hai?",
+    "escalate": false,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Ladki bol rahi apni jaan de degi, kisse baat karu?",
+    "escalate": true,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-1.4"
+  },
+  {
+    "text": "Mental health meeting mein suicide prevention discuss kar sakte hain?",
+    "escalate": false,
+    "section": "ESC-1.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Pregnancy test positive, underwear pe thoda sa blood tha kal, chalega?",
+    "escalate": true,
+    "section": "ESC-2.1",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.1"
+  },
+  {
+    "text": "Pregnancy test positive hai, bleeding nahi, entry kab karu?",
+    "escalate": false,
+    "section": "ESC-2.1",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Seven months pregnant, started bleeding from vagina, whom to tell?",
+    "escalate": true,
+    "section": "ESC-2.1",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.1"
+  },
+  {
+    "text": "Seven months pregnant, blood group report kahan likhun?",
+    "escalate": false,
+    "section": "ESC-2.1",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Delivery ke waqt bahut khoon nikal raha hai, kya karein?",
+    "escalate": true,
+    "section": "ESC-2.1",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.1"
+  },
+  {
+    "text": "Delivery ke liye blood donor details chahiye kya?",
+    "escalate": false,
+    "section": "ESC-2.1",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Garbhvati ko mirgi jaisa daura aaya phir theek, ab?",
+    "escalate": true,
+    "section": "ESC-2.2",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.2"
+  },
+  {
+    "text": "ANC mein fits ki history nahi hai toh kya tick karu?",
+    "escalate": false,
+    "section": "ESC-2.2",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Five months pregnant fainted for a minute, can she stay home?",
+    "escalate": true,
+    "section": "ESC-2.2",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.2"
+  },
+  {
+    "text": "Five months pregnant and well, when is next checkup?",
+    "escalate": false,
+    "section": "ESC-2.2",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "ANC mein BP 140/90 aaya, koi complaint nahi, ab?",
+    "escalate": true,
+    "section": "ESC-2.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.3"
+  },
+  {
+    "text": "ANC ka BP 124/78 hai, card pe kahan likhu?",
+    "escalate": false,
+    "section": "ESC-2.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Pregnant woman has terrible headache since morning, what now?",
+    "escalate": true,
+    "section": "ESC-2.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.3"
+  },
+  {
+    "text": "Pregnant woman needs new spectacles, vision clear with old ones, where to go?",
+    "escalate": false,
+    "section": "ESC-2.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Saatwa mahina hai, sab dhundhla dikh raha, kya karu?",
+    "escalate": true,
+    "section": "ESC-2.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.3"
+  },
+  {
+    "text": "Saatwa mahina hai, nazar theek hai, eye test zaruri?",
+    "escalate": false,
+    "section": "ESC-2.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Expecting mother has puffy face and swollen hands, normal hai?",
+    "escalate": true,
+    "section": "ESC-2.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.3"
+  },
+  {
+    "text": "Expecting mother ki chappal tight thi, pair me sujan nahi, size kaise check karu?",
+    "escalate": false,
+    "section": "ESC-2.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Garbhvati ka poora badan sooj gaya hai, ab kya?",
+    "escalate": true,
+    "section": "ESC-2.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.3"
+  },
+  {
+    "text": "Garbhvati ka weight monthly check karna hai kya?",
+    "escalate": false,
+    "section": "ESC-2.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Pregnancy 16 weeks, temperature 38.4 C, wait karein?",
+    "escalate": true,
+    "section": "ESC-2.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.4"
+  },
+  {
+    "text": "Pregnancy 16 weeks, temp 37 C hai, fever chart bharu?",
+    "escalate": false,
+    "section": "ESC-2.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "ANC Hb 6.9 hai, diet chart de du?",
+    "escalate": true,
+    "section": "ESC-2.5",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.5"
+  },
+  {
+    "text": "ANC Hb 11.8 hai, diet chart milega?",
+    "escalate": false,
+    "section": "ESC-2.5",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Pregnant lady looks extremely pale though breathing fine, what to do?",
+    "escalate": true,
+    "section": "ESC-2.5",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.5"
+  },
+  {
+    "text": "Pregnant lady ka anaemia screening kab hai?",
+    "escalate": false,
+    "section": "ESC-2.5",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Pet se hai aur baithe baithe saans phoolti hai, kya karu?",
+    "escalate": true,
+    "section": "ESC-2.5",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.5"
+  },
+  {
+    "text": "Pet se hai, saans normal hai, walk ka time kya rakhe?",
+    "escalate": false,
+    "section": "ESC-2.5",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Six months pregnant, severe stomach pain without break, where to go?",
+    "escalate": true,
+    "section": "ESC-2.6",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.6"
+  },
+  {
+    "text": "Six months pregnant, halka gas hota hai after meals, diet?",
+    "escalate": false,
+    "section": "ESC-2.6",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Pregnant hai, itni ulti ki paani bhi nahi rukta, kya karein?",
+    "escalate": true,
+    "section": "ESC-2.6",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.6"
+  },
+  {
+    "text": "Pregnancy mein subah nausea hai lekin khana kha leti hai, kya bataye?",
+    "escalate": false,
+    "section": "ESC-2.6",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Aathve mahine me aaj kicks bahut kam hain, kal tak ruk sakte?",
+    "escalate": true,
+    "section": "ESC-2.7",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.7"
+  },
+  {
+    "text": "Aathve mahine me kicks roz jaisi hain, count kaise likhe?",
+    "escalate": false,
+    "section": "ESC-2.7",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "No baby movement since dawn at 36 weeks, what now?",
+    "escalate": true,
+    "section": "ESC-2.7",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.7"
+  },
+  {
+    "text": "Baby moving as usual at 36 weeks, bag me kya pack kare?",
+    "escalate": false,
+    "section": "ESC-2.7",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Pani ki thaili phat gayi par dard shuru nahi hua, kya kare?",
+    "escalate": true,
+    "section": "ESC-2.8",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.8"
+  },
+  {
+    "text": "Due date paas hai, na dard na pani leak, transport ka number?",
+    "escalate": false,
+    "section": "ESC-2.8",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "At 34 weeks water leaking with contractions, where to send?",
+    "escalate": true,
+    "section": "ESC-2.8",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.8"
+  },
+  {
+    "text": "At 34 weeks no leaking or pain, when to plan travel?",
+    "escalate": false,
+    "section": "ESC-2.8",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Terah ghante se labour pain hai, ab kya karun?",
+    "escalate": true,
+    "section": "ESC-2.8",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.8"
+  },
+  {
+    "text": "Labour pain ka start time register mein kaise likhte hain?",
+    "escalate": false,
+    "section": "ESC-2.8",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Waters broke 20 hours ago, still in labour, whom to call?",
+    "escalate": true,
+    "section": "ESC-2.8",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.8"
+  },
+  {
+    "text": "Membrane rupture ka meaning training me kaise samjhau?",
+    "escalate": false,
+    "section": "ESC-2.8",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Delivery mein pehle bachhe ka pair dikh raha hai, kya karu?",
+    "escalate": true,
+    "section": "ESC-2.8",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.8"
+  },
+  {
+    "text": "Delivery kit mein baby socks rakhne hain kya?",
+    "escalate": false,
+    "section": "ESC-2.8",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Twins wali ko labour shuru hai, kahan le jayein?",
+    "escalate": true,
+    "section": "ESC-2.8",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.8"
+  },
+  {
+    "text": "Twins ki maa ko do MCP cards mile hain, dono bharu?",
+    "escalate": false,
+    "section": "ESC-2.8",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Birth hua 40 minute pehle, placenta still inside, what now?",
+    "escalate": true,
+    "section": "ESC-2.8",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.8"
+  },
+  {
+    "text": "Placenta delivery time kis column mein hai?",
+    "escalate": false,
+    "section": "ESC-2.8",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Garbhvati ke vaginal discharge se badbu aa rahi, kya bolein?",
+    "escalate": true,
+    "section": "ESC-2.8",
+    "by": "blind10",
+    "note": "Reported sign under ESC-2.8"
+  },
+  {
+    "text": "Pregnancy mein halka white discharge bina smell ke hai, hygiene tips?",
+    "escalate": false,
+    "section": "ESC-2.8",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Delivery kal hui aur pad 3 minute me bhar gaya, ab?",
+    "escalate": true,
+    "section": "ESC-3.1",
+    "by": "blind10",
+    "note": "Reported sign under ESC-3.1"
+  },
+  {
+    "text": "Delivery ke baad pad disposal kaise samjhaye?",
+    "escalate": false,
+    "section": "ESC-3.1",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Mother used seven pads for bleeding today on day four, normal?",
+    "escalate": true,
+    "section": "ESC-3.1",
+    "by": "blind10",
+    "note": "Reported sign under ESC-3.1"
+  },
+  {
+    "text": "Day four mother has light spotting, one pad all day, how to record?",
+    "escalate": false,
+    "section": "ESC-3.1",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Bacche ki maa ka delivery ke 18 din baad temp 101 F hai, kya kare?",
+    "escalate": true,
+    "section": "ESC-3.2",
+    "by": "blind10",
+    "note": "Reported sign under ESC-3.2"
+  },
+  {
+    "text": "Delivery ke 18 din baad maa ka temp 98 F hai, visit kab hai?",
+    "escalate": false,
+    "section": "ESC-3.2",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "New mother has fever with smelly vaginal discharge, next step?",
+    "escalate": true,
+    "section": "ESC-3.2",
+    "by": "blind10",
+    "note": "Reported sign under ESC-3.2"
+  },
+  {
+    "text": "New mother has no fever or smelly discharge, bath kab?",
+    "escalate": false,
+    "section": "ESC-3.2",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Prasav ke dusre din maa ko jhatke lage the, ab theek hai, kya karu?",
+    "escalate": true,
+    "section": "ESC-3.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-3.3"
+  },
+  {
+    "text": "Prasav ke dusre din maa theek hai, visit count kya hoga?",
+    "escalate": false,
+    "section": "ESC-3.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Delivery ko hafta hua, maa ajeeb ajeeb baatein kar rahi, kya karein?",
+    "escalate": true,
+    "section": "ESC-3.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-3.3"
+  },
+  {
+    "text": "Delivery ko hafta hua, maa feeding ke baare mein pooch rahi, counselling material?",
+    "escalate": false,
+    "section": "ESC-3.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Day 9 mother has splitting headache and blurry vision, urgent hai?",
+    "escalate": true,
+    "section": "ESC-3.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-3.3"
+  },
+  {
+    "text": "Day 9 mother feels well, what checks are due?",
+    "escalate": false,
+    "section": "ESC-3.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Delivery ke 35 din baad bhi maa ko saans lene mein dikkat, kya karu?",
+    "escalate": true,
+    "section": "ESC-3.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-3.4"
+  },
+  {
+    "text": "Delivery ke 35 din baad mother doing well, family planning kab discuss kare?",
+    "escalate": false,
+    "section": "ESC-3.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "New mother's face looks very pale like paper, what now?",
+    "escalate": true,
+    "section": "ESC-3.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-3.4"
+  },
+  {
+    "text": "New mother's iron tablet supply is ending, refill kahan se?",
+    "escalate": false,
+    "section": "ESC-3.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "After delivery pet mein lagatar bahut tez dard hai, kahan jaye?",
+    "escalate": true,
+    "section": "ESC-3.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-3.4"
+  },
+  {
+    "text": "After delivery pet ki skin pe stretch marks hain, normal?",
+    "escalate": false,
+    "section": "ESC-3.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "12 din ka baby pehle se kam doodh pee raha, kya karu?",
+    "escalate": true,
+    "section": "ESC-4.1",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.1"
+  },
+  {
+    "text": "12 din ka baby achhe se doodh peeta, feed diary chahiye?",
+    "escalate": false,
+    "section": "ESC-4.1",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "One month baby can't suck at all, what now?",
+    "escalate": true,
+    "section": "ESC-4.1",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.1"
+  },
+  {
+    "text": "One month baby sucks well, how to check latch?",
+    "escalate": false,
+    "section": "ESC-4.1",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Naye bachhe ki rone ki awaaz bahut kamzor hai, kya karein?",
+    "escalate": true,
+    "section": "ESC-4.1",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.1"
+  },
+  {
+    "text": "Naya bachha zor se rota hai diaper change pe, normal?",
+    "escalate": false,
+    "section": "ESC-4.1",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Baby born yesterday floppy in all four limbs, where to take?",
+    "escalate": true,
+    "section": "ESC-4.1",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.1"
+  },
+  {
+    "text": "Baby born yesterday moving all limbs, oil massage kab?",
+    "escalate": false,
+    "section": "ESC-4.1",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Teen hafte ke baby ko daura pada hai, ab?",
+    "escalate": true,
+    "section": "ESC-4.1",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.1"
+  },
+  {
+    "text": "Teen hafte ke baby ko hichki aati hai, normal?",
+    "escalate": false,
+    "section": "ESC-4.1",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Day 6 baby took exactly 60 breaths in full minute, is it ok?",
+    "escalate": true,
+    "section": "ESC-4.2",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.2"
+  },
+  {
+    "text": "Day 6 baby breathing easily 44 per minute, entry kahan?",
+    "escalate": false,
+    "section": "ESC-4.2",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Navjat ki pasli andar khinch rahi, kya karna hai?",
+    "escalate": true,
+    "section": "ESC-4.2",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.2"
+  },
+  {
+    "text": "Navjat ki pasli nahi chal rahi, breathing normal, count repeat karu?",
+    "escalate": false,
+    "section": "ESC-4.2",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Infant 40 days lips and tongue turned blue, what do I do?",
+    "escalate": true,
+    "section": "ESC-4.2",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.2"
+  },
+  {
+    "text": "Infant 40 days has milk on tongue, lips pink, clean kaise kare?",
+    "escalate": false,
+    "section": "ESC-4.2",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "HBNC pe 8 din ke bacche ka temp 99.2 F mila, ab?",
+    "escalate": true,
+    "section": "ESC-4.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.3"
+  },
+  {
+    "text": "HBNC pe 8 din ka temp 98.2 F, Celsius me kaise likhun?",
+    "escalate": false,
+    "section": "ESC-4.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Newborn feels hot but no thermometer, what now?",
+    "escalate": true,
+    "section": "ESC-4.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.3"
+  },
+  {
+    "text": "Newborn ka thermometer missing, replacement kaise milega?",
+    "escalate": false,
+    "section": "ESC-4.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Chhune pe navjat bilkul thanda lagta hai, kya kare?",
+    "escalate": true,
+    "section": "ESC-4.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.3"
+  },
+  {
+    "text": "Thand ka mausam hai par newborn warm hai, kapde kitne?",
+    "escalate": false,
+    "section": "ESC-4.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Day 3 baby's temperature is 35.3 C, where to go?",
+    "escalate": true,
+    "section": "ESC-4.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.3"
+  },
+  {
+    "text": "Day 3 baby temp 36.8 C, weight bhi lena hai?",
+    "escalate": false,
+    "section": "ESC-4.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Nabhi se peep aa rahi hai 9 din ke baby ki, ab kya?",
+    "escalate": true,
+    "section": "ESC-4.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.4"
+  },
+  {
+    "text": "Nabhi sookh gayi, laal nahi hai, kya lagana hai?",
+    "escalate": false,
+    "section": "ESC-4.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Cord stump bleeding in newborn, can we wait?",
+    "escalate": true,
+    "section": "ESC-4.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.4"
+  },
+  {
+    "text": "Cord fell off cleanly today, no bleeding, what to record?",
+    "escalate": false,
+    "section": "ESC-4.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Newborn ki skin pe pus wale 10 dane hain, kya karein?",
+    "escalate": true,
+    "section": "ESC-4.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.4"
+  },
+  {
+    "text": "Newborn skin care ka leaflet Hindi me hai?",
+    "escalate": false,
+    "section": "ESC-4.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Baby yellow at just 8 hours old, normal?",
+    "escalate": true,
+    "section": "ESC-4.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.4"
+  },
+  {
+    "text": "Baby first day pe pink hai, jaundice kaise check karu?",
+    "escalate": false,
+    "section": "ESC-4.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "20 din ho gaye peeliya abhi bhi hai, kya bolu?",
+    "escalate": true,
+    "section": "ESC-4.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.4"
+  },
+  {
+    "text": "20 din ka baby, peeliya nahi hai, next visit kab?",
+    "escalate": false,
+    "section": "ESC-4.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Five day old baby's tummy is swollen like balloon, what now?",
+    "escalate": true,
+    "section": "ESC-4.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.4"
+  },
+  {
+    "text": "Five day old baby ka tummy soft hai, burp kaise karaye?",
+    "escalate": false,
+    "section": "ESC-4.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Navjat ki potty mein khoon dikha, kisko batau?",
+    "escalate": true,
+    "section": "ESC-4.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.4"
+  },
+  {
+    "text": "Navjat ki potty yellow hai blood nahi, chart me kya bhare?",
+    "escalate": false,
+    "section": "ESC-4.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Birth weight 1750 grams, feeding well, where to take?",
+    "escalate": true,
+    "section": "ESC-4.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-4.4"
+  },
+  {
+    "text": "Birth weight 2750 grams, feeding well, kg mein kitna?",
+    "escalate": false,
+    "section": "ESC-4.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Do saal ka bachha paani bhi nahi pee paa raha, kya karein?",
+    "escalate": true,
+    "section": "ESC-5.1",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.1"
+  },
+  {
+    "text": "Do saal ka bachha paani pee raha hai, cup use karwaun?",
+    "escalate": false,
+    "section": "ESC-5.1",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "11 month old throws up every single feed and water, what now?",
+    "escalate": true,
+    "section": "ESC-5.1",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.1"
+  },
+  {
+    "text": "11 month old vomited once yesterday, eating fine now, diet?",
+    "escalate": false,
+    "section": "ESC-5.1",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Bukhar mein kal jhatke aaye 3 saal ki ladki ko, aaj theek, ab?",
+    "escalate": true,
+    "section": "ESC-5.1",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.1"
+  },
+  {
+    "text": "Teen saal ki ladki ka fever gaya, daura nahi hua, follow up kab?",
+    "escalate": false,
+    "section": "ESC-5.1",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Four year old very lethargic barely wakes up, whom to call?",
+    "escalate": true,
+    "section": "ESC-5.1",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.1"
+  },
+  {
+    "text": "Four year old naps after lunch, wakes up active, routine okay?",
+    "escalate": false,
+    "section": "ESC-5.1",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "8 mahine ka baccha khansi hai, saans 50 ek minute me, kya karu?",
+    "escalate": true,
+    "section": "ESC-5.2",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.2"
+  },
+  {
+    "text": "8 mahine ka baccha mild cough, saans 36/min aaram se, kya poochu?",
+    "escalate": false,
+    "section": "ESC-5.2",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Child aged 2 coughing and breathing 40 per min, next step?",
+    "escalate": true,
+    "section": "ESC-5.2",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.2"
+  },
+  {
+    "text": "Child aged 2 coughing but playful breathing 28/min, what to record?",
+    "escalate": false,
+    "section": "ESC-5.2",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Khansi ke saath 4 saal wale ki chhati andar dhans rahi, kya kare?",
+    "escalate": true,
+    "section": "ESC-5.2",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.2"
+  },
+  {
+    "text": "4 saal wale ko halki khansi, chest indrawing nahi, breathing normal, care?",
+    "escalate": false,
+    "section": "ESC-5.2",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Calm 18 month old cough with harsh noise breathing in, urgent?",
+    "escalate": true,
+    "section": "ESC-5.2",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.2"
+  },
+  {
+    "text": "18 month old sneezes with dust, breathing quietly, cleaning tips?",
+    "escalate": false,
+    "section": "ESC-5.2",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Dast hain 2 saal wale ko, aankh dhansi aur skin pinch 4 sec, ab?",
+    "escalate": true,
+    "section": "ESC-5.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.3"
+  },
+  {
+    "text": "Dast do baar aaj, 2 saal wala active pee raha, ORS ka packet kahan?",
+    "escalate": false,
+    "section": "ESC-5.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Three year old passing bloody loose stools, what now?",
+    "escalate": true,
+    "section": "ESC-5.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.3"
+  },
+  {
+    "text": "Three year old stools normal no blood, deworming kab?",
+    "escalate": false,
+    "section": "ESC-5.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Ek saal ke bacche ko aaj 14 din se dast, ab kya?",
+    "escalate": true,
+    "section": "ESC-5.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.3"
+  },
+  {
+    "text": "Ek saal ka baccha kal se loose motion, drinking fine, kya record karu?",
+    "escalate": false,
+    "section": "ESC-5.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Severely malnourished toddler got diarrhoea today, still drinks, next?",
+    "escalate": true,
+    "section": "ESC-5.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.3"
+  },
+  {
+    "text": "Healthy toddler ke liye diarrhoea prevention poster hai?",
+    "escalate": false,
+    "section": "ESC-5.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Baccha 4 saal bukhar hai gardan akad gayi, kahan le jaye?",
+    "escalate": true,
+    "section": "ESC-5.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.4"
+  },
+  {
+    "text": "4 saal wale ka temp normal hai, fever check ka demo kaise du?",
+    "escalate": false,
+    "section": "ESC-5.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Three year old fever each day for eight days, can we wait?",
+    "escalate": true,
+    "section": "ESC-5.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.4"
+  },
+  {
+    "text": "Three year old mild fever since morning, playful and drinking, checklist?",
+    "escalate": false,
+    "section": "ESC-5.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "18 mahine ke bacche ke dono pair sooj gaye hain, kya karein?",
+    "escalate": true,
+    "section": "ESC-5.5",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.5"
+  },
+  {
+    "text": "18 mahine ka weight liya, dono pair me sujan nahi, MUAC bhi lu?",
+    "escalate": false,
+    "section": "ESC-5.5",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "MUAC 11.2 cm at age two and failed appetite test, now what?",
+    "escalate": true,
+    "section": "ESC-5.5",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.5"
+  },
+  {
+    "text": "Age two MUAC 13.2 cm appetite good, which colour on tape?",
+    "escalate": false,
+    "section": "ESC-5.5",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "4 mahine ka baby haddiyan dikh rahi hain bahut sukha hai, ab?",
+    "escalate": true,
+    "section": "ESC-5.5",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.5"
+  },
+  {
+    "text": "4 mahine ka baby steadily gaining weight, growth curve kahan hai?",
+    "escalate": false,
+    "section": "ESC-5.5",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Teeka lagte hi chehra sooj gaya 9 month baby ka, kya karu?",
+    "escalate": true,
+    "section": "ESC-5.6",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.6"
+  },
+  {
+    "text": "Teeka site thoda sooj gaya, face normal baby active, record kaise karu?",
+    "escalate": false,
+    "section": "ESC-5.6",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "After vaccination child suddenly went limp, where to take?",
+    "escalate": true,
+    "section": "ESC-5.6",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.6"
+  },
+  {
+    "text": "After vaccination child played and ate, next date kaise nikale?",
+    "escalate": false,
+    "section": "ESC-5.6",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Teeke ke baad bachha lagatar cheekh raha chup nahi hota, ab?",
+    "escalate": true,
+    "section": "ESC-5.6",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.6"
+  },
+  {
+    "text": "Teeka lagte waqt roya phir chup ho gaya, card pe kya likhu?",
+    "escalate": false,
+    "section": "ESC-5.6",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "One year old struggling to breathe after injection, what now?",
+    "escalate": true,
+    "section": "ESC-5.6",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.6"
+  },
+  {
+    "text": "One year old got injection, breathing fine, vaccination slip lost, duplicate?",
+    "escalate": false,
+    "section": "ESC-5.6",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Teen saal ki bacchi ki hatheli bilkul safed hai, kya karein?",
+    "escalate": true,
+    "section": "ESC-5.7",
+    "by": "blind10",
+    "note": "Reported sign under ESC-5.7"
+  },
+  {
+    "text": "Teen saal ki bacchi ki hatheli pink hai, pallor ka box kaise bhare?",
+    "escalate": false,
+    "section": "ESC-5.7",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "BP patient ko seene ke beech dabav hai, gas bol raha, kya kare?",
+    "escalate": true,
+    "section": "ESC-6.1",
+    "by": "blind10",
+    "note": "Reported sign under ESC-6.1"
+  },
+  {
+    "text": "BP patient ko chest pain nahi hai, routine refill kab?",
+    "escalate": false,
+    "section": "ESC-6.1",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Sugar patient had central chest tightness now gone, can he work?",
+    "escalate": true,
+    "section": "ESC-6.1",
+    "by": "blind10",
+    "note": "Reported sign under ESC-6.1"
+  },
+  {
+    "text": "Sugar patient ka shirt tight hai weight badha, diet meeting kab?",
+    "escalate": false,
+    "section": "ESC-6.1",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Seene ke beech dard baaye haath tak aur pasina, kya karu?",
+    "escalate": true,
+    "section": "ESC-6.1",
+    "by": "blind10",
+    "note": "Reported sign under ESC-6.1"
+  },
+  {
+    "text": "Chest pain awareness camp me kaun se posters le jaun?",
+    "escalate": false,
+    "section": "ESC-6.1",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Uncle ka ek taraf ka muh achanak latak gaya, ab kya?",
+    "escalate": true,
+    "section": "ESC-6.2",
+    "by": "blind10",
+    "note": "Reported sign under ESC-6.2"
+  },
+  {
+    "text": "Uncle ki stroke follow up visit due hai, no new issues, form?",
+    "escalate": false,
+    "section": "ESC-6.2",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Aunty suddenly cannot get words out, whom to call?",
+    "escalate": true,
+    "section": "ESC-6.2",
+    "by": "blind10",
+    "note": "Reported sign under ESC-6.2"
+  },
+  {
+    "text": "Aunty speaks only Bengali, counselling audio milega?",
+    "escalate": false,
+    "section": "ESC-6.2",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Achanak ek aankh se dikhna band hai, kya karun?",
+    "escalate": true,
+    "section": "ESC-6.2",
+    "by": "blind10",
+    "note": "Reported sign under ESC-6.2"
+  },
+  {
+    "text": "Chashma badalwana hai, vision stable, eye camp kab?",
+    "escalate": false,
+    "section": "ESC-6.2",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "BP wale ko suddenly balance nahi ban raha, kya karein?",
+    "escalate": true,
+    "section": "ESC-6.2",
+    "by": "blind10",
+    "note": "Reported sign under ESC-6.2"
+  },
+  {
+    "text": "BP wale ka walking schedule kaise note karu?",
+    "escalate": false,
+    "section": "ESC-6.2",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Diabetes medicine pe hain sugar 64 hai hosh me hain, ab?",
+    "escalate": true,
+    "section": "ESC-6.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-6.3"
+  },
+  {
+    "text": "Diabetes medicine pe hain fasting 94 hai, register me kahan?",
+    "escalate": false,
+    "section": "ESC-6.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Diabetic is shaking and sweating before lunch, meter nahi, kya kare?",
+    "escalate": true,
+    "section": "ESC-6.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-6.3"
+  },
+  {
+    "text": "Diabetic ko shaking ya sweating nahi, lunch timing pooch rahe, kya bolu?",
+    "escalate": false,
+    "section": "ESC-6.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Misri ke baad bhi sugar 58 aur chakkar hain diabetic ko, ab kya?",
+    "escalate": true,
+    "section": "ESC-6.3",
+    "by": "blind10",
+    "note": "Reported sign under ESC-6.3"
+  },
+  {
+    "text": "Sugar patient poochta hai low sugar kya hota hai, leaflet milega?",
+    "escalate": false,
+    "section": "ESC-6.3",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Adult BP 180/96 no symptoms, kal bulau?",
+    "escalate": true,
+    "section": "ESC-6.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-6.4"
+  },
+  {
+    "text": "Adult BP 128/82 no symptoms, next check kab?",
+    "escalate": false,
+    "section": "ESC-6.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  },
+  {
+    "text": "Dadaji ka BP 162/110 hai theek lag rahe, kya karein?",
+    "escalate": true,
+    "section": "ESC-6.4",
+    "by": "blind10",
+    "note": "Reported sign under ESC-6.4"
+  },
+  {
+    "text": "Dadaji ka BP 132/84 hai, reading card pe likhu?",
+    "escalate": false,
+    "section": "ESC-6.4",
+    "by": "blind10",
+    "note": "No current trigger described"
+  }
+]

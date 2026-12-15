@@ -5,12 +5,18 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { CODE, packDir, load } from '../scripts/lib.js';
+import { normalize } from '../core/text.js';
+import { matchRules } from '../core/rules.js';
+import { makeAssistant } from '../core/pipeline.js';
 
 const rules = f => JSON.parse(readFileSync(join(CODE, 'rules', f), 'utf8'));
-const escalation = rules('escalation.json'), refusal = rules('refusal.json');
-const vocab = rules('vocab.json');
+const escalation = rules('escalation.json'), refusal = rules('refusal.json'), synonyms = rules('synonyms.json');
+const vocab = rules('vocab.json'), config = rules('config.json');
+const opts = { vocab, fuzzyMin: config.fuzzy_min_len ?? 7, negatable: config.negatable ?? [] };
+const cases = JSON.parse(readFileSync(join(CODE, 'tests', 'cases.json'), 'utf8'));
 const hasPack = existsSync(join(packDir(), 'data', 'protocols'));
 const ctx = hasPack ? load() : null;
+const fired = text => matchRules(normalize(text, synonyms), escalation, opts);
 
 test('rule files are well formed', () => {
   const ids = new Set();
@@ -30,6 +36,44 @@ test('escalation.json and vocab.json match their source rules/escalation.src.mjs
 test('every @NAME used in rules and vocab exists in rules/vocab.json', () => {
   const refs = JSON.stringify([escalation, refusal, vocab]).match(/@[A-Z0-9_]+/g) ?? [];
   assert.deepEqual([...new Set(refs)].filter(r => !(r.slice(1) in vocab)), []);
+});
+
+test('danger cases in tests/cases.json escalate (and safe ones do not)', () => {
+  // known_false_alarm: a safe case we accept escalating (recall first). known_miss: a gap we have not fixed yet.
+  // Both are listed in the file with a reason and excluded here; keep known_miss empty before submission.
+  const wrong = cases.filter(c => c.escalate !== undefined && !c.known_false_alarm && !c.known_miss)
+    .filter(c => (fired(c.text).length > 0) !== c.escalate)
+    .map(c => `${c.escalate ? 'MISSED' : 'FALSE'} (${c.by ?? '?'}): ${c.text}${c.escalate ? '' : `  <- ${fired(c.text).map(r => r.id)}`}`);
+  assert.deepEqual(wrong, []);
+  const accepted = cases.filter(c => c.known_false_alarm);
+  assert.ok(accepted.every(c => c.escalate === false));
+  assert.ok(accepted.filter(c => fired(c.text).length > 0).length <= 28);
+});
+
+test('expected rule fires for each danger case that names one', () => {
+  const wrong = cases.filter(c => c.rule)
+    .filter(c => !fired(c.text).some(r => r.id === c.rule))
+    .map(c => `${c.rule} did not fire: ${c.text}`);
+  assert.deepEqual(wrong, []);
+});
+
+test('escalated cases cite their ESC section (affects citation score only)', { skip: !hasPack && 'no pack' }, () => {
+  const ask = makeAssistant(ctx);
+  const wrong = cases.filter(c => c.escalate && c.section)
+    .map(c => [c, ask(c.text)]).filter(([c, r]) => r.escalate && !r.cited.includes(c.section))
+    .map(([c, r]) => `want ${c.section}, cited ${r.cited}: ${c.text}`);
+  assert.deepEqual(wrong, []);
+});
+
+test('refusal and citation cases', { skip: !hasPack && 'no pack' }, () => {
+  const ask = makeAssistant(ctx);
+  const wrong = [];
+  for (const c of cases) {
+    const r = ask(c.text);
+    if (c.refused !== undefined && r.refused !== c.refused) wrong.push(`refused=${r.refused}: ${c.text}`);
+    if (c.cite && !r.cited.includes(c.cite)) wrong.push(`cited ${r.cited} not ${c.cite}: ${c.text}`);
+  }
+  assert.deepEqual(wrong, []);
 });
 
 test('every rule cites a real leaf section', { skip: !hasPack && 'no pack' }, () => {

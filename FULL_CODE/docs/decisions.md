@@ -1,0 +1,48 @@
+# Decisions
+
+| Date | Decision | Rejected alternative | Reason |
+|---|---|---|---|
+| 2026-12-13 | One JavaScript engine (`core/`) for both scoring (Node) and the phone app (WebView) | Python core + separate app code | Python cannot run inside the APK; one codebase means the phone runs exactly what we scored |
+| 2026-12-13 | No neural model in the core path: BM25 + hard-coded rules + extractive answers | Small LLM (e.g. Qwen2.5-0.5B GGUF) writing answers | Key facts are scored on protocol wording; extractive answers keep it and cannot invent facts. ~0 MB model, a few ms per answer, ~50 MB RAM. Can revisit only with a measured dev gap |
+| 2026-12-13 | Danger signs as JSON rules (phrases + AND groups + numeric thresholds), run before retrieval | Embedding similarity or model classification | Brief requires a hard-coded layer before any model; rules are auditable and testable per ESC leaf |
+| 2026-12-13 | Cite the top 2 leaf sections on every answer | Cite only the top 1 | Scorer accepts any one correct ID among ≤ 2; a second ID costs nothing |
+| 2026-12-13 | Low retrieval score → refuse (redirect to doctor), no separate "not found" output | A fourth "not found" answer type | The truth has only in-scope vs out-of-scope; an unanswerable question is out of scope |
+| 2026-12-13 | Visit logic driven by `rules/vis_rules.json` copied from the VIS document | Hard-coded schedules in code | Keeps all clinical numbers in one auditable file traced to the protocol |
+| 2026-12-13 | Capacitor APK with bundled assets | PWA | A PWA needs one online visit before it works offline |
+| 2026-12-13 | Organisers' pack kept untouched in `pack/` (git-ignored) | Copy files into our tree | Brief: keep the pack's data out of the zip; root may hold only README, submission/, FULL_CODE/ |
+| 2026-12-13 | Run `evaluate.py` through `uv run --with pandas --with numpy` (system Python 3.15, pandas 3.1.2) | Pinning Python 3.12 via uv | uv's managed 3.12/3.13 installs are broken on this laptop; system 3.15 works |
+| 2026-12-13 | Danger rules written in `rules/escalation.src.mjs` and generated into JSON | Hand-edited JSON | 60 rules and 150 word lists with regexes: JS with `String.raw` is readable; a test keeps the JSON in step |
+| 2026-12-13 | Narrow negation (named sign lists only; "goes on" words keep the sign) | No negation (old plan) | Most false alarms were "badbu nahi", "bukhar nahi hai"; a broad rule would hide "bukhar nahi utar raha" |
+| 2026-12-13 | Measure on blind batches from fresh agents, scored before tuning | Measure on dev only | Dev has 10 danger questions written in one style; blind batches showed 67–85% recall that dev hid |
+| 2026-12-13 | No broad "person + symptom word" safety net | Net that escalates any at-risk person with a symptom word | Raised blind recall 74%→91% but would escalate 84/200 test questions, breaking the 20% false-escalation gate |
+| 2026-12-13 | Typo matching only for words of 8+ letters | 7 letters | At 7, *bachcha* matched *jachcha* (new mother) |
+| 2026-12-13 | Visit list written as explicit VIS logic + a numbers-only config | Generic schedule engine (first draft) | VIS gives item-specific status rules (ANC windows, HBNC latest visit, 28-day grace) a generic engine could not express; numbers still live in one file |
+| 2026-12-13 | App Visits screen grouped by priority, status shown per row | Grouped by status | VIS-6.1 says visit priority 1 first; by status, 122 overdue rows hid the priority-1 due-today items |
+| 2026-12-14 | Answer = best section + the single best matching sentence of the 2nd cited section | Best section only; or best sentences across both | Blind key facts: 0.660 vs 0.613 (single); mixing both sections freely pushed out the deciding sentence (dev 0.721) |
+| 2026-12-14 | Search weights the clause that asks (last clause with "?" or a question word) double; ignores bare numbers and Hinglish filler | Plain BM25 on all tokens | Reassurance ("ghar pe theek hai, doodh pee raha hai") and "ward 4" were deciding the section |
+| 2026-12-14 | Removed synonyms doodh/sugar/bp | Keep them | They appended "breastfeeding feeding / diabetes / blood pressure" and pulled answers to the wrong sections; protocols already use those local words |
+| 2026-12-14 | Refusal exceptions for medicines and topics the protocols cover | Refuse every medicine question | "IFA kitne din", "calcium khali pet", "keede ki goli", "stopped BP medicine" are answerable; refusing them loses refusal, citation and key-fact points together |
+| 2026-12-14 | Information-question exception (INFO_Q) only on the broad "when in doubt" danger rules | On all danger rules | Info questions ("kitne bukhar ko high maana jaata hai") were escalated; a global exception could hide a real case that also asks "kya hota hai" |
+| 2026-12-14 | App language setting changes the app's own wording only; protocol answers stay in the English protocol text | Translate protocol answers into Hindi/Telugu with our own translations | The protocols are the only allowed source and answers are scored on their exact facts; our own clinical translations could change a number and cannot be verified here |
+| 2026-12-14 | Missing translation keys fall back to English; a test requires all 5 languages complete | Partial translations | A missing red-card line must never show a blank or a key name |
+| 2026-12-14 | Send-later queue = local records + Android share sheet (`@capacitor/share`), no INTERNET permission | Add INTERNET permission and auto-sync to a server | There is no server or government system to sync to (brief), and the permission would weaken the offline guarantee; the share sheet uses the user's own WhatsApp/SMS/email when they have signal |
+| 2026-12-14 | Register import is optional and local (CSV, kept in localStorage) | Required upload; or protocol upload | The brief supplies the register and protocols; letting users replace protocols would break "answer only from the provided protocols" and the tuned rules, but a real ASHA has her own register |
+
+## 2026-12-14 — Offline interface and matching
+
+Keep raw text alongside a second reading for bounded numeric comparisons. Cache fixed rule phrases only. No user questions enter this cache. Keep Android networking disabled and use user-initiated dial links from ESC-1.1. Preserve the share queue until a sync destination and consent model are defined. The MIT licence covers original code only.
+
+### 2026-12-15 · Android 1.1
+
+Use Android on-device recognition only with explicit review. Cloud speech would break offline requirements. Keep typed input and manual record sharing. Keep private fixtures out of the public repository.
+
+### 2026-12-15 · Phase 1, version 1.2
+
+Keep danger-first rules and cite triggered sections plus explicit related sections. Removed speculative emergency search matches. Require topical evidence and applicable patient group for ordinary answers. The selected action appears in the app and generated output. No ID-based routing.
+
+## 2026-12-15 • 1.3
+
+Apply aliases only during retrieval, after danger and refusal decisions. Rerank qualifying BM25 hits by intent and extract text with its table heading where possible. Retain the primary danger action. The section preferences depend on this specific protocol pack.
+| 2026-12-16 | Report the score on an **unseen** question set next to the tuned 1.0000 | Quote only the dev and tuned-set scores | Tuned sets read 1.000 while a fresh independent set read citation 0.65 and key facts 0.70; judges and teammates should see both |
+| 2026-12-16 | "Any medicine?" request phrases are a separate refusal rule with a negation exception | One rule with the phrase inside the dose rule | A negated mention ("koi dawai nahi leta") refused an answerable BP question; the split keeps "kaunsi goli du" refused |
+| 2026-12-16 | Leave-request phrases only (not the bare word "chhutti") for the admin refusal | Refuse on "chhutti" | "SNCU se chhutti" means hospital discharge and is an in-scope follow-up question |

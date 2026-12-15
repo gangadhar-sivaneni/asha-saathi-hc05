@@ -28,7 +28,11 @@ const aliases = {
   rojulu:'days', khatam:'ends', csv:'columns', fields:'columns', headers:'columns', header:'columns', operation:'caesarean',
   khaane:'food', khane:'food', bukhar:'fever', halka:'mild', tareekh:'date',
   हफ्तों:'weeks', chhoota:'missed', mahiney:'months',
-  mr2:'mr 2', fipv3:'fipv 3', उम्र:'age', umar:'age', vayasu:'age'
+  mr2:'mr 2', fipv3:'fipv 3', उम्र:'age', umar:'age', vayasu:'age',
+  // Hindi-script spellings of Latin protocol terms (search only)
+  कैल्शियम:'calcium', आयरन:'iron', फोलिक:'folic', एसिड:'acid', एमआर:'mr', एचपीवी:'hpv', एचबीएनसी:'hbnc', जेएसएसके:'jssk',
+  डीपीटी:'dpt', पेंटा:'penta', ओपीवी:'opv', बीसीजी:'bcg', आईएफए:'ifa', ओआरएस:'ors', टीडी:'td', टीटी:'tt', एएनसी:'anc',
+  बीपी:'bp', एमयूएसी:'muac', गोली:'tablet', लाल:'red', रंग:'colour', सेंटीमीटर:'cm', टेप:'tape'
 };
 
 // Prefer the document addressing the requested task, even when surrounding
@@ -174,7 +178,8 @@ function applicableHits(hits, norm, terms, ix) {
   const anchors = terms.filter(t => !STOP.has(t) && !generic.has(t) && !/^\d/.test(t));
   if (/\b(?:which|what|choose|recommend|suggest)\s+(?:\w+ ){0,2}(?:drug|medication|medicine|antibiotic|syrup|pill|ointment|cream|tablet)s?\b/.test(q)
       || /\b(?:drug|medicine|pill|syrup|tablet) (?:should|can|could) i give\b/.test(q)) return [];
-  const knownTopic = terms.some(w => /^(?:zinc|ors|iron|ifa|folic|calcium|vitamin|vaccine|tika|td|tt|bcg|opv|ipv|fipv|rvv|pcv|dpt|penta|pentavalent|mr|hpv|hepb|rota|rotavirus|hep|hepatitis)$/.test(w));
+  // Protocol topics where "dose" means a recorded vaccine/supplement dose, not a medicine to prescribe.
+  const knownTopic = terms.some(w => /^(?:zinc|ors|iron|ifa|folic|calcium|vitamin|vaccine|tika|td|tt|bcg|opv|ipv|fipv|rvv|pcv|dpt|penta|pentavalent|mr|hpv|hepb|rota|rotavirus|hep|hepatitis|session|mcp|register|vhnd|tikakaran|immunisation|immunization|hbnc|anc|jssk|muac)$/.test(w));
   if (dose && !knownTopic && !deworm && !supplement &&
       /\b(?:dose|dosage|dosing|mg|medicine|syrup|injection|tablet|capsule|drug|ointment|cream|antibiotic|pill|drops)\b|दवा|మందు/.test(q)) return [];
   return hits.filter(({section: {id}}) => {
@@ -241,7 +246,7 @@ export function makeAssistant({ sections, escalation, refusal, synonyms, keyword
       .filter(h => h.score >= (config.min_score ?? 0)), terms, vis).slice(0, 2);
     terms.push(...hints);
     // Ordinal words help select a table row but should not promote unrelated schedules.
-    const ordinal = { pehla: '1st', doosra: '2nd', dusra: '2nd', teesra: '3rd', chautha: '4th' };
+    const ordinal = { pehla: '1st', doosra: '2nd', dusra: '2nd', teesra: '3rd', chautha: '4th', पहला: '1st', पहली: '1st', दूसरा: '2nd', तीसरा: '3rd', चौथा: '4th' };
     for (const word of norm.tokens) if (Object.hasOwn(ordinal, word)) terms.push(ordinal[word]);
     const ref = matchRules(norm, refusal, opts);
     if (ref.length || !hits.length || hits[0].score < (config.min_score ?? 0)) {

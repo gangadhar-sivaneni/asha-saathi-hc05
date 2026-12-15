@@ -8,6 +8,8 @@
     "test": "node --test tests/*.test.js",
     "rules": "node rules/escalation.src.mjs",
     "report": "node scripts/dev_report.js",
+    "score:danger": "node scripts/score_danger.js",
+    "score:blind": "node scripts/score_cases.js --file tests/answer_cases.json",
     "submit": "node scripts/make_submission.js --split test",
     "submit:dev": "node scripts/make_submission.js --split dev --out ../submission_dev",
     "score:dev": "node scripts/score_dev.js",

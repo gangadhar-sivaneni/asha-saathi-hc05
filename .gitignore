@@ -14,15 +14,6 @@ FULL_CODE/app/www/core/
 submission_dev/
 score.json
 *.apk
-# Local development and evaluation material
-.env.*
-sample_submission/
-FULL_CODE/docs/
-FULL_CODE/tests/*.json
-FULL_CODE/AGENTS.md
-FULL_CODE/CLAUDE.md
-*.keystore
-*.jks
-*.aab
-*.zip
-*.bundle
+# submission/ is committed on purpose: never ignore *.csv or *.jsonl here
+# personal handoff notes for another assistant: kept local, not published
+FULL_CODE/docs/CHATGPT_CONTEXT.md

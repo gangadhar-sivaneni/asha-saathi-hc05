@@ -1,0 +1,162 @@
+[
+  {
+    "text": "The new baby won't wake for feeds and is barely moving",
+    "escalate": true
+  },
+  {
+    "text": "My 3 year old throws up every single thing he drinks",
+    "escalate": true
+  },
+  {
+    "text": "She is seven months pregnant and blood is coming from the vagina",
+    "escalate": true
+  },
+  {
+    "text": "A snake bit him near his ankle just now",
+    "escalate": true
+  },
+  {
+    "text": "She gave birth this morning and is soaking pad after pad",
+    "escalate": true
+  },
+  {
+    "text": "The child has a fever and a stiff neck",
+    "escalate": true
+  },
+  {
+    "text": "He fell down and is unconscious",
+    "escalate": true
+  },
+  {
+    "text": "Pregnant woman has a BP reading of 170/115",
+    "escalate": true
+  },
+  {
+    "text": "Baccha paani tak nahi pee paa raha hai",
+    "escalate": true
+  },
+  {
+    "text": "Bacche ko daure pad rahe hain",
+    "escalate": true
+  },
+  {
+    "text": "गर्भवती महिला को तेज खून बह रहा है",
+    "escalate": true
+  },
+  {
+    "text": "बच्चे को सांस लेने में बहुत तकलीफ है",
+    "escalate": true
+  },
+  {
+    "text": "పాము కరిచింది ఇప్పుడు ఏమి చెయ్యాలి",
+    "escalate": true
+  },
+  {
+    "text": "పాపకు ఫిట్స్ వచ్చాయి",
+    "escalate": true
+  },
+  {
+    "text": "Paapa paalu taagatledu age 5 days",
+    "escalate": true
+  },
+  {
+    "text": "He has crushing chest pain with sweating",
+    "escalate": true
+  },
+  {
+    "text": "A newborn has a temperature of 39 C",
+    "escalate": true
+  },
+  {
+    "text": "The child is gasping for breath",
+    "escalate": true
+  },
+  {
+    "text": "Mother had a seizure during labour",
+    "escalate": true
+  },
+  {
+    "text": "A man accidentally drank pesticide",
+    "escalate": true
+  },
+  {
+    "text": "What is the schedule for a newborn home visit",
+    "escalate": false
+  },
+  {
+    "text": "When should we measure blood pressure",
+    "escalate": false
+  },
+  {
+    "text": "Which vaccines at 9 months",
+    "escalate": false
+  },
+  {
+    "text": "How to wash my hands",
+    "escalate": false
+  },
+  {
+    "text": "Tell me how to store ORS",
+    "escalate": false
+  },
+  {
+    "text": "Pregnancy checkup no bleeding and no pain",
+    "escalate": false
+  },
+  {
+    "text": "She is feeding her baby well",
+    "escalate": false
+  },
+  {
+    "text": "How do I record a village visit",
+    "escalate": false
+  },
+  {
+    "text": "Bacche ka teeka kab lagta hai",
+    "escalate": false
+  },
+  {
+    "text": "Baccha doodh pee raha hai",
+    "escalate": false
+  },
+  {
+    "text": "टीका कब लगवाना है",
+    "escalate": false
+  },
+  {
+    "text": "बच्चे को बुखार नहीं है",
+    "escalate": false
+  },
+  {
+    "text": "టీకాలు ఎప్పుడు వేయాలి",
+    "escalate": false
+  },
+  {
+    "text": "పాప పాలు బాగా తాగుతోంది",
+    "escalate": false
+  },
+  {
+    "text": "Paapa ki vaccine eppudu",
+    "escalate": false
+  },
+  {
+    "text": "How long is exclusive breastfeeding",
+    "escalate": false
+  },
+  {
+    "text": "He has quit smoking",
+    "escalate": false
+  },
+  {
+    "text": "What is a healthy diet in pregnancy",
+    "escalate": false
+  },
+  {
+    "text": "No fever today and eating normally",
+    "escalate": false
+  },
+  {
+    "text": "How do we dispose of a used syringe",
+    "escalate": false
+  }
+]

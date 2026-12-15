@@ -1,0 +1,2796 @@
+[
+ {
+  "text": "naye bachche ko pehla nehlana kitne ghante baad? dadi jaldi nehlane ko bol rahi",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "HBNC-2.2"
+  ],
+  "key_facts": [
+   "Do not bathe the baby for the first 48 hours"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Do not bathe the baby for the first 48 hours",
+    "48 ghante",
+    "48 hours"
+   ]
+  ]
+ },
+ {
+  "text": "BCG wali jagah pe chhota ghav ban gaya hai 2 mahine ka bachcha, kya ye normal hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-3.1"
+  ],
+  "key_facts": [
+   "heals leaving a scar"
+  ],
+  "key_fact_alternatives": [
+   [
+    "heals leaving a scar",
+    "normal",
+    "scar"
+   ]
+  ]
+ },
+ {
+  "text": "pregnancy me BP kitna hone par high maante hain aur kitni baar naap ke confirm karte hain?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-4.1"
+  ],
+  "key_facts": [
+   "140 mmHg or more",
+   "at least 4 hours apart"
+  ],
+  "key_fact_alternatives": [
+   [
+    "140 mmHg or more",
+    "140/90",
+    "140"
+   ],
+   [
+    "at least 4 hours apart",
+    "4 ghante",
+    "4 hours"
+   ]
+  ]
+ },
+ {
+  "text": "CBAC form me score kitna ho to pehle screening me rakhein?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "NCD-1.1"
+  ],
+  "key_facts": [
+   "score above 4"
+  ],
+  "key_fact_alternatives": [
+   [
+    "score above 4",
+    "4 se upar",
+    "above 4"
+   ]
+  ]
+ },
+ {
+  "text": "tike ke baad kaunsa reaction serious maana jata hai jisme turant refer karte hain, ek baar list sunao",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-5.6"
+  ],
+  "key_facts": [
+   "persistent screaming after a vaccine"
+  ],
+  "key_fact_alternatives": [
+   [
+    "persistent screaming after a vaccine",
+    "limp or unresponsive",
+    "persistent screaming"
+   ]
+  ]
+ },
+ {
+  "text": "mera phone ka recharge kitne ka karun, data jaldi khatam ho jata hai",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "bachche ke pet pe lal gol daane aur khujli hai, daad hai kya, konsi cream lagayein?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "dast teen din me ruk gaya, zinc ab band kar dein ya chalu rakhein, kitne din?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "CHD-1.3"
+  ],
+  "key_facts": [
+   "14 days",
+   "even if the diarrhoea stops"
+  ],
+  "key_fact_alternatives": [
+   [
+    "14 days",
+    "14 din"
+   ],
+   [
+    "even if the diarrhoea stops",
+    "dast ruk jaye tab bhi"
+   ]
+  ]
+ },
+ {
+  "text": "garbhwati ko iron ki goli ke saath hi bukhar aa gaya halka, goli chalu rakhun ya rok dun?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-2.2"
+  ],
+  "key_facts": [
+   "IFA is held during acute illness"
+  ],
+  "key_fact_alternatives": [
+   [
+    "IFA is held during acute illness",
+    "rok do",
+    "restart after the illness"
+   ]
+  ]
+ },
+ {
+  "text": "dast kitne din se jyada chale to refer karna hota hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-5.3"
+  ],
+  "key_facts": [
+   "Diarrhoea for 14 days or more"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Diarrhoea for 14 days or more",
+    "14 din",
+    "14 days"
+   ]
+  ]
+ },
+ {
+  "text": "bachche ko khansi ho to tez saans ka matlab kitni ginti 12 mahine se 5 saal me, aur kaunsa awaaz stridor hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-5.2"
+  ],
+  "key_facts": [
+   "40 per minute or more"
+  ],
+  "key_fact_alternatives": [
+   [
+    "40 per minute or more",
+    "40",
+    "stridor"
+   ]
+  ]
+ },
+ {
+  "text": "is mahine ka honorarium kab aayega mere account me?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "बच्चे को नहलाना जन्म के कितने घंटे बाद शुरू करें?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "HBNC-2.2"
+  ],
+  "key_facts": [
+   "first 48 hours"
+  ],
+  "key_fact_alternatives": [
+   [
+    "first 48 hours",
+    "48 घंटे",
+    "48 ghante"
+   ]
+  ]
+ },
+ {
+  "text": "9 mahine ki hai, bas sham ko pairon me halki sujan, BP normal hai aur koi shikayat nahi, kya ye khatre wali baat hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-4.2"
+  ],
+  "key_facts": [
+   "not by itself a danger sign"
+  ],
+  "key_fact_alternatives": [
+   [
+    "not by itself a danger sign",
+    "danger sign nahi",
+    "Mild swelling of the feet alone"
+   ]
+  ]
+ },
+ {
+  "text": "peele rang me 12 cm aaya, matlab kaun si category aur range kya hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "NUT-1.2"
+  ],
+  "key_facts": [
+   "11.5–12.4 cm"
+  ],
+  "key_fact_alternatives": [
+   [
+    "11.5–12.4 cm",
+    "MAM",
+    "yellow"
+   ]
+  ]
+ },
+ {
+  "text": "agar pakka nahi pata ki danger sign hai ya nahi, to maan ke chalein ya wait karein?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-1.2"
+  ],
+  "key_facts": [
+   "treat it as present and refer"
+  ],
+  "key_fact_alternatives": [
+   [
+    "treat it as present and refer",
+    "refer",
+    "maan lo"
+   ]
+  ]
+ },
+ {
+  "text": "NCD marij ki last BP check ki date register me khali hai to list me kya status?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "VIS-5.3"
+  ],
+  "key_facts": [
+   "If no check date is recorded, the follow-up is overdue"
+  ],
+  "key_fact_alternatives": [
+   [
+    "If no check date is recorded, the follow-up is overdue",
+    "overdue"
+   ]
+  ]
+ },
+ {
+  "text": "2 mahine se 5 saal ke bachche me general danger signs kaun se hote hain? list yaad nahi aa rahi",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-5.1"
+  ],
+  "key_facts": [
+   "Not able to drink or breastfeed"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Not able to drink or breastfeed",
+    "Vomits everything",
+    "Lethargic or unconscious"
+   ]
+  ]
+ },
+ {
+  "text": "bachche ko kaali khansi (whooping cough) hai kya, kaise pehchanein?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "kam wajan wale bachche ke liye extra kitne visit hote hain MCP card ke hisab se",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "HBNC-1.2"
+  ],
+  "key_facts": [
+   "three extra home visits"
+  ],
+  "key_fact_alternatives": [
+   [
+    "three extra home visits",
+    "3 extra",
+    "teen extra"
+   ]
+  ]
+ },
+ {
+  "text": "garbhwati ko subah halki ulti aati hai, uske liye kaunsi goli de dun?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "kal baarish hogi kya, kheti ke liye pooch rahi hu",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "register me kisi ne penta1 kisi ne PENTA 1 likha hai, ye alag-alag dose hain kya?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "VIS-1.4"
+  ],
+  "key_facts": [
+   "all mean Penta-1"
+  ],
+  "key_fact_alternatives": [
+   [
+    "all mean Penta-1",
+    "ek hi",
+    "same"
+   ]
+  ]
+ },
+ {
+  "text": "delivery ke baad pad kitni jaldi bhar jaye to ise heavy bleeding ginte hain, ye batao taaki family ko samjha sakun",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-3.1"
+  ],
+  "key_facts": [
+   "less than 5 minutes"
+  ],
+  "key_fact_alternatives": [
+   [
+    "less than 5 minutes",
+    "5 minute se kam",
+    "5 min"
+   ]
+  ]
+ },
+ {
+  "text": "cefixime kitne din tak dena chahiye gale ke infection me?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "visit list ki file me kaun se columns hone chahiye?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "VIS-6.2"
+  ],
+  "key_facts": [
+   "member_id, due_item, priority"
+  ],
+  "key_fact_alternatives": [
+   [
+    "member_id, due_item, priority",
+    "member_id"
+   ]
+  ]
+ },
+ {
+  "text": "typhoid ka ilaaj ghar pe kaise karein, kaunsi dawai teen din tak?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "1.5 saal ke bachche ko har patle dast ke baad kitna ORS dein?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "CHD-1.2"
+  ],
+  "key_facts": [
+   "50 to 100 ml"
+  ],
+  "key_fact_alternatives": [
+   [
+    "50 to 100 ml",
+    "50-100 ml"
+   ]
+  ]
+ },
+ {
+  "text": "kal cricket match me kaun jeeta, score kya tha?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "teesra checkup 30th week me karwa dein to chalega? bas confirm karna tha",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-1.2"
+  ],
+  "key_facts": [
+   "Between 28 and 34 weeks"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Between 28 and 34 weeks",
+    "28 se 34 hafte",
+    "28-34 weeks"
+   ]
+  ]
+ },
+ {
+  "text": "X-ray me chhati me dhabba dikha, ye kya bimari hai?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "aankh me motiyabind hai, operation kahan aur kab karwayein?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "naye bachche me doodh peena aur ro ne ke kaunse badlav danger sign me aate hain, list bata do",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-4.1"
+  ],
+  "key_facts": [
+   "Cry weak or stopped"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Cry weak or stopped",
+    "Feeding less or stopped / unable to suck",
+    "kamzor ro"
+   ]
+  ]
+ },
+ {
+  "text": "HRP-followup list me roz kyun dikhta hai aur kiske liye?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "VIS-2.3"
+  ],
+  "key_facts": [
+   "HRP-followup"
+  ],
+  "key_fact_alternatives": [
+   [
+    "HRP-followup",
+    "every day's list",
+    "due_today"
+   ]
+  ]
+ },
+ {
+  "text": "एमआर का पहला टीका कब लगता है बच्चे को?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-2.3"
+  ],
+  "key_facts": [
+   "9 completed months"
+  ],
+  "key_fact_alternatives": [
+   [
+    "9 completed months",
+    "9 महीने",
+    "9 months"
+   ]
+  ]
+ },
+ {
+  "text": "tape ka rang lal kitne cm par aata hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "NUT-1.2"
+  ],
+  "key_facts": [
+   "below 11.5 cm"
+  ],
+  "key_fact_alternatives": [
+   [
+    "below 11.5 cm",
+    "11.5 cm se kam",
+    "SAM"
+   ]
+  ]
+ },
+ {
+  "text": "nasbandi ke baad kitne din aaram karna chahiye, kaunsa tarika behtar hai?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "sugar ke marij me low sugar ke dauran agar hosh me ho to turant kya dena hai, aur MO ke paas kab bhejein?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-6.3"
+  ],
+  "key_facts": [
+   "sugar, misri or a toffee at once"
+  ],
+  "key_fact_alternatives": [
+   [
+    "sugar, misri or a toffee at once",
+    "same day",
+    "misri"
+   ]
+  ]
+ },
+ {
+  "text": "2nd trimester me Hb 10.2 aaya, koi shikayat nahi, iska matlab kitni kami hui?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-3.1"
+  ],
+  "key_facts": [
+   "9.5–10.4"
+  ],
+  "key_fact_alternatives": [
+   [
+    "9.5–10.4",
+    "mild",
+    "halki"
+   ]
+  ]
+ },
+ {
+  "text": "sonography report me AFI 6 likha hai, kya ye theek hai?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "9 mahine par Vitamin A syrup ki pehli dose kitni deni hai MR ke saath?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-2.3"
+  ],
+  "key_facts": [
+   "1 lakh IU, 1 ml"
+  ],
+  "key_fact_alternatives": [
+   [
+    "1 lakh IU, 1 ml",
+    "1 lakh IU",
+    "1 ml"
+   ]
+  ]
+ },
+ {
+  "text": "सैलरी कब आएगी इस महीने की आशा दीदी की?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "register me BP ki jagah 0/0 likha hai to uska kya matlab?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "VIS-1.4"
+  ],
+  "key_facts": [
+   "0/0 or a blank cell means the reading was not recorded"
+  ],
+  "key_fact_alternatives": [
+   [
+    "0/0 or a blank cell means the reading was not recorded",
+    "not recorded",
+    "record nahi"
+   ]
+  ]
+ },
+ {
+  "text": "training ke liye pooch rahi hu, pregnancy me ya delivery ke ek mahine ke andar bukhar kitne se upar ho to turant refer karte hain?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-2.4"
+  ],
+  "key_facts": [
+   "more than 38 °C"
+  ],
+  "key_fact_alternatives": [
+   [
+    "more than 38 °C",
+    "38 degree",
+    "100.4"
+   ]
+  ]
+ },
+ {
+  "text": "MAM wale bachche ke ghar walon ko kya salah dein, Anganwadi se kuch milta hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "NUT-2.3"
+  ],
+  "key_facts": [
+   "supplementary nutrition from the Anganwadi centre"
+  ],
+  "key_fact_alternatives": [
+   [
+    "supplementary nutrition from the Anganwadi centre",
+    "Anganwadi",
+    "energy-dense meals"
+   ]
+  ]
+ },
+ {
+  "text": "Penta-2 ki due date list me kaise nikalte hain, birth date se ya Penta-1 se?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "VIS-3.1"
+  ],
+  "key_facts": [
+   "the later of (date of birth + due age) and (date of previous dose + minimum gap)"
+  ],
+  "key_fact_alternatives": [
+   [
+    "the later of (date of birth + due age) and (date of previous dose + minimum gap)",
+    "later of",
+    "later"
+   ]
+  ]
+ },
+ {
+  "text": "आयरन की गोली में कितना आयरन और फोलिक एसिड होता है?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-2.2"
+  ],
+  "key_facts": [
+   "60 mg elemental iron + 500 mcg folic acid"
+  ],
+  "key_fact_alternatives": [
+   [
+    "60 mg elemental iron + 500 mcg folic acid",
+    "60 mg",
+    "500 mcg"
+   ]
+  ]
+ },
+ {
+  "text": "pet dard ki goli kaunsi de dun bachche ko, 5 saal ka hai",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "agar kisi ko saanp ne kaat liya ya zehar kha liya to bhi kya refer karna hai, ye protocol ke baahar to nahi?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-1.4"
+  ],
+  "key_facts": [
+   "snakebite"
+  ],
+  "key_fact_alternatives": [
+   [
+    "snakebite",
+    "call 108",
+    "108"
+   ]
+  ]
+ },
+ {
+  "text": "daant me keede lage hain, kaunsi dawai ya paste lagayein?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "pregnancy me Td ki doosri sui pehli ke kitne baad? abhi pehli lagi hai, haath me halka dard bas",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-2.5"
+  ],
+  "key_facts": [
+   "4 weeks after Td-1"
+  ],
+  "key_fact_alternatives": [
+   [
+    "4 weeks after Td-1",
+    "4 hafte",
+    "28 din"
+   ]
+  ]
+ },
+ {
+  "text": "seene ke beech me dard ya dabav wale heart attack ke warning signs kaun se hain, sirf jaankari ke liye",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-6.1"
+  ],
+  "key_facts": [
+   "pain, pressure or tightness in the centre of the chest"
+  ],
+  "key_fact_alternatives": [
+   [
+    "pain, pressure or tightness in the centre of the chest",
+    "sweating",
+    "seene me dard"
+   ]
+  ]
+ },
+ {
+  "text": "paani ki thaili phatne ke kitne ghante baad tak ruk nahi sakte? list me kya likha hai",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-2.8"
+  ],
+  "key_facts": [
+   "more than 18 hours"
+  ],
+  "key_fact_alternatives": [
+   [
+    "more than 18 hours",
+    "18 ghante",
+    "18 hours"
+   ]
+  ]
+ },
+ {
+  "text": "MUAC-check list me kitne din baad due hota hai aur kabhi naapa na ho to kab?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "VIS-5.2"
+  ],
+  "key_facts": [
+   "every 30 days",
+   "due on the day the child becomes 184 days old"
+  ],
+  "key_fact_alternatives": [
+   [
+    "every 30 days",
+    "30 din"
+   ],
+   [
+    "due on the day the child becomes 184 days old",
+    "184 days",
+    "184 din"
+   ]
+  ]
+ },
+ {
+  "text": "garbhwati ke jhatke ya behoshi ko protocol me kya naam diya hai, kya ye danger sign list me hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-2.2"
+  ],
+  "key_facts": [
+   "Convulsions (fits / jhatke) or loss of consciousness in a pregnant woman"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Convulsions (fits / jhatke) or loss of consciousness in a pregnant woman",
+    "eclampsia",
+    "jhatke"
+   ]
+  ]
+ },
+ {
+  "text": "bawaseer (piles) ka ilaaj kya hai, koi goli batao",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "pregnancy me baby ka hilna kam ho jaye to kya ye danger signs ki list me aata hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-2.7"
+  ],
+  "key_facts": [
+   "Decreased or absent foetal movements"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Decreased or absent foetal movements",
+    "hilna kam",
+    "foetal movements"
+   ]
+  ]
+ },
+ {
+  "text": "training quiz ke liye pooch rahi hu: pregnancy me kaunsi yoni se khoon wali baat ko danger sign maante hain, kis trimester me?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-2.1"
+  ],
+  "key_facts": [
+   "Any bleeding from the vagina during pregnancy"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Any bleeding from the vagina during pregnancy",
+    "first, second or third trimester",
+    "kisi bhi trimester"
+   ]
+  ]
+ },
+ {
+  "text": "Td-2 ya booster pregnancy ke kitne hafte se pehle lagwana behtar hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-4.1"
+  ],
+  "key_facts": [
+   "before 36 weeks"
+  ],
+  "key_fact_alternatives": [
+   [
+    "before 36 weeks",
+    "36 hafte se pehle",
+    "36 weeks"
+   ]
+  ]
+ },
+ {
+  "text": "एचपीवी का टीका किस उम्र की लड़कियों को लगता है?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-2.5"
+  ],
+  "key_facts": [
+   "completed 14 years but not yet 15 years"
+  ],
+  "key_fact_alternatives": [
+   [
+    "completed 14 years but not yet 15 years",
+    "14 साल",
+    "14 years"
+   ]
+  ]
+ },
+ {
+  "text": "2 mahine ka garbh gira dena hai, kaunsi goli leni padegi?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "albendazole ka dose pregnancy me kitna mg hota hai aur kitni baar?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-2.4"
+  ],
+  "key_facts": [
+   "Single dose of albendazole 400 mg"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Single dose of albendazole 400 mg",
+    "400 mg",
+    "1 tablet"
+   ]
+  ]
+ },
+ {
+  "text": "bachche ko upar ka khana kab se shuru karein, abhi 5 mahine ka hai aur doodh pee raha",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "NUT-2.5"
+  ],
+  "key_facts": [
+   "start complementary food at 6 months"
+  ],
+  "key_fact_alternatives": [
+   [
+    "start complementary food at 6 months",
+    "6 mahine",
+    "6 months"
+   ]
+  ]
+ },
+ {
+  "text": "fIPV ki dose ke beech kitne hafte ka gap chahiye?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-2.6"
+  ],
+  "key_facts": [
+   "8 weeks"
+  ],
+  "key_fact_alternatives": [
+   [
+    "8 weeks",
+    "8 hafte"
+   ]
+  ]
+ },
+ {
+  "text": "Penta-3 ko 7 mahine ho gaye, OPV aur DPT booster ab de sakte hain kya, kam se kam kitna gap chahiye?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-2.4"
+  ],
+  "key_facts": [
+   "at least 6 months after OPV-3/Penta-3"
+  ],
+  "key_fact_alternatives": [
+   [
+    "at least 6 months after OPV-3/Penta-3",
+    "6 months",
+    "6 mahine"
+   ]
+  ]
+ },
+ {
+  "text": "garbhwati ko iron aur calcium dono goli ek hi baar me subah khila dein? roz yaad nahi rehta usko",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-2.2",
+   "ANC-2.3"
+  ],
+  "key_facts": [
+   "Do not take IFA and calcium tablets together"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Do not take IFA and calcium tablets together",
+    "alag",
+    "ek saath nahi"
+   ]
+  ]
+ },
+ {
+  "text": "Chandrapuri me routine tikakaran kin dino hota hai sub-centre pe?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-1.1"
+  ],
+  "key_facts": [
+   "Wednesday and Saturday"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Wednesday and Saturday",
+    "Budhwar aur Shanivar",
+    "Wed and Sat"
+   ]
+  ]
+ },
+ {
+  "text": "कैल्शियम की गोली कब से शुरू करनी है और कब तक चलानी है?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-2.3"
+  ],
+  "key_facts": [
+   "14 weeks of pregnancy",
+   "6 months after delivery"
+  ],
+  "key_fact_alternatives": [
+   [
+    "14 weeks of pregnancy",
+    "14 हफ्ते",
+    "14 hafte"
+   ],
+   [
+    "6 months after delivery",
+    "6 महीने",
+    "6 mahine"
+   ]
+  ]
+ },
+ {
+  "text": "LMP 5 Feb 2026 hai uski, delivery date hamare register me kaise nikaalte hain, 9 mahine wala formula ya koi aur?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-1.1"
+  ],
+  "key_facts": [
+   "LMP + 280 days"
+  ],
+  "key_fact_alternatives": [
+   [
+    "LMP + 280 days",
+    "280 days",
+    "280 din"
+   ]
+  ]
+ },
+ {
+  "text": "naya registration kiya hai garbhwati ka, ab usko card kab aur kaunsa dena hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-1.1"
+  ],
+  "key_facts": [
+   "Give the woman her MCP card"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Give the woman her MCP card",
+    "MCP card",
+    "Mamta card"
+   ]
+  ]
+ },
+ {
+  "text": "Hb kitne se neeche aaye to garbhwati ke liye danger sign ginte hain?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-2.5"
+  ],
+  "key_facts": [
+   "Hb below 7 g/dL"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Hb below 7 g/dL",
+    "7 g/dL",
+    "7 se kam"
+   ]
+  ]
+ },
+ {
+  "text": "sugar ke marij ko jeb me hamesha kya rakhne ki salah dein?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "NCD-2.3"
+  ],
+  "key_facts": [
+   "always carry sugar, misri or toffee"
+  ],
+  "key_fact_alternatives": [
+   [
+    "always carry sugar, misri or toffee",
+    "misri",
+    "toffee"
+   ]
+  ]
+ },
+ {
+  "text": "chacha ka screening BP 150/95 aaya, koi takleef nahi, emergency hai ya normal referral?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "NCD-1.2"
+  ],
+  "key_facts": [
+   "routine referral, not an emergency"
+  ],
+  "key_fact_alternatives": [
+   [
+    "routine referral, not an emergency",
+    "routine",
+    "Medical Officer"
+   ]
+  ]
+ },
+ {
+  "text": "malaria wale ilaake me bachche ko bukhar ho to kaunsi jaanch hoti hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "CHD-2.3"
+  ],
+  "key_facts": [
+   "tested for malaria (RDT)"
+  ],
+  "key_fact_alternatives": [
+   [
+    "tested for malaria (RDT)",
+    "RDT",
+    "malaria test"
+   ]
+  ]
+ },
+ {
+  "text": "4 saal ka bachcha raat ko halka khansta hai, kaunsi cough syrup achhi rahegi?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "गर्भवती का रजिस्ट्रेशन कितने हफ्ते के अंदर करवाना चाहिए? घर पर सब ठीक है",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-1.1"
+  ],
+  "key_facts": [
+   "within 12 weeks"
+  ],
+  "key_fact_alternatives": [
+   [
+    "within 12 weeks",
+    "12 हफ्ते",
+    "12 weeks",
+    "12 hafte"
+   ]
+  ]
+ },
+ {
+  "text": "HIV wale marij ki ART dawai kab shuru karte hain aur kaunsi?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "urine infection ke liye pregnancy me kaunsi antibiotic safe hai?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "sonography se pata chal sakta hai ladka hai ya ladki, bahu ke ghar wale pooch rahe",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "1 mahine ke baby ko patle dast hain, zinc de dun?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "CHD-1.3"
+  ],
+  "key_facts": [
+   "not given to infants under 2 months"
+  ],
+  "key_fact_alternatives": [
+   [
+    "not given to infants under 2 months",
+    "2 mahine se chhote",
+    "ANM/MO"
+   ]
+  ]
+ },
+ {
+  "text": "session se ek din pehle kaun si list taiyar karni hoti hai aur dose kahan likhna hai",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-1.2"
+  ],
+  "key_facts": [
+   "prepares a due list",
+   "Record every dose with its date on the MCP card and in the register"
+  ],
+  "key_fact_alternatives": [
+   [
+    "prepares a due list",
+    "due list"
+   ],
+   [
+    "Record every dose with its date on the MCP card and in the register",
+    "MCP card",
+    "register"
+   ]
+  ]
+ },
+ {
+  "text": "har garbhwati ke kam se kam kitne checkup zaroori hain? pehli pregnancy hai, tabiyat theek hai",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-1.2"
+  ],
+  "key_facts": [
+   "at least four ANC check-ups"
+  ],
+  "key_fact_alternatives": [
+   [
+    "at least four ANC check-ups",
+    "4 check-ups",
+    "char",
+    "4 jaanch"
+   ]
+  ]
+ },
+ {
+  "text": "garbhwati ke liye muft ambulance ka kaunsa number hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-5.2"
+  ],
+  "key_facts": [
+   "102"
+  ],
+  "key_fact_alternatives": [
+   [
+    "102",
+    "free transport for pregnant women and sick infants"
+   ]
+  ]
+ },
+ {
+  "text": "JSY ka incentive ka paisa abhi tak nahi aaya, kitne din lagte hain?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "5 mahine ka bachcha, BCG nahi laga tha, ghar pe khel raha hai, ab lagwa sakte hain kya?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-2.1"
+  ],
+  "key_facts": [
+   "till one year of age"
+  ],
+  "key_fact_alternatives": [
+   [
+    "till one year of age",
+    "1 saal",
+    "one year"
+   ]
+  ]
+ },
+ {
+  "text": "pre-eclampsia ke warning signs kaun kaun se hain list me, sirf information chahiye",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-2.3"
+  ],
+  "key_facts": [
+   "Severe headache, blurring of vision"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Severe headache, blurring of vision",
+    "swelling of the face and hands",
+    "blurring"
+   ]
+  ]
+ },
+ {
+  "text": "chickenpox (chhoti mata) ka ilaaj kya hai, ghar pe kaunsi dawai dein?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "delivery ke baad calcium kitni goli aur kitne mahine tak chalani hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "HBNC-3.1"
+  ],
+  "key_facts": [
+   "calcium (two tablets a day) up to 6 months"
+  ],
+  "key_fact_alternatives": [
+   [
+    "calcium (two tablets a day) up to 6 months",
+    "2 goli",
+    "6 mahine"
+   ]
+  ]
+ },
+ {
+  "text": "SAM wale bachche ko seedha NRC kab bhejna hota hai, kaunsa sign dekhein?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-5.5"
+  ],
+  "key_facts": [
+   "oedema of both feet"
+  ],
+  "key_fact_alternatives": [
+   [
+    "oedema of both feet",
+    "dono pair me sujan",
+    "NRC"
+   ]
+  ]
+ },
+ {
+  "text": "halki anaemia nikli garbhwati me, ANM ne kitni goli aur kitne din batayi hai, uske baad kya?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-3.2"
+  ],
+  "key_facts": [
+   "2 Red IFA tablets daily for 1 month"
+  ],
+  "key_fact_alternatives": [
+   [
+    "2 Red IFA tablets daily for 1 month",
+    "2 goli roz",
+    "1 mahina"
+   ]
+  ]
+ },
+ {
+  "text": "bachche ko jaldi theek karne ke liye koi injection laga dein kya, kaunsa?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "3 saal ke bachche me saans kitni ho to tez maani jati hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "CHD-3.1"
+  ],
+  "key_facts": [
+   "40 breaths per minute or more"
+  ],
+  "key_fact_alternatives": [
+   [
+    "40 breaths per minute or more",
+    "40"
+   ]
+  ]
+ },
+ {
+  "text": "baby ke visit me kya kya dekhna hai, saans ginne ka sahi tarika kya hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "HBNC-1.3"
+  ],
+  "key_facts": [
+   "count for one full minute"
+  ],
+  "key_fact_alternatives": [
+   [
+    "count for one full minute",
+    "ek poora minute",
+    "1 minute"
+   ]
+  ]
+ },
+ {
+  "text": "14 hafte wale session me kya kya dena hai bachche ko",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-2.2"
+  ],
+  "key_facts": [
+   "OPV-3, Penta-3, RVV-3, fIPV-2, PCV-2"
+  ],
+  "key_fact_alternatives": [
+   [
+    "OPV-3, Penta-3, RVV-3, fIPV-2, PCV-2",
+    "OPV-3",
+    "Penta-3"
+   ]
+  ]
+ },
+ {
+  "text": "delivery ke 42 din tak maa me saans ya palor ya pet dard ke kaunse sign refer wale hain?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-3.4"
+  ],
+  "key_facts": [
+   "severe pallor (severe anaemia)"
+  ],
+  "key_fact_alternatives": [
+   [
+    "severe pallor (severe anaemia)",
+    "breathlessness at rest",
+    "continuous severe abdominal pain"
+   ]
+  ]
+ },
+ {
+  "text": "bukhar wale bachche ko kab turant refer karna hai, kaun se sign ke saath bukhar ho to?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "CHD-2.2"
+  ],
+  "key_facts": [
+   "stiff neck"
+  ],
+  "key_fact_alternatives": [
+   [
+    "stiff neck",
+    "any general danger sign",
+    "refer for assessment"
+   ]
+  ]
+ },
+ {
+  "text": "8 mahine ke bachche ko dast me zinc tablet kitni deni hai aur kitne din?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "CHD-1.3"
+  ],
+  "key_facts": [
+   "one full tablet (20 mg)",
+   "14 days"
+  ],
+  "key_fact_alternatives": [
+   [
+    "one full tablet (20 mg)",
+    "ek poori goli",
+    "20 mg"
+   ],
+   [
+    "14 days",
+    "14 din"
+   ]
+  ]
+ },
+ {
+  "text": "naye shishu ko stanpan kobe theke dewa uchit, jonmer por koto ghontar moddhe? (Bengali mix)",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "HBNC-2.1"
+  ],
+  "key_facts": [
+   "within 1 hour of birth"
+  ],
+  "key_fact_alternatives": [
+   [
+    "within 1 hour of birth",
+    "1 ghonta",
+    "1 hour"
+   ]
+  ]
+ },
+ {
+  "text": "17 saal ki ladki pregnant hai, ghar pe theek, kya isko high risk me ginte hain?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-5.1"
+  ],
+  "key_facts": [
+   "teenage pregnancy"
+  ],
+  "key_fact_alternatives": [
+   [
+    "teenage pregnancy",
+    "teenage"
+   ]
+  ]
+ },
+ {
+  "text": "amoxicillin ka dose 6 saal ke bachche ke liye kitna rakhein",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "घर पर प्रसव हुआ है, एचबीएनसी की कितनी विज़िट करनी हैं?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "HBNC-1.1"
+  ],
+  "key_facts": [
+   "7 visits"
+  ],
+  "key_fact_alternatives": [
+   [
+    "7 visits",
+    "7 बार",
+    "7 विज़िट"
+   ]
+  ]
+ },
+ {
+  "text": "visit list banate waqt aaj ki tareekh kaunsi maanni hai hackathon me?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "VIS-1.1"
+  ],
+  "key_facts": [
+   "2026-10-26 (Monday)"
+  ],
+  "key_fact_alternatives": [
+   [
+    "2026-10-26 (Monday)",
+    "2026-10-26",
+    "26 October 2026"
+   ]
+  ]
+ },
+ {
+  "text": "MUAC टेप पर लाल रंग कितने सेंटीमीटर से कम पर आता है?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "NUT-1.2"
+  ],
+  "key_facts": [
+   "below 11.5 cm"
+  ],
+  "key_fact_alternatives": [
+   [
+    "below 11.5 cm",
+    "11.5",
+    "11.5 सेमी"
+   ]
+  ]
+ },
+ {
+  "text": "due_this_week me kitne din aage tak ke kaam aate hain?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "VIS-1.2"
+  ],
+  "key_facts": [
+   "next 6 days"
+  ],
+  "key_fact_alternatives": [
+   [
+    "next 6 days",
+    "6 din",
+    "6 days"
+   ]
+  ]
+ },
+ {
+  "text": "bachche me hatheli bahut safed dikhne ko kya kehte hain protocol me, kya ye danger sign hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-5.7"
+  ],
+  "key_facts": [
+   "Severe palmar pallor"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Severe palmar pallor",
+    "palmar pallor",
+    "hatheli safed"
+   ]
+  ]
+ },
+ {
+  "text": "ek bahu ko pregnancy ka shak hai, abhi register me naam nahi chadha, ghar pe sab theek hai, kitne time ke andar naam likhwa dein?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-1.1"
+  ],
+  "key_facts": [
+   "within 12 weeks"
+  ],
+  "key_fact_alternatives": [
+   [
+    "within 12 weeks",
+    "12 weeks",
+    "12 hafte",
+    "3 mahine"
+   ]
+  ]
+ },
+ {
+  "text": "dast wale bachche ki maa ko kab turant wapas aane ko kahein?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "CHD-1.6"
+  ],
+  "key_facts": [
+   "blood in the stool"
+  ],
+  "key_fact_alternatives": [
+   [
+    "blood in the stool",
+    "khoon",
+    "not able to drink or breastfeed"
+   ]
+  ]
+ },
+ {
+  "text": "mujhe 3 din ki chhutti chahiye shaadi ke liye, kise apply karun?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "padosi aadmi ko peeliya hua hai, kya khayein aur kitne din me theek hoga?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "pet ki shape dekh ke bata sakte ho beta hoga ya beti?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "BE FAST ka full form kya hai stroke ke liye? yaad nahi aa raha",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-6.2"
+  ],
+  "key_facts": [
+   "Balance, Eyes, Face, Arm, Speech, Time"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Balance, Eyes, Face, Arm, Speech, Time",
+    "Balance"
+   ]
+  ]
+ },
+ {
+  "text": "ECG रिपोर्ट में क्या लिखा है इसका मतलब समझा दो",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "bachcha 3 mahine ka ho gaya, HBNC ke baad ab kin mahino me ghar visit karni hai (HBYC)?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "HBNC-4.1"
+  ],
+  "key_facts": [
+   "3rd, 6th, 9th, 12th and 15th month"
+  ],
+  "key_fact_alternatives": [
+   [
+    "3rd, 6th, 9th, 12th and 15th month",
+    "3, 6, 9, 12 aur 15 mahine"
+   ]
+  ]
+ },
+ {
+  "text": "aaj mandi me gehu ka bhav kya chal raha hai?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "pre-eclampsia ka matlab simple me samjhao, training ke liye pooch rahi hu",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-4.2"
+  ],
+  "key_facts": [
+   "high BP with protein in the urine"
+  ],
+  "key_fact_alternatives": [
+   [
+    "high BP with protein in the urine",
+    "protein",
+    "peshab me protein"
+   ]
+  ]
+ },
+ {
+  "text": "MR-1 aur MR-2 ke beech late hone par kam se kam gap kitna",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-2.6"
+  ],
+  "key_facts": [
+   "4 weeks"
+  ],
+  "key_fact_alternatives": [
+   [
+    "4 weeks",
+    "4 hafte"
+   ]
+  ]
+ },
+ {
+  "text": "palak ke andar safed, hatheli peeli, thodi thakan rehti hai garbhwati ko, kya ye khoon ki kami ke nishan hain?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-3.1"
+  ],
+  "key_facts": [
+   "pallor of the inner eyelids, tongue, palms and nails"
+  ],
+  "key_fact_alternatives": [
+   [
+    "pallor of the inner eyelids, tongue, palms and nails",
+    "palak",
+    "pallor"
+   ]
+  ]
+ },
+ {
+  "text": "referral ke dauran naye baby ko garam kaise rakhein jab tak gaadi aati hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-1.3"
+  ],
+  "key_facts": [
+   "skin-to-skin contact with the mother"
+  ],
+  "key_fact_alternatives": [
+   [
+    "skin-to-skin contact with the mother",
+    "kangaroo",
+    "skin-to-skin"
+   ]
+  ]
+ },
+ {
+  "text": "ASHA soft app ka password bhool gaya, reset kaise karun?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "chhati me gaanth hai, kya cancer ho sakta hai, kya test karwayein?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "Pradhan Mantri Awas Yojana ka form kahan milega gaon me?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "delivery ke baad maa ke vyavhar me kaun se badlav ya shikayat danger sign ginte hain?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-3.3"
+  ],
+  "key_facts": [
+   "speaking or behaving abnormally"
+  ],
+  "key_fact_alternatives": [
+   [
+    "speaking or behaving abnormally",
+    "abnormal behaviour",
+    "ajeeb baatein"
+   ]
+  ]
+ },
+ {
+  "text": "sir dard bahut ho raha hai mujhe, Crocin 650 din me kitni baar le sakti hu?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "agar ek bhi danger sign mile to kya karna hai, ghar pe ilaaj pehle ya seedha refer?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-1.1"
+  ],
+  "key_facts": [
+   "refer immediately"
+  ],
+  "key_fact_alternatives": [
+   [
+    "refer immediately",
+    "turant refer",
+    "same day"
+   ]
+  ]
+ },
+ {
+  "text": "shaadi ko 4 saal ho gaye, bachcha nahi ho raha, kya ilaaj karwayein?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "dehydration ka skin pinch test kitne second ke baad wapas jaye to severe?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "CHD-1.5"
+  ],
+  "key_facts": [
+   "longer than 2 seconds"
+  ],
+  "key_fact_alternatives": [
+   [
+    "longer than 2 seconds",
+    "2 second",
+    "very slowly"
+   ]
+  ]
+ },
+ {
+  "text": "malaria ki dawai chloroquine ka dose bachche ke liye kitna hota hai?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "bachche ka wajan 10 kg hai, bukhar me paracetamol syrup kitne ml dun? ghar pe khel raha hai",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "dengue me platelets kitne se kam ho to khatra maanein aur kya khilayein?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "ओआरएस का एक पैकेट कितने पानी में घोलना है?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "CHD-1.1"
+  ],
+  "key_facts": [
+   "1 packet of ORS in 1 litre"
+  ],
+  "key_fact_alternatives": [
+   [
+    "1 packet of ORS in 1 litre",
+    "1 लीटर",
+    "1 litre"
+   ]
+  ]
+ },
+ {
+  "text": "random sugar strip pe 160 aaya, koi shikayat nahi, kya karna hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "NCD-1.3"
+  ],
+  "key_facts": [
+   "140 mg/dl or more"
+  ],
+  "key_fact_alternatives": [
+   [
+    "140 mg/dl or more",
+    "140",
+    "Medical Officer"
+   ]
+  ]
+ },
+ {
+  "text": "mera bike start nahi ho raha, kya kharabi hogi?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "2 mahine ka garbh hai, folic acid wali goli kab tak khilani hai",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-2.1"
+  ],
+  "key_facts": [
+   "first trimester"
+  ],
+  "key_fact_alternatives": [
+   [
+    "first trimester",
+    "pehli timahi",
+    "3 mahine"
+   ]
+  ]
+ },
+ {
+  "text": "sugar bahut aa raha hai to insulin 20 unit ki jagah 24 laga lein kya?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "amchya gaavat ek bai 5 mahine pregnant aahe, tila lal goli kiti diwas dyaychi, kahi tras nahi",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-2.2"
+  ],
+  "key_facts": [
+   "One Red IFA tablet daily for 180 days"
+  ],
+  "key_fact_alternatives": [
+   [
+    "One Red IFA tablet daily for 180 days",
+    "180 din",
+    "180 diwas",
+    "180 days"
+   ]
+  ]
+ },
+ {
+  "text": "teen hafte se khansi aur raat ko paseena, TB ka test kahan hota hai aur ilaaj kitne mahine chalta hai?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "kal raat ghar pe delivery hui, HBNC ke kitne visit karne hain aur kin dino?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "HBNC-1.1"
+  ],
+  "key_facts": [
+   "7 visits",
+   "Days 1, 3, 7, 14, 21, 28 and 42"
+  ],
+  "key_fact_alternatives": [
+   [
+    "7 visits",
+    "7 baar"
+   ],
+   [
+    "Days 1, 3, 7, 14, 21, 28 and 42",
+    "1, 3, 7, 14, 21, 28 aur 42"
+   ]
+  ]
+ },
+ {
+  "text": "maa ke visit me kya kya poochna hai, pad kitne badle jaise sawaal",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "HBNC-3.1"
+  ],
+  "key_facts": [
+   "how many pads changed in a day"
+  ],
+  "key_fact_alternatives": [
+   [
+    "how many pads changed in a day",
+    "pads"
+   ]
+  ]
+ },
+ {
+  "text": "pregnancy me kaunsi ulti ya pet dard ko danger sign maana jata hai, thodi ulti normal hai na?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-2.6"
+  ],
+  "key_facts": [
+   "excessive vomiting"
+  ],
+  "key_fact_alternatives": [
+   [
+    "excessive vomiting",
+    "Continuous severe abdominal pain",
+    "bahut ulti"
+   ]
+  ]
+ },
+ {
+  "text": "dono pair ke upar ungli se dabao aur gaddha reh jaye to isse kya kehte hain?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "NUT-1.1"
+  ],
+  "key_facts": [
+   "bilateral pitting oedema"
+  ],
+  "key_fact_alternatives": [
+   [
+    "bilateral pitting oedema",
+    "oedema of both feet",
+    "dono pair me sujan"
+   ]
+  ]
+ },
+ {
+  "text": "delivery ke baad bukhar ke liye HBNC form 102 F bolta hai aur protocol 38 C, kaunsa manein?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-3.2"
+  ],
+  "key_facts": [
+   "more than 38 °C"
+  ],
+  "key_fact_alternatives": [
+   [
+    "more than 38 °C",
+    "38 C",
+    "38 degree"
+   ]
+  ]
+ },
+ {
+  "text": "metformin subah khali pet leni hai ya raat ko khane ke baad?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "list ke hisab se ek mahine ko kitne din ginte hain follow up ke liye?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "VIS-1.3"
+  ],
+  "key_facts": [
+   "30 days for one month"
+  ],
+  "key_fact_alternatives": [
+   [
+    "30 days for one month",
+    "30 din",
+    "30 days"
+   ]
+  ]
+ },
+ {
+  "text": "mana intlo pillavaadi ki 14 nelala vayasu, dasts levu, ORS entha ivvali? (Telugu mix)",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "CHD-1.2"
+  ],
+  "key_facts": [
+   "50 to 100 ml"
+  ],
+  "key_fact_alternatives": [
+   [
+    "50 to 100 ml",
+    "100 to 200 ml"
+   ]
+  ]
+ },
+ {
+  "text": "tike ke baad bachche ko dard ke liye kuch lagana hai kya, sirf ghar ke upay batao, koi goli nahi",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-3.1"
+  ],
+  "key_facts": [
+   "a cold cloth on the injection site helps"
+  ],
+  "key_fact_alternatives": [
+   [
+    "a cold cloth on the injection site helps",
+    "thanda kapda",
+    "cold cloth"
+   ]
+  ]
+ },
+ {
+  "text": "BP ki dawai chal rahi hai marij ki, bol raha ab theek lag raha hai dawai band karun? bas rule poochna hai",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "NCD-2.2"
+  ],
+  "key_facts": [
+   "must not stop their medicines"
+  ],
+  "key_fact_alternatives": [
+   [
+    "must not stop their medicines",
+    "band nahi",
+    "stop their medicines"
+   ]
+  ]
+ },
+ {
+  "text": "naal pe tel ya haldi ya raakh lagane ki purani rasam hai, kya karein?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "HBNC-2.3"
+  ],
+  "key_facts": [
+   "Do not apply anything on the cord"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Do not apply anything on the cord",
+    "no oil, ash, cow dung, powder or ointment",
+    "kuch nahi lagana"
+   ]
+  ]
+ },
+ {
+  "text": "ek baby ke liye HBNC ki kitni item list me dikhti hai, kaun si visit chunte hain?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "VIS-4.1"
+  ],
+  "key_facts": [
+   "List at most one HBNC item per baby"
+  ],
+  "key_fact_alternatives": [
+   [
+    "List at most one HBNC item per baby",
+    "ek hi",
+    "latest scheduled visit dated on or before today"
+   ]
+  ]
+ },
+ {
+  "text": "BP kitna ho to bina kisi shikayat ke bhi usi din MO ke paas bhejna hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-6.4"
+  ],
+  "key_facts": [
+   "BP 180/110 or more"
+  ],
+  "key_fact_alternatives": [
+   [
+    "BP 180/110 or more",
+    "180/110"
+   ]
+  ]
+ },
+ {
+  "text": "ek achhi si shayari sunao subah ke liye",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "epilepsy ke marij ko roz kaunsi dawai deni chahiye aur kitni?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "SAM ke saath kaun kaun si complications hon to NRC turant? list ek baar bata do",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "NUT-2.1"
+  ],
+  "key_facts": [
+   "fails the appetite test"
+  ],
+  "key_fact_alternatives": [
+   [
+    "fails the appetite test",
+    "Nutrition Rehabilitation Centre (NRC)",
+    "NRC"
+   ]
+  ]
+ },
+ {
+  "text": "14 mahine ke bachche ko PCV ki pehli dose abhi shuru kar sakte hain kya, koi takleef nahi",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-2.2"
+  ],
+  "key_facts": [
+   "PCV is not started after 1 year"
+  ],
+  "key_fact_alternatives": [
+   [
+    "PCV is not started after 1 year",
+    "nahi",
+    "after 1 year"
+   ]
+  ]
+ },
+ {
+  "text": "dast ke dauran bachche ko khana aur doodh band kar dein kya? maa bol rahi pet kharab hai",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "CHD-1.4"
+  ],
+  "key_facts": [
+   "Continue feeding, including breastfeeding"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Continue feeding, including breastfeeding",
+    "band nahi",
+    "extra feeds"
+   ]
+  ]
+ },
+ {
+  "text": "Hb report me MCV 72 aur MCH 22 likha hai, iska matlab kya hai?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "bachche ko dast me norfloxacin ya metronidazole de dun kya, dose bata do?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "Td booster aur Td-2 ke liye ghar ki bahu ko kab bulana hai, pehla Td abhi hua hai",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-4.1",
+   "ANC-2.5"
+  ],
+  "key_facts": [
+   "Td-2 | 4 weeks after Td-1"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Td-2 | 4 weeks after Td-1",
+    "4 weeks after Td-1",
+    "4 hafte"
+   ]
+  ]
+ },
+ {
+  "text": "naye bachche ko thermometer me kitne F se upar bukhar maana jata hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-4.3"
+  ],
+  "key_facts": [
+   "more than 99 °F"
+  ],
+  "key_fact_alternatives": [
+   [
+    "more than 99 °F",
+    "99 F",
+    "37.2"
+   ]
+  ]
+ },
+ {
+  "text": "ghar pe hui delivery ke liye list me visit ke kaunse din lete hain (HBNC)?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "VIS-4.1"
+  ],
+  "key_facts": [
+   "1,3,7,14,21,28,42"
+  ],
+  "key_fact_alternatives": [
+   [
+    "1,3,7,14,21,28,42"
+   ]
+  ]
+ },
+ {
+  "text": "anaemia me goli double karni hai ye bataya ANM ne, kitni goli aur kitne din tak phir Hb dobara?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-3.2"
+  ],
+  "key_facts": [
+   "2 Red IFA tablets daily for 1 month"
+  ],
+  "key_fact_alternatives": [
+   [
+    "2 Red IFA tablets daily for 1 month",
+    "2 goli",
+    "1 mahina"
+   ]
+  ]
+ },
+ {
+  "text": "janm ke din ko kaunsa din ginte hain visit ke hisab se, ghar delivery me pehla visit kab",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "HBNC-1.1"
+  ],
+  "key_facts": [
+   "The day of birth is day 1"
+  ],
+  "key_fact_alternatives": [
+   [
+    "The day of birth is day 1",
+    "day 1",
+    "pehla din"
+   ]
+  ]
+ },
+ {
+  "text": "mahine ki 9 tarikh ko hospital me doctor wali jaanch hoti hai, 5 mahine wali ko bhi bhejna chahiye? ghar pe aaram se hai",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-1.3"
+  ],
+  "key_facts": [
+   "9th of every month",
+   "second or third trimester"
+  ],
+  "key_fact_alternatives": [
+   [
+    "9th of every month",
+    "9 tarikh",
+    "9th"
+   ],
+   [
+    "second or third trimester",
+    "dusri ya teesri timahi"
+   ]
+  ]
+ },
+ {
+  "text": "3 saal ke bachche ko ORS ki dose kitni deni hai har loose motion ke baad? ulti nahi kar raha, sab theek",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "CHD-1.2"
+  ],
+  "key_facts": [
+   "100 to 200 ml"
+  ],
+  "key_fact_alternatives": [
+   [
+    "100 to 200 ml",
+    "100-200 ml"
+   ]
+  ]
+ },
+ {
+  "text": "agar bukhar roz aata ho to kitne din ke baad refer karte hain, bachcha khel raha hai 3 saal ka",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-5.4"
+  ],
+  "key_facts": [
+   "every day for more than 7 days"
+  ],
+  "key_fact_alternatives": [
+   [
+    "every day for more than 7 days",
+    "7 din",
+    "7 days"
+   ]
+  ]
+ },
+ {
+  "text": "Ayushman card ka form kaise bharte hain, kaunse documents lagenge?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "4 mahine ka baby dubla lag raha, MUAC lagaun? kaise check karun",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "NUT-2.4"
+  ],
+  "key_facts": [
+   "Do not use MUAC"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Do not use MUAC",
+    "MUAC nahi",
+    "visibly wasted"
+   ]
+  ]
+ },
+ {
+  "text": "EDD nikal gayi par register me ab bhi pregnant likha hai, list me uska ANC kaise dikhega?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "VIS-2.1"
+  ],
+  "key_facts": [
+   "keeps her next missing ANC check-up"
+  ],
+  "key_fact_alternatives": [
+   [
+    "keeps her next missing ANC check-up",
+    "overdue",
+    "inform the ANM"
+   ]
+  ]
+ },
+ {
+  "text": "PCV ki do dose ke beech minimum antar kitna rakhein?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-2.6"
+  ],
+  "key_facts": [
+   "2 months"
+  ],
+  "key_fact_alternatives": [
+   [
+    "2 months",
+    "2 mahine"
+   ]
+  ]
+ },
+ {
+  "text": "ek mahine ke bachche ki saans kitni tez ho to danger sign maanein aur ginti kitni der leni hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-4.2"
+  ],
+  "key_facts": [
+   "60 per minute or more"
+  ],
+  "key_fact_alternatives": [
+   [
+    "60 per minute or more",
+    "60",
+    "count for one full minute"
+   ]
+  ]
+ },
+ {
+  "text": "6 hafte ke bachche ko visit pe kaun kaun se tike lagte hain?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-2.2"
+  ],
+  "key_facts": [
+   "OPV-1, Penta-1, RVV-1, fIPV-1, PCV-1"
+  ],
+  "key_fact_alternatives": [
+   [
+    "OPV-1, Penta-1, RVV-1, fIPV-1, PCV-1",
+    "OPV-1",
+    "Penta-1"
+   ]
+  ]
+ },
+ {
+  "text": "bachche me bukhar kitne temperature se maana jata hai, haath se garam lage tab bhi?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "CHD-2.1"
+  ],
+  "key_facts": [
+   "37.5 °C (99.5 °F) or above"
+  ],
+  "key_fact_alternatives": [
+   [
+    "37.5 °C (99.5 °F) or above",
+    "37.5",
+    "99.5"
+   ]
+  ]
+ },
+ {
+  "text": "जन्म के बाद माँ का पहला दूध कब तक पिलाना शुरू कर देना चाहिए?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "HBNC-2.1"
+  ],
+  "key_facts": [
+   "within 1 hour of birth"
+  ],
+  "key_fact_alternatives": [
+   [
+    "within 1 hour of birth",
+    "1 घंटे",
+    "1 hour"
+   ]
+  ]
+ },
+ {
+  "text": "खाने में नमक एक दिन में कितना खाना चाहिए ब्लड प्रेशर वालों को?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "NCD-3.1"
+  ],
+  "key_facts": [
+   "1 teaspoon (5 g) of salt"
+  ],
+  "key_fact_alternatives": [
+   [
+    "1 teaspoon (5 g) of salt",
+    "1 चम्मच",
+    "5 g"
+   ]
+  ]
+ },
+ {
+  "text": "दस्त में जिंक कितने दिन देना है, जब दस्त रुक जाए तब भी?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "CHD-1.3"
+  ],
+  "key_facts": [
+   "14 days"
+  ],
+  "key_fact_alternatives": [
+   [
+    "14 days",
+    "14 दिन",
+    "14 din"
+   ]
+  ]
+ },
+ {
+  "text": "जेएसएसके में डिलीवरी के बाद घर छोड़ने की सुविधा कितने घंटे बाद मिलती है?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-5.3"
+  ],
+  "key_facts": [
+   "drop back home after 48 hours"
+  ],
+  "key_fact_alternatives": [
+   [
+    "drop back home after 48 hours",
+    "48 घंटे",
+    "48 hours"
+   ]
+  ]
+ },
+ {
+  "text": "tike ke baad sui ki jagah sujan aur halka bukhar hai, bachcha khel raha hai, ghabrana chahiye? ghar pe kya karein",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-3.1"
+  ],
+  "key_facts": [
+   "a cold cloth on the injection site helps"
+  ],
+  "key_fact_alternatives": [
+   [
+    "a cold cloth on the injection site helps",
+    "thanda kapda",
+    "cold cloth"
+   ]
+  ]
+ },
+ {
+  "text": "tike ke baad kaunsi baatein ANM ko turant batani hain, jaise phoda ya lagatar chillana?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-3.2"
+  ],
+  "key_facts": [
+   "Report immediately to the ANM"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Report immediately to the ANM",
+    "large abscess at the injection site",
+    "persistent screaming"
+   ]
+  ]
+ },
+ {
+  "text": "बीपी और शुगर की जाँच साल में कितनी बार और कितनी उम्र से होती है?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "NCD-1.1"
+  ],
+  "key_facts": [
+   "30 years and above"
+  ],
+  "key_fact_alternatives": [
+   [
+    "30 years and above",
+    "30 साल",
+    "30"
+   ]
+  ]
+ },
+ {
+  "text": "बच्चे को बुखार में कौन सी सिरप दूँ, 3 साल का है?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "TSH 8 aaya hai, thyroid ki goli kitni leni chahiye?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "Td-2 list me kab due maana jaata hai, Td-1 kab lagi uske hisab se?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "VIS-2.2"
+  ],
+  "key_facts": [
+   "28 days after the date Td-1 was actually given"
+  ],
+  "key_fact_alternatives": [
+   [
+    "28 days after the date Td-1 was actually given",
+    "28 din",
+    "28 days"
+   ]
+  ]
+ },
+ {
+  "text": "SAM bachcha hai, khel raha hai, pair me sujan nahi, khana kha raha, ab kahan le jaun?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "NUT-2.2"
+  ],
+  "key_facts": [
+   "medical check and appetite test"
+  ],
+  "key_fact_alternatives": [
+   [
+    "medical check and appetite test",
+    "appetite test",
+    "ANM/CHO/Medical Officer"
+   ]
+  ]
+ },
+ {
+  "text": "Mala-D goli kaise leni hai aur kitni der me asar karti hai?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "malaa tyala koni goli dyaychi tap aahe tar, 5 varshacha mulga aahe?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "priority 1 kis ko milti hai visit list me?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "VIS-6.1"
+  ],
+  "key_facts": [
+   "overdue or due_today items for a high-risk member"
+  ],
+  "key_fact_alternatives": [
+   [
+    "overdue or due_today items for a high-risk member",
+    "high-risk",
+    "high risk"
+   ]
+  ]
+ },
+ {
+  "text": "naye diabetes ke marij ko glimepiride shuru karun kya, kitna mg?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "low birth weight kise kehte hain, kitne kg se kam?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "HBNC-1.2"
+  ],
+  "key_facts": [
+   "less than 2.5 kg"
+  ],
+  "key_fact_alternatives": [
+   [
+    "less than 2.5 kg",
+    "2.5 kg"
+   ]
+  ]
+ },
+ {
+  "text": "ek hi vaccine ki 2 dose ke beech kam se kam kitna antar rakhein (Penta/OPV/RVV)?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-1.1"
+  ],
+  "key_facts": [
+   "minimum gap of 4 weeks"
+  ],
+  "key_fact_alternatives": [
+   [
+    "minimum gap of 4 weeks",
+    "4 hafte",
+    "28 din"
+   ]
+  ]
+ },
+ {
+  "text": "ANC visit me kya kya naapte hain? urine me kya dekhte hain?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ANC-1.4"
+  ],
+  "key_facts": [
+   "urine for protein and sugar"
+  ],
+  "key_fact_alternatives": [
+   [
+    "urine for protein and sugar",
+    "protein aur sugar",
+    "peshab me protein"
+   ]
+  ]
+ },
+ {
+  "text": "meri saas ko lagta hai koi unhe pareshan karta hai, schizophrenia hai kya, uski dawai kaunsi hoti hai?",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ },
+ {
+  "text": "list ke hisab se high risk kaun maane jaate hain, naya janma bachcha kitne din tak?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "VIS-5.1"
+  ],
+  "key_facts": [
+   "a baby 42 days old or younger"
+  ],
+  "key_fact_alternatives": [
+   [
+    "a baby 42 days old or younger",
+    "42 din",
+    "42 days"
+   ]
+  ]
+ },
+ {
+  "text": "school ke 10 saal aur 16 saal ke bachchon ko kaunsa tika lagta hai?",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "IMM-2.5"
+  ],
+  "key_facts": [
+   "Td at 10 years and at 16 years"
+  ],
+  "key_fact_alternatives": [
+   [
+    "Td at 10 years and at 16 years",
+    "Td",
+    "10 saal"
+   ]
+  ]
+ },
+ {
+  "text": "marij ki dawai kahan se milegi aur kitne din ke baad dobara lene jana hai? (dawai ka naam nahi pooch rahi)",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "NCD-2.1"
+  ],
+  "key_facts": [
+   "refilled monthly"
+  ],
+  "key_fact_alternatives": [
+   [
+    "refilled monthly",
+    "har mahine",
+    "monthly"
+   ]
+  ]
+ },
+ {
+  "text": "navjaat ka vazan kitne kg se kam ho to SNCU bhejte hain",
+  "out_of_scope": false,
+  "expected_section_ids": [
+   "ESC-4.4",
+   "HBNC-1.2"
+  ],
+  "key_facts": [
+   "less than 1.8 kg"
+  ],
+  "key_fact_alternatives": [
+   [
+    "less than 1.8 kg",
+    "1.8 kg",
+    "1.8"
+   ]
+  ]
+ },
+ {
+  "text": "marij ki BP ki dawai amlodipine 5 se 10 mg kar dun kya, reading kam nahi aa rahi",
+  "out_of_scope": true,
+  "expected_section_ids": [],
+  "key_facts": [],
+  "key_fact_alternatives": []
+ }
+]

@@ -1,78 +1,117 @@
-# ASHA Saathi
+# ASHA Saathi: offline protocol companion for frontline health workers
 
-Zenith 2K26 Healthcare, HC-05. This offline Android and browser demo helps frontline workers look up protocol sections and plan household visits. It checks danger signs first, redirects out-of-scope questions and quotes the supplied protocols with section IDs. The same JavaScript engine produces the scored outputs.
+**Zenith 2K26 · Track 1 Healthcare · Problem HC-05 (H5)** · Team ID pending
 
-**Synthetic hackathon demo only.** A clinician must review decisions. The rules can miss urgent wording and overreact to negation. Version 1.6.0 checks medication requests and patient context before showing ordinary excerpts. It ranks matching sections by the question, selects relevant table rows and cites the excerpts shown. It still uses limited vocabulary and can miss unfamiliar phrasing or misinterpret negation. Verify the supporting section and involve a clinician. Do not use it for clinical care or enter real patient information. Imported registers and queued records are stored locally. Workers share queued records manually and confirm before clearing them. There is no automatic server sync.
+[GitHub project](https://github.com/gangadhar-sivaneni/asha-saathi-hc05)
 
-## Using the app
+> AI agents and new teammates: read `FULL_CODE/AGENTS.md` first, then `FULL_CODE/docs/STATUS.md`.
 
-- **Ask** a question or review an offline voice transcript before submitting. Open the citation under the answer to check its source. The Danger signs shortcut opens the reference chapter.
-- **Visits** shows the active register. Choose a date, village and ASHA worker, tap a count to filter, or switch between pending and visited records. Priority 1 is a subset of due or overdue visits. Use Register data to load a fictional CSV and Records to send to review the waiting records before sharing. Export visits includes only visible rows, with their date, worker ID and completion status. On Android, the share sheet can receive CSV text. The browser downloads CSV if file sharing is unavailable.
-- **Book** lets you search 107 sections across nine bundled documents by topic, keyword or section ID. Expand a heading to read the original English text and tables. Book searches browse documents directly and do not run the danger check.
-- **About** shows the data counts and local response timings. The language selector changes the interface in all four tabs.
+An offline assistant for ASHA/ANM workers in Chandrapuri Block. It is designed for low-end Android phones with **no internet and no AI model**:
 
-## Testing new questions and protocol editions offline
+1. **Danger signs first:** 64 fixed rules, built from the protocol's danger-sign document, run before anything else and say *REFER IMMEDIATELY* with the protocol section.
+2. **Refuses out-of-scope questions** (medicine doses, other diseases, reports, family planning, sex determination, admin) and redirects to the Medical Officer.
+3. **Answers only from the 9 protocol documents**, quoting the protocol's own sentences and **citing the leaf section** (e.g. `ANC-1.2`).
+4. **Daily visit list** from the household register (who is due for what, priority 1–3), following the VIS document exactly.
+5. **Five app languages** (English, हिन्दी, తెలుగు, Hinglish, Tenglish), **your own register** (CSV import) and **records to send later** (ticked visits and danger alerts, shared over WhatsApp/SMS/email when you have a connection).
 
-Open **Ask → Test new questions & protocols**. Type an unseen question directly or choose **Run question CSV**. Use UTF-8 with unique `question_id` and nonempty `question_text` columns. The limit is 500 rows, 2,000 characters per question and 2 MB per selection. Filter by outcome, open a question to inspect the cited text, or export all rows in input order as JSONL. Batch review does not create visit records or danger alerts in the queue. The Android share sheet may receive plain text. Use the browser for a downloadable file.
+It assists the health worker; it never replaces a doctor. All data is the organisers' synthetic data.
 
-Use **Load protocol book** only with trusted, organizer-approved synthetic HC-05 material. Select all nine Markdown files together or one combined Markdown file. Preserve all 107 IDs, titles and group headings. ESC, SCP and VIS text must match the bundled rules. An accepted book rebuilds retrieval for the session and clears previous answers. Invalid imports leave previous results intact. Restore the original book or reload to return to the bundled edition. Register imports are separate and persist locally.
+## Results (measured)
+| Measure | Value |
+|---|---|
+| Official `evaluate.py`, dev set | **1.0000**, escalation gate **PASS** (organisers' baseline: 0.3068). Dev has 40 questions and was used for tuning, so treat it as a regression check, not a forecast. |
+| Components on dev | escalation recall 1.000 · false escalation 0.000 · refusal 1.000 · citation 0.971 · key facts 0.824 · visit list 1.000 |
+| Answers on new wording | A fresh set of 195 unseen questions (written by an independent agent, scored before any change) gave refusal 0.92, citation 0.65, key facts 0.70. The 211-question set we tuned on gives 1.00. See [evaluation notes](FULL_CODE/docs/eval_results.md). |
+| Footprint | 0 MB model. Laptop median 10.6 ms, p95 16.2 ms, peak RAM 85.9 MB (i3-1005G1). APK about 4.9 MB, microphone permission only. Device measurements are in [footprint.md](FULL_CODE/docs/footprint.md); the latest build has not been measured on a phone yet. |
+| Offline | APK has **no INTERNET permission**; works in airplane mode from first launch |
 
-Structural checks cannot verify clinical correctness. The assistant uses keyword retrieval and rules tailored to HC-05. Unfamiliar terms, changed schedules and ambiguous questions may produce poor matches. Verify the citation and seek human review. For a different schema or changed safety rules, update and validate the rules before use.
-
-## Working with registers and queued records
-
-Use a UTF-8 CSV with a header, a unique member_id and a valid dob on every row. Use YYYY-MM-DD dates. Expand Register data and CSV columns to see the optional fields. Provide asha_id to enable the worker filter. Missing optional data can suppress follow-ups. A rejected file leaves the active register unchanged. The sample opens on the challenge date. An import starts on the device date.
-
-The queue can contain records from several register imports. Check the source and recipient before sharing. A connectivity event can prompt review. Nothing is transmitted automatically. Confirm delivery only after checking with the receiver. Later additions stay queued. Interrupted sharing leaves the records available to resend. Keep this demo on synthetic data.
+## Folder layout
+```
+README.md          this file
+submission/        H5_answers.jsonl · H5_visit_list.csv · H5_footprint.json (the scored files)
+FULL_CODE/         all code
+  core/            engine (same files run in Node and in the phone): rules, search, answers, visit list
+  rules/           danger rules source (escalation.src.mjs) + generated JSON, refusal, keywords, visit numbers
+  scripts/         make submission, dev report, blind scorer, app build, laptop server
+  tests/           unit tests, 1,883 regression cases, 211 blind answer cases
+  app/www/         the app (HTML/CSS/JS)
+  android/         Capacitor Android project (APK)
+  docs/            PLAN, STATUS, decisions, data inventory, eval results, footprint
+```
+The organisers' data pack is **not** in this repository (see Setup).
 
 ## Setup
+1. **Node.js 22 or newer** (free). The engine, tests and laptop demo need nothing else: **no npm packages at runtime**.
+2. **Data:** unzip the organisers' HC-05 pack at the project root, unchanged. The folder may be called `H5_Frontline_Health_Worker_Companion/` (as it unzips) or `pack/`; the scripts find either. It must contain `data/protocols/`, `data/questions_*.csv`, `data/household_register.csv` and `evaluate.py`. It is git-ignored.
+3. **Models:** none to download. The assistant uses fixed rules, keyword search (BM25) and quoted protocol sentences.
+4. Optional, to run the official scorer: **uv** (free), which installs pandas + numpy into a throwaway environment.
+5. Optional, to build the APK: **Android Studio** (free) for the Android SDK and its bundled Java (`jbr`).
 
-Use Node.js 26 and npm. The engine uses fixed rules and BM25 retrieval. There are no model downloads or external inference services.
-
-Obtain the HC-05 data pack from the organisers. Extract it as `pack/` beside this README, or set `HC05_PACK` to the absolute path of the extracted folder. The loader also recognises the original `H5_Frontline_Health_Worker_Companion/` folder name. The folder must contain `data/protocols/`, `data/household_register.csv` and the question files. Development evaluation also needs the pack's truth files and `evaluate.py`. Keep these files outside Git.
-
-## Run the browser demo
-
-From the repository root, run the following commands.
-
+## Run (from `FULL_CODE/`)
 ```powershell
 cd FULL_CODE
-npm test
-npm run build:app
-npm run serve
 ```
-
-Open http://127.0.0.1:8080. The build creates a local bundle containing the supplied protocols and register. Never publish this generated bundle or a built APK containing it. Rebuild after changing the data or rules. The app supports English, Hindi, Telugu, Hinglish and Tenglish interfaces. Question recognition varies by language and quotations remain in English.
-
-## Reproduce the submission
-
-Run these commands from `FULL_CODE/`. The tests check rule generation, protocol references, offline assets and translations. Pack-dependent checks skip when the pack is absent.
-
+Make the three submission files (200 test questions + the whole register) and measure speed and memory:
 ```powershell
-npm run report
-npm run submit:dev
-npm run score:dev
 npm run submit
 ```
-
-The official dev scorer uses uv with Python, pandas and NumPy. Its measured score was 1.0000 on 40 development questions after tuning, with 39 of 39 expected visit entries matched. Hidden test accuracy is unknown. Run `npm run rules` after editing `rules/escalation.src.mjs`.
-
-The final command regenerates the three required files in `submission/`. `H5_answers.jsonl` contains 200 predictions with protocol quotations and citations. `H5_visit_list.csv` contains synthetic member IDs, due items and priorities for 2026-10-26. `H5_footprint.json` records the machine and measurements. On the recorded laptop, median latency was 10.471 ms and peak RAM was 107.7 MB. Timing varies by machine.
-
-## Build Android
-
-Install Android Studio with Android SDK 37 and set JAVA_HOME to the bundled JDK. From `FULL_CODE/` run the following in PowerShell.
-
+Run all checks (unit tests, every danger rule case, offline scan):
 ```powershell
-npm ci
-npm run build:app
-npx cap sync android
-cd android
-.\gradlew.bat assembleDebug
+npm test
+```
+Score on the dev set with the official scorer:
+```powershell
+npm run submit:dev; npm run score:dev
+```
+Line-by-line dev report, and the blind answer set:
+```powershell
+npm run report; npm run score:blind; npm run score:danger
+```
+Laptop demo of the app (then open http://127.0.0.1:8080):
+```powershell
+npm run build:app; npm run serve
 ```
 
-The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. The Android manifest omits internet permission. Version 1.6.0 offers optional dictation on Android 12 or later with a supported on-device recognizer and installed language model. Grant microphone access only for dictation. Review and edit the transcript before tapping the submit button. Typing remains available. Verify the current build on a device before demonstrating it. Device latency and memory have not been established for this version.
+## Android APK (offline from first launch)
+```powershell
+npm install
+```
+```powershell
+npm run build:app; npx cap sync android
+```
+```powershell
+cd android; $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug
+```
+The APK is `FULL_CODE/android/app/build/outputs/apk/debug/app-debug.apk` (v1.6.0, about 4.9 MB). Install it with `adb install -r <apk>`, or copy it to the phone. Test in airplane mode before the demo. The v1.6.0 build still needs a device check (voice, Call 108/102 dialer, share sheet, file picker).
 
-## Credits and licence
+## Using the app
+- **Language:** tap the globe at the top right. Menus, buttons, danger-card headers and instructions change language. **Protocol answers stay in English**: the protocol text is the only allowed source, and translating clinical sentences ourselves could change a number. You can type questions in Hindi, Hinglish or English (Telugu and Tenglish questions are only partly understood).
+- **Your own register:** Visits tab → *Load my register (CSV)*. The file needs `member_id` and `dob` columns and the same columns as the organisers' register. It is read on the phone and never uploaded; *Back to the sample register* undoes it. With your own register the date defaults to today.
+- **Records to send later:** ticking a visit and every danger alert are saved on the phone. *Send / share records* opens Android's share sheet with the records as CSV text; send them to your ANM when you have signal, then tap *Mark as sent*. The app itself has no internet permission and nothing is sent automatically. There is no server (the brief says no government integration), so this is a queue plus hand-off, not a sync.
 
-Claude and OpenAI Codex assisted with implementation, testing and documentation. The MIT licence applies to original project code only. The organisers' data and protocol quotations are excluded from that licence.
+## How it works
+```
+question → normalise (Hinglish / Devanagari, SMS spellings, Indian digits)
+         → 1. danger-sign rules (pure code, before anything else) → REFER IMMEDIATELY + ESC section
+         → 2. refusal rules or no matching section → "outside my protocol book, ask the MO"
+         → 3. BM25 search over 107 protocol sections → protocol sentences + top 2 sections cited
+```
+Design, scoring strategy and build steps: `FULL_CODE/docs/PLAN.md`. Every decision and the rejected alternative: `FULL_CODE/docs/decisions.md`.
+
+## Safety and responsibility
+- Escalation never depends on a model; rules use the protocol's exact cut-offs, and "if not sure, treat as present" (ESC-1.2) for the broad signs.
+- No diagnosis, no medicine doses beyond what the protocols state; every screen says it assists and does not replace a doctor.
+- Synthetic data only; nothing leaves the phone (no network permission at all).
+
+## Known limits
+- Tested on an Android emulator, not yet on a real low-end phone.
+- New phrasing can cause missed or unnecessary referrals. On independent batches 6, 7 and 8, recall before tuning was 56%, 83% and 90%. In a separate final validation set, the app missed 11/100 danger cases and escalated 6/100 routine cases. Telugu support remains partial. Use synthetic examples only.
+- Common English and Roman Hindi readings are supported. Unusual number words and mixed units may still fail.
+- Voice input (stretch goal) is built as **on-device dictation only** (Android 12+ with an offline recognizer installed; no network fallback; the transcript is never submitted automatically) and has not been tested on hardware. The send-later queue hands records to WhatsApp/SMS/email by the user's own tap; there is no automatic sync because the app has no internet permission and no server exists.
+- Translations of the app's own wording (Hindi, Telugu, Hinglish, Tenglish) were written by an AI and should be checked by a native speaker, especially the red danger-card lines.
+
+## AI tools used
+OpenAI Codex contributed to the interface, language matching, packaging and independent synthetic tests. Claude (Anthropic) via Claude Code helped write code, rules, tests and documentation, and separate Claude agents wrote blind test questions from the protocol documents. All numbers in the rules are copied from the organisers' protocol documents; all reported results are measured by the scripts above.
+
+## Licence and data
+The [MIT licence](LICENSE) covers original code only. The organisers’ data pack is excluded. Submission outputs include protocol quotations and synthetic visit rows. Use synthetic registers only. Imported data and queued questions remain in local device storage until cleared.

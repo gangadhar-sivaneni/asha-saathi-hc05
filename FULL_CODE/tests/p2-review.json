@@ -1,0 +1,182 @@
+[
+  {
+    "text": "PMSMA doctor kis din milenge?",
+    "expected_section_ids": [
+      "ANC-1.3"
+    ],
+    "key_facts": [
+      "9th of every month"
+    ]
+  },
+  {
+    "text": "After delivery for how long should the pregnancy calcium course continue?",
+    "expected_section_ids": [
+      "ANC-2.3"
+    ],
+    "key_facts": [
+      "6 months"
+    ]
+  },
+  {
+    "text": "तीसरा ANC चेकअप कितने सप्ताह में होता है?",
+    "expected_section_ids": [
+      "ANC-1.2"
+    ],
+    "key_facts": [
+      "28 and 34 weeks"
+    ]
+  },
+  {
+    "text": "Which is the last day for oral polio zero after birth?",
+    "expected_section_ids": [
+      "IMM-2.1"
+    ],
+    "key_facts": [
+      "15 days"
+    ]
+  },
+  {
+    "text": "Minimum interval from one PCV to the next?",
+    "expected_section_ids": [
+      "IMM-2.6"
+    ],
+    "key_facts": [
+      "2 months"
+    ]
+  },
+  {
+    "text": "Teeka ho gaya. Session centre pe kitni der baithna chahiye?",
+    "expected_section_ids": [
+      "IMM-1.1"
+    ],
+    "key_facts": [
+      "30 minutes"
+    ]
+  },
+  {
+    "text": "బిడ్డకు 6 వారాలు టీకాలు ఏవి?",
+    "expected_section_ids": [
+      "IMM-2.2"
+    ],
+    "key_facts": [
+      "RVV-1"
+    ]
+  },
+  {
+    "text": "When is the next Vitamin A after the first one?",
+    "expected_section_ids": [
+      "IMM-2.4"
+    ],
+    "key_facts": [
+      "16–18 months"
+    ]
+  },
+  {
+    "text": "दादी नाल पर तेल लगाना चाहती है, क्या करें?",
+    "expected_section_ids": [
+      "HBNC-2.3"
+    ],
+    "key_facts": [
+      "clean and dry"
+    ]
+  },
+  {
+    "text": "Newborn ko shahad de sakte hain kya?",
+    "expected_section_ids": [
+      "HBNC-2.1"
+    ],
+    "key_facts": [
+      "honey"
+    ]
+  },
+  {
+    "text": "SNCU discharge ke baad follow up kin mahino me karu?",
+    "expected_section_ids": [
+      "HBNC-1.2"
+    ],
+    "key_facts": [
+      "12th month"
+    ]
+  },
+  {
+    "text": "At what CBAC value do we prioritise screening?",
+    "expected_section_ids": [
+      "NCD-1.1"
+    ],
+    "key_facts": [
+      "above 4"
+    ]
+  },
+  {
+    "text": "Sugar wale ko gutkha ke baare me kya batana hai?",
+    "expected_section_ids": [
+      "NCD-3.1"
+    ],
+    "key_facts": [
+      "Stop tobacco"
+    ]
+  },
+  {
+    "text": "BP sugar routine screening कितनी बार करेंगे?",
+    "expected_section_ids": [
+      "NCD-1.1"
+    ],
+    "key_facts": [
+      "once a year"
+    ]
+  },
+  {
+    "text": "After drinking ORS the toddler vomited once, how long before more sips?",
+    "expected_section_ids": [
+      "CHD-1.2"
+    ],
+    "key_facts": [
+      "10 minutes"
+    ]
+  },
+  {
+    "text": "Made ORS yesterday, when to discard it?",
+    "expected_section_ids": [
+      "CHD-1.1"
+    ],
+    "key_facts": [
+      "24 hours"
+    ]
+  },
+  {
+    "text": "Zinc course length for an eight month old?",
+    "expected_section_ids": [
+      "CHD-1.3"
+    ],
+    "key_facts": [
+      "14 days"
+    ]
+  },
+  {
+    "text": "Our DM patient's register has no sugar check date, how is the item listed?",
+    "expected_section_ids": [
+      "VIS-5.3"
+    ],
+    "key_facts": [
+      "overdue"
+    ]
+  },
+  {
+    "text": "Which priority goes to upcoming visits for a high risk family member?",
+    "expected_section_ids": [
+      "VIS-6.1"
+    ],
+    "key_facts": [
+      "Priority 3"
+    ]
+  },
+  {
+    "text": "If the same vaccine appears twice which date should my register retain?",
+    "expected_section_ids": [
+      "VIS-1.4"
+    ],
+    "key_facts": [
+      "earliest date"
+    ]
+  }
+]

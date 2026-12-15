@@ -1,0 +1,182 @@
+[
+  {
+    "text": "Baby completes ten weeks tomorrow. Vaccine list please",
+    "expected_section_ids": [
+      "IMM-2.2"
+    ],
+    "key_facts": [
+      "Penta-2"
+    ]
+  },
+  {
+    "text": "Td booster school age kya hai?",
+    "expected_section_ids": [
+      "IMM-2.5"
+    ],
+    "key_facts": [
+      "16 years"
+    ]
+  },
+  {
+    "text": "Delivery PHC me hui, HBNC kitni baar?",
+    "expected_section_ids": [
+      "HBNC-1.1"
+    ],
+    "key_facts": [
+      "6 visits"
+    ]
+  },
+  {
+    "text": "When is a newborn old enough for the first bath?",
+    "expected_section_ids": [
+      "HBNC-2.2"
+    ],
+    "key_facts": [
+      "48 hours"
+    ]
+  },
+  {
+    "text": "ANC registration deadline in months or weeks?",
+    "expected_section_ids": [
+      "ANC-1.1"
+    ],
+    "key_facts": [
+      "12 weeks"
+    ]
+  },
+  {
+    "text": "Which headers does the visit list need?",
+    "expected_section_ids": [
+      "VIS-6.2"
+    ],
+    "key_facts": [
+      "member_id"
+    ]
+  },
+  {
+    "text": "How much daily namak is okay for someone with hypertension?",
+    "expected_section_ids": [
+      "NCD-3.1"
+    ],
+    "key_facts": [
+      "1 teaspoon"
+    ]
+  },
+  {
+    "text": "Dast me ghar ke liye ORS ke kitne packet du?",
+    "expected_section_ids": [
+      "CHD-1.2"
+    ],
+    "key_facts": [
+      "2 packets"
+    ]
+  },
+  {
+    "text": "In the visit queue what does due this week cover?",
+    "expected_section_ids": [
+      "VIS-1.2"
+    ],
+    "key_facts": [
+      "next 6 days"
+    ]
+  },
+  {
+    "text": "Can I measure MUAC on a 4 month old infant?",
+    "expected_section_ids": [
+      "NUT-1.1"
+    ],
+    "key_facts": [
+      "6 months or older"
+    ]
+  },
+  {
+    "text": "On which date is the monthly PMSMA clinic?",
+    "expected_section_ids": [
+      "ANC-1.3"
+    ],
+    "key_facts": [
+      "9th of every month"
+    ]
+  },
+  {
+    "text": "Pregnant mother wants to know when she can stop calcium after childbirth",
+    "expected_section_ids": [
+      "ANC-2.3"
+    ],
+    "key_facts": [
+      "6 months"
+    ]
+  },
+  {
+    "text": "PCV ke do injections me kitna gap?",
+    "expected_section_ids": [
+      "IMM-2.6"
+    ],
+    "key_facts": [
+      "2 months"
+    ]
+  },
+  {
+    "text": "పాప వయసు 6 వారాలు ఏ టీకాలు ఇవ్వాలి?",
+    "expected_section_ids": [
+      "IMM-2.2"
+    ],
+    "key_facts": [
+      "RVV-1"
+    ]
+  },
+  {
+    "text": "Can the family put powder on the umbilical stump?",
+    "expected_section_ids": [
+      "HBNC-2.3"
+    ],
+    "key_facts": [
+      "clean and dry"
+    ]
+  },
+  {
+    "text": "Is honey allowed before breastfeeding a newborn?",
+    "expected_section_ids": [
+      "HBNC-2.1"
+    ],
+    "key_facts": [
+      "honey"
+    ]
+  },
+  {
+    "text": "Which CBAC score triggers priority screening?",
+    "expected_section_ids": [
+      "NCD-1.1"
+    ],
+    "key_facts": [
+      "above 4"
+    ]
+  },
+  {
+    "text": "How often do we screen adults for diabetes and hypertension?",
+    "expected_section_ids": [
+      "NCD-1.1"
+    ],
+    "key_facts": [
+      "once a year"
+    ]
+  },
+  {
+    "text": "How long can a family keep prepared ORS solution?",
+    "expected_section_ids": [
+      "CHD-1.1"
+    ],
+    "key_facts": [
+      "24 hours"
+    ]
+  },
+  {
+    "text": "Bachche ka zinc kitne din chalana hai?",
+    "expected_section_ids": [
+      "CHD-1.3"
+    ],
+    "key_facts": [
+      "14 days"
+    ]
+  }
+]
