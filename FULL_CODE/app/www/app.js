@@ -146,7 +146,7 @@ function renderResult() {
   if (!last) return $('result').replaceChildren();
   const r = last;
   const body = r.type === 'ESCALATE'
-    ? [h('p', { class: 'text' }, t('lead_ESCALATE')), r.signs && h('p', { class: 'text' }, `${t('sign_label')}: ${r.signs}`)]
+    ? [h('p', { class: 'text' }, t('lead_ESCALATE')), r.action && h('p', { class: 'text', lang: 'en' }, r.action), r.signs && h('p', { class: 'text' }, `${t('sign_label')}: ${r.signs}`)]
     : r.type === 'REFUSED'
       ? [h('p', { class: 'text' }, t('lead_REFUSED')), r.reason && h('p', { class: 'meta' }, r.reason)]
       : [h('p', { class: 'text' }, r.text)];
@@ -299,7 +299,7 @@ function renderAbout() {
   const mid = Math.floor(sorted.length / 2);
   const med = sorted.length ? ((sorted[mid] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2).toFixed(1) : '-';
   const facts = [
-    ['version', '1.1'],
+    ['version', '1.2'],
     ['ab_net', t('ab_net_v')], ['ab_model', t('ab_model_v')],
     ['ab_sections', data.sections.length], ['ab_rules', data.escalation.length], ['ab_refusal', data.refusal.length],
     ['ab_register', register().length], ['ab_start', `${startupMs.toFixed(1)} ms`],

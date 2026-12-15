@@ -1,5 +1,50 @@
 {
- "PREG_WORDS": "pregnan*|pregnent|pregnet|garbh*|गर्भ*|प्रेग्नेंट|trimester|antenatal|anc|mahina hai|mahina chal*|mahine chal*|mahine ki garbhvati|pet se hai|umeed se|ummeed se|bachcha hone wala|delivery hone wali|delivery date|edd|lmp|garodar|गरोदर|গর্ভবতী|garbhini|గర్భిణీ|labour|labor|prasav pida|prasav peeda|prasav dard|jachgi|delivery ho rahi|delivery chal rahi|delivery ke time|delivery ke samay|during delivery|delivery kara*|delivery karwa*|bachcha nikal*|dai|aathve mahine|aathva mahina|athve mahine|saatve mahine|saatva mahina|satve mahine|chhatha mahina|chhathe mahine|paanchve mahine|panchva mahina|paanchva mahina|chautha mahina|chauthe mahine|teesra mahina|teesre mahine|doosra mahina|dusra mahina|nauva mahina|nauve mahine|naunva|nauvaan|aakhri mahina|aakhri mahine|नौवां|नौवें|आठवां|आठवें|सातवां|सातवें|छठा महीना|पांचवा|पांचवां|पांचवें|चौथा महीना|तीसरा महीना|आखिरी महीना|period nahi aaya|mc nahi aayi|pregnancy test positive|upt positive|kit positive|pet se ba|pet se|पेट से|maas er pet|maser pet|mas er pet|pet hoyeche|dulhin|mahine wali bahu|pancham mahina|pehla mahina|paanchva mahina|chhata mahina|saatva mahina|aathva mahina|nauva mahina|maser pregnant|gorbhoboti|pet me bachcha|pet mein bachcha|garbh me|गर्भ में",
+ "PREG_WORDS": [
+  "pregnan*|pregnent|pregnet|garbh*|गर्भ*|प्रेग्नेंट|trimester|antenatal|anc|mahina hai|mahina chal*|mahine chal*|mahine ki garbhvati|pet se hai|umeed se|ummeed se|bachcha hone wala|delivery hone wali|delivery date|edd|lmp|garodar|गरोदर|গর্ভবতী|garbhini|గర్భిణీ|labour|labor|prasav pida|prasav peeda|prasav dard|jachgi|delivery ho rahi|delivery chal rahi|delivery ke time|delivery ke samay|during delivery|delivery kara*|delivery karwa*|bachcha nikal*|dai|aathve mahine|aathva mahina|athve mahine|saatve mahine|saatva mahina|satve mahine|chhatha mahina|chhathe mahine|paanchve mahine|panchva mahina|paanchva mahina|chautha mahina|chauthe mahine|teesra mahina|teesre mahine|doosra mahina|dusra mahina|nauva mahina|nauve mahine|naunva|nauvaan|aakhri mahina|aakhri mahine|नौवां|नौवें|आठवां|आठवें|सातवां|सातवें|छठा महीना|पांचवा|पांचवां|पांचवें|चौथा महीना|तीसरा महीना|आखिरी महीना|period nahi aaya|mc nahi aayi|pregnancy test positive|upt positive|kit positive|pet se ba|pet se|पेट से|maas er pet|maser pet|mas er pet|pet hoyeche|dulhin|mahine wali bahu|pancham mahina|pehla mahina|paanchva mahina|chhata mahina|saatva mahina|aathva mahina|nauva mahina|maser pregnant|gorbhoboti|pet me bachcha|pet mein bachcha|garbh me|गर्भ में",
+  "पहला महीना",
+  "पहलां महीना",
+  "पहलाँ महीना",
+  "दूसरा महीना",
+  "दूसरां महीना",
+  "दूसराँ महीना",
+  "तीसरा महीना",
+  "तीसरां महीना",
+  "तीसराँ महीना",
+  "चौथा महीना",
+  "चौथां महीना",
+  "चौथाँ महीना",
+  "पाँचवा महीना",
+  "पाँचवां महीना",
+  "पाँचवाँ महीना",
+  "पांचवा महीना",
+  "पांचवां महीना",
+  "पांचवाँ महीना",
+  "छठा महीना",
+  "छठां महीना",
+  "छठाँ महीना",
+  "सातवा महीना",
+  "सातवां महीना",
+  "सातवाँ महीना",
+  "आठवा महीना",
+  "आठवां महीना",
+  "आठवाँ महीना",
+  "नौवा महीना",
+  "नौवां महीना",
+  "नौवाँ महीना",
+  "नवां महीना",
+  "नवांं महीना",
+  "नवांँ महीना",
+  "दसवा महीना",
+  "दसवां महीना",
+  "दसवाँ महीना",
+  "सातवें महीने में",
+  "आठवें महीने में",
+  "नौवें महीने में",
+  "गर्भ से",
+  "प्रेगनेंसी",
+  "गर्भिणी",
+  "గర్భిణి"
+ ],
  "PREG": [
   "@PREG_WORDS",
   {
@@ -50,7 +95,12 @@
    "lte": 42
   },
   "delivery ke dus din|delivery ke das din|delivery yesterday|delivered last week|delivery day|new mother|ప్రసవం తర్వాత|delivery ayyi",
-  "bachcha kal raat hua|bachcha hue|delivery ke dasve din"
+  "bachcha kal raat hua|bachcha hue|delivery ke dasve din",
+  {
+   "num": "(?:delivery|prasav|डिलीवरी|प्रसव)\\s+(?:ka|ke|का|के)\\s+(\\d{1,2})\\s*(?:va|ve|wa|we|th|st|nd|rd|वां|वें|वाँ)\\s*(?:din|day|दिन)",
+   "gte": 1,
+   "lte": 42
+  }
  ],
  "NEWBORN": [
   "newborn|new born|navjat|nawjat|navjaat|नवजात|shishu|शिशु|paida hua|paida hui|paida huaa|janam hua|abhi hua|kal hua|naya bachcha|nayi bachchi|naye bachche|naye bachcha|naya janma|naya janmaa|sava mahine|sawa mahine|savva mahine|सवा महीने|naya baby|naye baby|nayi bachchi|navjaat shishu|nawjaat|navjaat|nawajat|sncu|hbnc|janmalele|1 din ka|ek din ka|ek mahine ka|dedh mahine ka|ek hafte ka|do hafte ka",
@@ -171,12 +221,33 @@
  "VOMIT_ALL": "sab wapas nikal*|wapas nikal deti|wapas nikal deta|sab bahar nikal*|sab kuch ulti|sab ulti|har cheez ulti|har chiz ulti|kuch nahi tik*|kuch bhi nahi tik*|paani bhi nahi tik*|pani bhi nahi tik*|paani bhi ulti|pani bhi ulti|doodh bhi ulti|throws up everything|throws up every single thing|vomits every single thing|vomits everything|vomiting everything|ulti hi ulti|सब उल्टी|सब कुछ उल्टी|sagla ulti|sagle ulti|kahi thambat nahi|pot madhe thambat nahi|thambat nahi",
  "VOMIT_EXCESS": "bahut ulti|bahut zyada ulti|din bhar ulti|lagatar ulti|baar baar ulti|bar bar ulti|ulti ruk nahi|ulti band nahi|ulti hi ulti|har baar ulti|nahi tik*|kuch kha nahi pa*|kuch bhi kha nahi|kuch nahi kha pa*|excessive vomiting|severe vomiting|continuous vomiting|vomiting continuously|बहुत उल्टी|लगातार उल्टी|sagla ulti|thambat nahi",
  "VOMIT_WORD": "ulti|ultiyan|vomit*|ulat*|उल्टी|বমি|వాంతి",
- "BREATH": "saans tez|tez saans|tez tez saans|jaldi jaldi saans|saans jaldi|saans phool*|saans fool*|saans ful*|saans phul*|saans lene me takleef|saans lene me dikkat|saans lene mein|saans nahi le pa*|saans nahi aa*|saans ruk*|saans ki takleef|saans me takleef|saans me dikkat|saans chadh*|saans chad*|saans tej|sans tez|sans phool*|dam ghut*|hafna|haanf*|hanf*|breathless*|short of breath|shortness of breath|difficult breathing|difficulty breathing|difficulty in breathing|breathing difficulty|breathing problem|fast breathing|breathing fast|rapid breathing|pasli chal*|pasli andar|pasli dhans*|chest indrawing|chest in drawing|stridor|ghar ghar|ghur ghur|seeti|neele honth|honth neele|neela pad*|neele pad*|jeebh neel*|hoth neele|blue lips|blue tongue|ghurghur*|pasliyon ke neeche andar|pasli andar|pet bahut upar neeche|kharkhar*|ghargharahat|saans me awaaz|saans me awaz|saans me seeti|sans nite kosto|sans nite kashto|shash kosto|shwas kosto|chhati andar ghus*|chhati andar dhans*|pasliyan andar|सांस फूल*|सांस तेज|सांस लेने में|शवास|শ্বাসকষ্ট|shwas ghet*|dam lag*|ఊపిరి",
- "HEADACHE": "फटने जैसा|सिर फट*|सिर में दर्द|सिर में तेज दर्द|सिर में बहुत दर्द|sir bahut dukh*|sar bahut dukh*|sir dukh*|sar dukh*|sir dard|sar dard|sirdard|sardard|sir me dard|sar me dard|sir mein dard|headache|sir phat*|sar phat*|सिर दर्द|सिरदर्द|মাথা ব্যথা|doke dukh*|dokedukhi|తలనొప్పి|sar me tez dard|sir me tez dard|sar me bahut dard|sir me bahut dard|sar me bahut tez dard|sir me bahut tez dard|sar me itna tez dard|sir me itna dard|sar dukh*|sir dukh*|matha betha|mathay betha",
+ "BREATH": [
+  "saans tez|tez saans|tez tez saans|jaldi jaldi saans|saans jaldi|saans phool*|saans fool*|saans ful*|saans phul*|saans lene me takleef|saans lene me dikkat|saans lene mein|saans nahi le pa*|saans nahi aa*|saans ruk*|saans ki takleef|saans me takleef|saans me dikkat|saans chadh*|saans chad*|saans tej|sans tez|sans phool*|dam ghut*|hafna|haanf*|hanf*|breathless*|short of breath|shortness of breath|difficult breathing|difficulty breathing|difficulty in breathing|breathing difficulty|breathing problem|fast breathing|breathing fast|rapid breathing|pasli chal*|pasli andar|pasli dhans*|chest indrawing|chest in drawing|stridor|ghar ghar|ghur ghur|seeti|neele honth|honth neele|neela pad*|neele pad*|jeebh neel*|hoth neele|blue lips|blue tongue|ghurghur*|pasliyon ke neeche andar|pasli andar|pet bahut upar neeche|kharkhar*|ghargharahat|saans me awaaz|saans me awaz|saans me seeti|sans nite kosto|sans nite kashto|shash kosto|shwas kosto|chhati andar ghus*|chhati andar dhans*|pasliyan andar|सांस फूल*|सांस तेज|सांस लेने में|शवास|শ্বাসকষ্ট|shwas ghet*|dam lag*|ఊపిరి",
+  "saans lene me dikkat|saans lene me takleef"
+ ],
+ "HEADACHE": [
+  "फटने जैसा|सिर फट*|सिर में दर्द|सिर में तेज दर्द|सिर में बहुत दर्द|sir bahut dukh*|sar bahut dukh*|sir dukh*|sar dukh*|sir dard|sar dard|sirdard|sardard|sir me dard|sar me dard|sir mein dard|headache|sir phat*|sar phat*|सिर दर्द|सिरदर्द|মাথা ব্যথা|doke dukh*|dokedukhi|తలనొప్పి|sar me tez dard|sir me tez dard|sar me bahut dard|sir me bahut dard|sar me bahut tez dard|sir me bahut tez dard|sar me itna tez dard|sir me itna dard|sar dukh*|sir dukh*|matha betha|mathay betha",
+  "सिर मे दर्द",
+  "सिर मे तेज दर्द",
+  "सिर में बहुत तेज दर्द",
+  "सिर मे बहुत तेज दर्द",
+  "सिर बहुत दुख रहा",
+  "सर में तेज दर्द",
+  "तेज सिर दर्द",
+  "तेज़ सिरदर्द",
+  "తీవ్రమైన తలనొప్పి"
+ ],
  "NO_HEADACHE": "sar dard nahi|sir dard nahi|headache nahi|koi sar dard nahi|sar me dard nahi",
  "HEADACHE_MILD": "halka sir dard|thoda sir dard|halka sa sir dard|thoda sa sir dard|mild headache|kabhi kabhi sir dard|halka sar dard|thoda sar dard",
  "VISION": "dhundhla*|dhundla*|dhundhli|dhundli|dikhna kam|kam dikh*|dikhai kam|dikhai nahi de*|aankh ke aage andhera|aankhon ke aage andhera|aankhon ke saamne taare|taare jaise|taare dikh*|chamak* dikh*|andhera chha*|blur*|dim vision|nazar kam|nazar dhundh*|धुंधला|ঝাপসা",
- "FACE_SWELL": "chehra suj*|chehre pe sujan|chehre par sujan|chehre me sujan|chehre pr sujan|chehra phool*|chehra fool*|chehra fula|muh suj*|munh suj*|muh phool*|munh phool*|face swell*|face par sujan|face pe sujan|swelling of face|swelling of the face|facial swelling|face puffy|haath suj*|hath suj*|haathon me sujan|haath me sujan|hath me sujan|haath pair suj*|ungliyan suj*|pure sharir me sujan|poore sharir me sujan|pure badan me sujan|poore badan me sujan|sharir me sujan|badan me sujan|body me sujan|sab jagah sujan|all over body|swelling all over|चेहरे पर सूजन|चेहरा सूज*|हाथ में सूजन",
+ "FACE_SWELL": [
+  "chehra suj*|chehre pe sujan|chehre par sujan|chehre me sujan|chehre pr sujan|chehra phool*|chehra fool*|chehra fula|muh suj*|munh suj*|muh phool*|munh phool*|face swell*|face par sujan|face pe sujan|swelling of face|swelling of the face|facial swelling|face puffy|haath suj*|hath suj*|haathon me sujan|haath me sujan|hath me sujan|haath pair suj*|ungliyan suj*|pure sharir me sujan|poore sharir me sujan|pure badan me sujan|poore badan me sujan|sharir me sujan|badan me sujan|body me sujan|sab jagah sujan|all over body|swelling all over|चेहरे पर सूजन|चेहरा सूज*|हाथ में सूजन",
+  "चेहरे पर सूजन",
+  "चेहरे पे सूजन",
+  "मुंह पर सूजन",
+  "मुह पे सूजन",
+  "ముఖం వాపు"
+ ],
  "PALLOR_SEVERE": "bahut peeli|bahut peela|bahut pili|bahut pila|ekdum peeli|ekdum peela|ekdum safed|bahut safed|bahut pale|very pale|severe pallor|safed pad*|peeli pad*|peela pad*|khoon bilkul nahi|khoon ki bahut kami|bahut kam khoon|nakhun safed|बहुत पीली|पीली पड़*|fikat|phikat|bilkul safed|bilkul peeli|hoth safed|honth safed|hoth aur nakhun|aankh ke andar safed|aankh ke andar bhi safed|kaagaz jaisi|kagaz jaisi|fyakashe|fyakasha|nakhoon safed|jeebh safed|sab safed pad*",
  "PALM_WORD": "तळहात|तलहाथ|talhaat|talhat|taalu|haater taalu|hatheli*|palm*|हथेली*|tali|talu|তালু|হাতের তালু",
  "PALE_WORD": "पांढरे|पांढरा|फटक|fiki|fika|fike|laal rang nahi|pandhra|pandhri|shada|sada|সাদা|safed|peeli|pale|white|laali nahi|lali nahi|kaagaz|kagaz|सफेद|pandhari|fyakashe|pili pad*",

@@ -541,6 +541,37 @@ extend('CHILD-FEVER',['@CHILD','fever each day|fever every day',{num:R`\b(\d+) d
 extend('VAX-REACTION',['after injection|after vaccine|after vaccination','struggling to breathe|difficulty breathing']);
 extend('STROKE',['@SUDDEN|suddenly','cannot get words out|can t speak|unable to speak']);
 
+// ESC-3: ordinal days after delivery, including the final covered day.
+V.POST.push({num:R`(?:delivery|prasav|डिलीवरी|प्रसव)\s+(?:ka|ke|का|के)\s+(\d{1,2})\s*(?:va|ve|wa|we|th|st|nd|rd|वां|वें|वाँ)\s*(?:din|day|दिन)`,gte:1,lte:42});
+V.BREATH = [V.BREATH, 'saans lene me dikkat|saans lene me takleef'];
+
+// ESC-2.3. Ordinal pregnancy months and local expressions used in field notes.
+for (const key of ['PREG_WORDS','HEADACHE','FACE_SWELL']) V[key] = [V[key]];
+for (const ordinal of ['पहला','दूसरा','तीसरा','चौथा','पाँचवा','पांचवा','छठा','सातवा','आठवा','नौवा','नवां','दसवा']) {
+  for (const suffix of ['', 'ं', 'ँ']) V.PREG_WORDS.push(ordinal + suffix + ' महीना');
+}
+V.PREG_WORDS.push('सातवें महीने में','आठवें महीने में','नौवें महीने में','गर्भ से','प्रेगनेंसी','गर्भिणी','గర్భిణి');
+V.HEADACHE.push('सिर मे दर्द','सिर मे तेज दर्द','सिर में बहुत तेज दर्द','सिर मे बहुत तेज दर्द',
+  'सिर बहुत दुख रहा','सर में तेज दर्द','तेज सिर दर्द','तेज़ सिरदर्द','తీవ్రమైన తలనొప్పి');
+V.FACE_SWELL.push('चेहरे पर सूजन','चेहरे पे सूजन','मुंह पर सूजन','मुह पे सूजन','ముఖం వాపు');
+
+// ESC-5.2. Match the age and measured breathing rate separately from
+// unrelated numbers such as ward, temperature, dates and duration of cough.
+const childYears = R`(?<![\d.])(\d+(?:\.\d+)?)\s*[- ]?\s*(?:years?|yrs?|saal|sal|साल|वर्ष|ఏళ్లు|ఏళ్ళ|సంవత్సరాల|ellu|ella|samvatsarala)(?![\p{L}\p{M}])`;
+const childMonths = R`(?<![\d.])(\d+)\s*[- ]?\s*(?:months?|mos|mahine|महीने|माह|నెలల|nelala|nelalu)(?![\p{L}\p{M}])`;
+const breaths = [
+  R`(?:breath(?:s|ing)?|respiratory rate|rr|saans|सांस|साँस|swa?asa|shwa?asa|శ్వాసలు|శ్వాస)\s*(?:[=:,-]\s*)?(?:(?:rate|count|is|at|in|one|1|ek|per|minute|mein|me|nimishaniki|nimishamlo|నిమిషానికి|प्रति|मिनट|में|की|गिनती)\s+){0,5}(\d{2,3})(?![\d./])`,
+  R`(?<![\d.])(\d{2,3})\s*(?:breaths?|times|बार|సార్లు|saarlu)?\s*(?:/|per|a|each|ek|प्रति)\s*(?:min(?:ute)?|मिनट)`,
+  R`(?:nimishaniki|నిమిషానికి|प्रति मिनट)\s*(\d{2,3})(?!\d)`
+];
+for (const rate of breaths) {
+  const observed = 'cough*|khansi|khaansi|खांसी|खाँसी|daggu|దగ్గు|breath*|swasa|swaasa|శ్వాస*|saans|सांस|साँस';
+  extend('CHILD-BREATH',
+    [observed,{num:childYears,gte:1,lte:5},{num:rate,gte:40}],
+    [observed,{num:childMonths,gte:12,lte:60},{num:rate,gte:40}],
+    [observed,{num:childMonths,gte:2,lt:12},{num:rate,gte:50}]);
+}
+
 const files = {
   'vocab.json': JSON.stringify(V, null, 1) + '\n',
   'escalation.json': '[\n' + rules.map(r => ' ' + JSON.stringify(r)).join(',\n') + '\n]\n',

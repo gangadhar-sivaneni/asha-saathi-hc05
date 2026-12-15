@@ -48,7 +48,7 @@ for (const [w,n] of Object.entries({char:4,panch:5,chhah:6,terah:13,bees:20,tees
 const words = [...values.keys()].join('|');
 const reading = new RegExp(String.raw`\b(?:(one|two|ek|do)[ -]+(?:(hundred|sau)(?:[ -]+and)?[ -]+)?(?=(?:${words})\b))?(${words})(?:[ -]+(one|two|three|four|five|six|seven|eight|nine))?(?: point (${words}))?\b`, 'g');
 function numericText(raw) {
-  if (!/\b(bp|pressure|hb|haemoglobin|hemoglobin|sugar|glucose|temperature|temp|thermometer|breaths|rr|muac|fever|bukhar|pad|bumps|days?|hours?|ghante|minutes|pustules|weeks|jaundice)\b/.test(raw)) return raw;
+  if (!/\b(bp|pressure|hb|haemoglobin|hemoglobin|sugar|glucose|temperature|temp|thermometer|breaths?|breathing|coughing|cough|swasa|swaasa|saans|rr|muac|fever|bukhar|pad|bumps|days?|hours?|ghante|minutes|pustules|weeks|jaundice)\b/.test(raw)) return raw;
   return raw.replace(reading, (all, lead, hundred, word, digit, fraction) => {
     let n = values.get(word);
     if (lead && !hundred && n < 20 || digit && n < 20 || values.get(fraction) > 9) return all;

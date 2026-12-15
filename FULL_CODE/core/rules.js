@@ -36,7 +36,7 @@ function phraseHit(norm, phrase, o, negatable) {
   const p = phrases.get(phrase), t = norm.tokens, last = p.length - 1;
   if (!p.length) return false;
   const denied = i => (negatable && negatedAt(t, i + p.length)) ||
-    (t[i - 1] === 'no' && /^(spotting|pet dard|leaking|chest indrawing|indrawing|fits|chest pain|jaundiced?|ribs pulling in)$/.test(p.join(' '))) ||
+    (t[i - 1] === 'no' && /^(bleed|bleeding|vaginal bleeding|headache|swelling|spotting|pet dard|leaking|chest indrawing|indrawing|fits|chest pain|jaundiced?|ribs pulling in)$/.test(p.join(' '))) ||
     (negatable && t[i + p.length] === 'ledu') ||
     (t[i - 1] === 'na' && /^(bukhar|badbu)$/.test(p.join(' '))) ||
     (t[i - 1] === 'bina' && t[i] === 'badbu' && t[i+1] === 'ke') ||

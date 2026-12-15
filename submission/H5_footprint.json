@@ -3,14 +3,14 @@
     "none: BM25 keyword retrieval + hard-coded danger-sign/refusal rules (no neural model)"
   ],
   "model_size_mb": 0,
-  "data_size_mb": 0.225,
-  "peak_ram_mb": 77.6,
-  "median_latency_ms_cpu": 18.64,
-  "p95_latency_ms_cpu": 38.965,
-  "startup_ms": 120.7,
+  "data_size_mb": 0.237,
+  "peak_ram_mb": 97,
+  "median_latency_ms_cpu": 9.413,
+  "p95_latency_ms_cpu": 15.96,
+  "startup_ms": 62.3,
   "offline": true,
   "measured_on": "Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz (4 threads), 15.8 GB RAM, win32, node v26.14.0",
   "questions": 200,
   "split": "test",
-  "measured_at": "2026-12-15T04:25:59.224Z"
+  "measured_at": "2026-12-15T07:56:36.631Z"
 }
