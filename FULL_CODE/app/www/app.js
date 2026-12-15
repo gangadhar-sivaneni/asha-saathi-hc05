@@ -1,3 +1,4 @@
+import { checkedEdition, questionRows } from './core/imports.js';
 import { makeAssistant } from './core/pipeline.js';
 import { visitList, parseDate } from './core/visits.js';
 import { parseRegister, exportCSV, remainingRecords } from './core/csv.js';
@@ -36,7 +37,7 @@ const data = await fetch('bundle.json').then(r => r.json()).catch(error => {
   throw error;
 });
 const t0 = performance.now();
-const ask = makeAssistant(data);
+let ask = makeAssistant(data);
 const startupMs = performance.now() - t0;
 const times = [];
 
@@ -414,9 +415,9 @@ window.addEventListener('online', () => {
   }
 });
 window.addEventListener('offline', () => { $('onlineQueue').hidden = true; });
-async function sendCSV(csv, name) {
+async function sendCSV(csv, name, type='text/csv') {
   const native = window.Capacitor?.Plugins?.Share;
-  const file = new File([csv],name,{type:'text/csv'});
+  const file = new File([csv],name,{type});
   if (navigator.share && navigator.canShare?.({files:[file]})) {
     await navigator.share({title:name,files:[file]});
   } else if (native) {
@@ -468,13 +469,101 @@ function renderAbout() {
   const mid = Math.floor(sorted.length / 2);
   const med = sorted.length ? ((sorted[mid] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2).toFixed(1) : '-';
   const facts = [
-    ['version', '1.5.1'],
+    ['version', '1.6.0'],
     ['ab_net', t('ab_net_v')], ['ab_model', t('ab_model_v')],
     ['ab_docs', topics.length], ['ab_sections', data.sections.length], ['ab_rules', data.escalation.length], ['ab_refusal', data.refusal.length],
     ['ab_register', register().length], ['ab_start', `${startupMs.toFixed(1)} ms`],
     ['ab_last', times.map(x => x.toFixed(1)).join(', ') || '-'], ['ab_median', `${med} ms`], ['ab_built', data.built_at],
   ];
   $('facts').replaceChildren(...facts.flatMap(([k, v]) => [h('dt', {}, t(k)), h('dd', {}, String(v))]));
+}
+
+// Temporary judge files stay in memory. Never enqueue batch questions.
+const bundled = data.sections;
+let results = [], busy = false, state = '';
+function fileStatus(key) {
+  state = key;
+  $('fileState').textContent = key ? t(key) : '';
+}
+function showBatch() {
+  const filter = $('batchFilter').value;
+  const rows = results.filter(x => !filter || filter === x.r.type);
+  $('batchPanel').hidden = !results.length;
+  $('batchList').replaceChildren(h('p',{class:'meta'},rows.length+' / '+results.length),
+    ...rows.map(({q,r}) => h('button',{onclick() {
+      stopListening();
+      $('voiceStatus').textContent = '';
+      $('q').value = q.question_text;
+      last = r;
+      renderResult();
+      $('result').focus();
+      $('result').scrollIntoView({block:'start'});
+    }},h('strong',{class:r.escalate?'urgent':''},q.question_id+' · '+t('head_'+r.type)+' · '+r.cited.join(', ')),q.question_text)));
+}
+function clearBatch() {
+  results = [];
+  $('batchFilter').value = '';
+  showBatch();
+  last = null;
+  $('q').value = '';
+  renderResult();
+  fileStatus('');
+}
+function switchEdition(sections) {
+  const next = makeAssistant({...data,sections});
+  stopListening();
+  data.sections = sections;
+  ask = next;
+  clearBatch();
+  $('edition').hidden = $('bookDefault').hidden = sections === bundled;
+  renderBook();
+  fileStatus(sections === bundled ? 'bookDefault' : 'edition');
+}
+$('bookDefault').onclick = () => switchEdition(bundled);
+$('batchFilter').onchange = showBatch;
+$('clearBatch').onclick = clearBatch;
+$('saveBatch').onclick = async () => {
+  const lines = results.map(({q,r}) => JSON.stringify({
+    question_id:q.question_id,answer_text:r.text,cited_section_ids:r.cited.slice(0,2),
+    escalate:r.escalate,refused:r.refused,latency_ms:+r.latency_ms.toFixed(3)
+  }));
+  try { await sendCSV(lines.join('\n')+'\n','H5_answers.jsonl','application/x-ndjson'); }
+  catch (err) { if (err.name !== 'AbortError') notify('shareError'); }
+};
+for (const type of ['book','batch']) {
+  const input = $(type+'File');
+  $(type+'Load').onclick = () => input.click();
+  input.onchange = async () => {
+    const files = Array.from(input.files);
+    input.value = '';
+    if (busy || !files.length) return;
+    const lock = value => {
+      busy = value;
+      for (const b of document.querySelectorAll('.fileActions button')) b.disabled = value;
+    };
+    lock(true);
+    fileStatus('processing');
+    try {
+      if (files.length > 9 || files.reduce((n,f)=>n+f.size,0) > 2000000) throw Error('size');
+      const texts = await Promise.all(files.map(f=>f.text()));
+      if (type === 'book') {
+        switchEdition(checkedEdition(texts,bundled));
+      } else {
+        const questions = questionRows(texts[0]), next = [];
+        for (const q of questions) {
+          next.push({q,r:ask(q.question_text)});
+          if (next.length % 5 === 0) {
+            $('fileState').textContent = next.length+' / '+questions.length;
+            await new Promise(resolve => setTimeout(resolve,0));
+          }
+        }
+        clearBatch();
+        results = next;
+        showBatch();
+      }
+    } catch { fileStatus(type+'Invalid'); }
+    finally { lock(false); }
+  };
 }
 
 // ---- Apply the language to everything on screen
@@ -492,7 +581,7 @@ function applyLang() {
   if (!$('book').hidden || $('chapters').childElementCount) renderBook();
   fillVillages();
   if (!$('visits').hidden || cachedList) renderVisits();
-  renderQueue(); renderResult(); renderAbout();
+  renderQueue(); renderResult(); renderAbout(); showBatch(); if (!busy) fileStatus(state);
 }
 $('lang').addEventListener('change', () => { lang = $('lang').value;
   try { localStorage.setItem('lang', lang); } catch { notify('storage'); }

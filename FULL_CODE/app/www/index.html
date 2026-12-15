@@ -90,6 +90,32 @@
         <p class="meta" id="voiceStatus" role="status"></p>
       </form>
       <div id="result" tabindex="-1" aria-live="polite"></div>
+      <p id="edition" class="meta" hidden data-t="edition"></p>
+      <details class="inputs">
+        <summary data-t="files"></summary>
+        <p class="meta" data-t="fileHelp"></p>
+        <input hidden id="bookFile" type="file" multiple accept=".md,.txt">
+        <input hidden id="batchFile" type="file" accept=".csv">
+        <div class="fileActions">
+          <button id="bookLoad" data-t="bookLoad"></button>
+          <button id="batchLoad" data-t="batchLoad"></button>
+          <button id="bookDefault" hidden data-t="bookDefault"></button>
+        </div>
+        <p id="fileState" role="status"></p>
+        <div id="batchPanel" hidden>
+          <label><span data-t="filterBatch"></span><select id="batchFilter">
+            <option value="" data-t="all"></option>
+            <option value="ESCALATE" data-t="head_ESCALATE"></option>
+            <option value="REFUSED" data-t="head_REFUSED"></option>
+            <option value="ANSWER" data-t="head_ANSWER"></option>
+          </select></label>
+          <div class="fileActions">
+            <button id="saveBatch" data-t="saveBatch"></button>
+            <button id="clearBatch" data-t="clearBatch"></button>
+          </div>
+          <div id="batchList"></div>
+        </div>
+      </details>
       <div class="examples">
         <strong data-t="examples"></strong>
         <button type="button"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 15l3 3 5-5"/></svg></i><span data-t="eg1"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>

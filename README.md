@@ -2,7 +2,7 @@
 
 Zenith 2K26 Healthcare, HC-05. This offline Android and browser demo helps frontline workers look up protocol sections and plan household visits. It checks danger signs first, redirects out-of-scope questions and quotes the supplied protocols with section IDs. The same JavaScript engine produces the scored outputs.
 
-**Synthetic hackathon demo only.** A clinician must review decisions. The rules can miss urgent wording and overreact to negation. Version 1.5.1 checks medication requests and patient context before showing ordinary excerpts. It ranks matching sections by the question, selects relevant table rows and cites the excerpts shown. It still uses limited vocabulary and can miss unfamiliar phrasing or misinterpret negation. Verify the supporting section and involve a clinician. Do not use it for clinical care or enter real patient information. Imported registers and queued records are stored locally. Workers share queued records manually and confirm before clearing them. There is no automatic server sync.
+**Synthetic hackathon demo only.** A clinician must review decisions. The rules can miss urgent wording and overreact to negation. Version 1.6.0 checks medication requests and patient context before showing ordinary excerpts. It ranks matching sections by the question, selects relevant table rows and cites the excerpts shown. It still uses limited vocabulary and can miss unfamiliar phrasing or misinterpret negation. Verify the supporting section and involve a clinician. Do not use it for clinical care or enter real patient information. Imported registers and queued records are stored locally. Workers share queued records manually and confirm before clearing them. There is no automatic server sync.
 
 ## Using the app
 
@@ -10,6 +10,14 @@ Zenith 2K26 Healthcare, HC-05. This offline Android and browser demo helps front
 - **Visits** shows the active register. Choose a date, village and ASHA worker, tap a count to filter, or switch between pending and visited records. Priority 1 is a subset of due or overdue visits. Use Register data to load a fictional CSV and Records to send to review the waiting records before sharing. Export visits includes only visible rows, with their date, worker ID and completion status. On Android, the share sheet can receive CSV text. The browser downloads CSV if file sharing is unavailable.
 - **Book** lets you search 107 sections across nine bundled documents by topic, keyword or section ID. Expand a heading to read the original English text and tables. Book searches browse documents directly and do not run the danger check.
 - **About** shows the data counts and local response timings. The language selector changes the interface in all four tabs.
+
+## Testing new questions and protocol editions offline
+
+Open **Ask → Test new questions & protocols**. Type an unseen question directly or choose **Run question CSV**. Use UTF-8 with unique `question_id` and nonempty `question_text` columns. The limit is 500 rows, 2,000 characters per question and 2 MB per selection. Filter by outcome, open a question to inspect the cited text, or export all rows in input order as JSONL. Batch review does not create visit records or danger alerts in the queue. The Android share sheet may receive plain text. Use the browser for a downloadable file.
+
+Use **Load protocol book** only with trusted, organizer-approved synthetic HC-05 material. Select all nine Markdown files together or one combined Markdown file. Preserve all 107 IDs, titles and group headings. ESC, SCP and VIS text must match the bundled rules. An accepted book rebuilds retrieval for the session and clears previous answers. Invalid imports leave previous results intact. Restore the original book or reload to return to the bundled edition. Register imports are separate and persist locally.
+
+Structural checks cannot verify clinical correctness. The assistant uses keyword retrieval and rules tailored to HC-05. Unfamiliar terms, changed schedules and ambiguous questions may produce poor matches. Verify the citation and seek human review. For a different schema or changed safety rules, update and validate the rules before use.
 
 ## Working with registers and queued records
 
@@ -63,7 +71,7 @@ cd android
 .\gradlew.bat assembleDebug
 ```
 
-The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. The Android manifest omits internet permission. Version 1.5.1 offers optional dictation on Android 12 or later with a supported on-device recognizer and installed language model. Grant microphone access only for dictation. Review and edit the transcript before tapping the submit button. Typing remains available. Verify the current build on a device before demonstrating it. Device latency and memory have not been established for this version.
+The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. The Android manifest omits internet permission. Version 1.6.0 offers optional dictation on Android 12 or later with a supported on-device recognizer and installed language model. Grant microphone access only for dictation. Review and edit the transcript before tapping the submit button. Typing remains available. Verify the current build on a device before demonstrating it. Device latency and memory have not been established for this version.
 
 ## Credits and licence
 

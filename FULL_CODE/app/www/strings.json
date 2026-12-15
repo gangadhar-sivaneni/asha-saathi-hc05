@@ -101,7 +101,19 @@
     "sentCount": "Confirm delivery of {n} records",
     "badRow": "Check row {row} · {field}. Your register is unchanged.",
     "onlineQueue": "Back online. Review queued records before sending.",
-    "format": "CSV columns"
+    "format": "CSV columns",
+    "files": "Test new questions & protocols",
+    "fileHelp": "Use fictional data only. Choose a UTF-8 CSV with question_id and question_text (up to 500 rows). Optional book update requires all 107 HC-05 sections in Markdown. Switching books clears answers. Files last until reload.",
+    "bookLoad": "Load protocol book",
+    "batchLoad": "Run question CSV",
+    "bookDefault": "Restore original book",
+    "edition": "Imported protocol book active · Verify sources",
+    "filterBatch": "Review by outcome",
+    "saveBatch": "Export all JSONL",
+    "clearBatch": "Clear results",
+    "processing": "Reading files…",
+    "batchInvalid": "Check CSV headers, unique IDs and nonempty questions (up to 2,000 characters each). Previous results retained.",
+    "bookInvalid": "Incompatible book. Check all 107 headings and unchanged ESC, SCP and VIS rules. Previous book retained."
   },
   "hi": {
     "app_sub": "प्रोटोकॉल साथी · बिना इंटरनेट चलता है",
@@ -205,7 +217,19 @@
     "sentCount": "{n} रिकॉर्ड भेजने की पुष्टि करें",
     "badRow": "पंक्ति {row} · {field} जाँचें। रजिस्टर नहीं बदला।",
     "onlineQueue": "नेटवर्क वापस है। भेजने से पहले रिकॉर्ड जाँचें।",
-    "format": "CSV कॉलम"
+    "format": "CSV कॉलम",
+    "files": "नए सवाल और प्रोटोकॉल",
+    "fileHelp": "केवल काल्पनिक डेटा। UTF-8 CSV में question_id और question_text दें (अधिकतम 500 पंक्तियाँ)। किताब के लिए सभी 107 HC-05 Markdown अनुभाग चुनें। किताब बदलने पर उत्तर मिटेंगे। फ़ाइलें रीलोड तक रहेंगी।",
+    "bookLoad": "किताब चुनें",
+    "batchLoad": "CSV के सवाल पूछें",
+    "bookDefault": "मूल किताब वापस लाएँ",
+    "edition": "नई किताब सक्रिय है · स्रोत जाँचें",
+    "filterBatch": "परिणाम चुनें",
+    "saveBatch": "सभी JSONL निकालें",
+    "clearBatch": "परिणाम हटाएँ",
+    "processing": "फ़ाइल पढ़ रहे हैं…",
+    "batchInvalid": "CSV, अनूठे ID और प्रश्न जाँचें। पुराने परिणाम सुरक्षित हैं।",
+    "bookInvalid": "107 शीर्षक और ESC, SCP, VIS नियम जाँचें। किताब नहीं बदली।"
   },
   "te": {
     "app_sub": "ప్రోటోకాల్ సహాయకుడు · ఇంటర్నెట్ లేకుండా పనిచేస్తుంది",
@@ -309,7 +333,19 @@
     "sentCount": "{n} రికార్డులు పంపినట్లు నిర్ధారించండి",
     "badRow": "వరుస {row} · {field} తనిఖీ చేయండి. రిజిస్టర్ మారలేదు.",
     "onlineQueue": "నెట్‌వర్క్ వచ్చింది. పంపే ముందు రికార్డులు చూడండి.",
-    "format": "CSV నిలువు వరుసలు"
+    "format": "CSV నిలువు వరుసలు",
+    "files": "కొత్త ప్రశ్నలు, ప్రోటోకాల్‌లు",
+    "fileHelp": "కల్పిత డేటా మాత్రమే. UTF-8 CSVలో question_id, question_text ఇవ్వండి (గరిష్ఠంగా 500 వరుసలు). పుస్తకానికి 107 HC-05 Markdown విభాగాలు అవసరం. పుస్తకం మారితే జవాబులు పోతాయి. రీలోడ్ వరకు మాత్రమే ఫైళ్లు ఉంటాయి.",
+    "bookLoad": "పుస్తకం ఎంచుకోండి",
+    "batchLoad": "CSV ప్రశ్నలు అడగండి",
+    "bookDefault": "అసలు పుస్తకం",
+    "edition": "కొత్త పుస్తకం వాడుతున్నారు · మూలాలు చూడండి",
+    "filterBatch": "ఫలితం ఎంచుకోండి",
+    "saveBatch": "అన్నీ JSONLగా పంపండి",
+    "clearBatch": "ఫలితాలు తొలగించండి",
+    "processing": "ఫైళ్లు చదువుతోంది…",
+    "batchInvalid": "CSV, ప్రత్యేక IDలు, ప్రశ్నలు చూడండి. పాత ఫలితాలు అలాగే ఉన్నాయి.",
+    "bookInvalid": "107 శీర్షికలు, ESC, SCP, VIS నియమాలు తనిఖీ చేయండి. పుస్తకం మారలేదు."
   },
   "hinglish": {
     "app_sub": "protocol companion · bina internet chalta hai",
@@ -413,7 +449,19 @@
     "sentCount": "{n} records bhejne ki pushti karein",
     "badRow": "Row {row} · {field} dekhein. Register nahi badla.",
     "onlineQueue": "Network aa gaya. Bhejne se pehle records dekhein.",
-    "format": "CSV columns"
+    "format": "CSV columns",
+    "files": "Naye sawaal aur protocol",
+    "fileHelp": "Sirf kalpanik data. UTF-8 CSV mein question_id aur question_text dein (500 rows tak). Book ke liye sabhi 107 HC-05 Markdown sections chunein. Book badalne par answers hatenge. Files reload tak rahengi.",
+    "bookLoad": "Book chunein",
+    "batchLoad": "CSV chalaayein",
+    "bookDefault": "Original book laayein",
+    "edition": "Nayi book active hai · Source check karein",
+    "filterBatch": "Result chunein",
+    "saveBatch": "Sabhi JSONL export karein",
+    "clearBatch": "Results hataayein",
+    "processing": "Files padh rahe hain…",
+    "batchInvalid": "CSV, unique IDs aur sawaal check karein. Pichhle results surakshit hain.",
+    "bookInvalid": "107 headings aur ESC, SCP, VIS rules check karein. Book nahi badli."
   },
   "tenglish": {
     "app_sub": "protocol sahayakudu · internet lekunda panichestundi",
@@ -517,6 +565,18 @@
     "sentCount": "{n} records pampinattu confirm cheyandi",
     "badRow": "Row {row} · {field} choodandi. Register maaraledu.",
     "onlineQueue": "Network vachindi. Pampe mundu records choodandi.",
-    "format": "CSV columns"
+    "format": "CSV columns",
+    "files": "Kotha prashnalu, protocols",
+    "fileHelp": "Kalpita data maatrame. UTF-8 CSV lo question_id, question_text ivvandi (500 rows varaku). Book kosam anni 107 HC-05 Markdown sections enchukondi. Book maarchite answers pothaayi. Files reload varake untaayi.",
+    "bookLoad": "Book enchukondi",
+    "batchLoad": "CSV run cheyandi",
+    "bookDefault": "Asalu book ki vellandi",
+    "edition": "Kotha book active · Sources choodandi",
+    "filterBatch": "Result enchukondi",
+    "saveBatch": "Anni JSONL export cheyandi",
+    "clearBatch": "Results theeseyandi",
+    "processing": "Files chaduvutondi…",
+    "batchInvalid": "CSV, unique IDs, prashnalu check cheyandi. Paatha results alage unnaayi.",
+    "bookInvalid": "107 headings, ESC, SCP, VIS rules check cheyandi. Book maaraledu."
   }
 }

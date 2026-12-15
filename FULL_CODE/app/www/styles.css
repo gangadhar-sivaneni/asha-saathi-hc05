@@ -256,3 +256,15 @@ th {background:var(--foam)}
 #pendingRows p {font-size:.9rem;padding:10px;border-top:1px solid var(--line);white-space:pre-wrap}
 #onlineQueue {color:var(--teal);font-weight:650}
 #columns {font-family:monospace;overflow-wrap:anywhere}
+
+.inputs {margin:16px 0; border:1px solid var(--line); background:white; border-radius:16px; padding:0 16px}
+.inputs summary {color:var(--teal); font-weight:700; padding:14px 0}
+.fileActions {display:flex; flex-wrap:wrap; gap:8px; margin:12px 0}
+.fileActions button,#batchFilter {padding:8px 12px; color:var(--deep); background:var(--foam); border-radius:12px; flex:1 1 130px; max-width:100%}
+.fileActions button:disabled {opacity:.55}
+#batchList {max-height:44vh; overflow:auto; margin-bottom:12px}
+#batchList button {display:block; text-align:left; width:100%; font-weight:450; border-top:1px solid var(--line); padding:12px 4px}
+#batchList strong {display:block; color:var(--teal); font-size:.9rem}
+#batchList .urgent {color:#a02a22}
+#fileState:not(:empty),#edition {margin:10px 0; font-weight:600; color:var(--deep)}
+#batchFilter {margin:6px 0; width:100%}
