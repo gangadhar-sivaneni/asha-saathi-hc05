@@ -109,6 +109,7 @@
         <label><span data-t="date"></span> <input type="date" id="day"></label>
         <label><span data-t="village"></span> <select id="village"></select></label>
       </div>
+      <label id="workerRow"><span data-t="worker"></span><select id="worker"></select></label>
       <div id="tiles"></div>
       <label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type="search" id="search" data-t-ph="search" autocomplete="off"></label>
       <div class="tools">
@@ -119,9 +120,12 @@
         <button type="button" class="btn ghost" id="regReset" data-t="reg_reset" hidden></button>
         <input type="file" id="regFile" accept=".csv,text/csv,text/plain" hidden>
       </div>
-      <p id="regMsg" class="meta"></p></details>
+      <details><summary data-t="format"></summary><p class="meta" id="columns"></p></details>
+      <p id="regMsg" class="meta" role="status"></p></details>
       <details class="queue">
         <summary><span data-t="q_title"></span> <small id="queueText"></small></summary>
+        <p id="onlineQueue" role="status" data-t="onlineQueue" hidden></p>
+        <details id="review"><summary data-t="preview"></summary><div id="pendingRows"></div></details>
         <div class="actions">
           <button type="button" class="btn" id="qShare" data-t="q_share"></button>
           <button type="button" class="btn ghost" id="qSent" data-t="q_sent"></button>
@@ -134,7 +138,7 @@
         <button data-mode="pending" data-t="pending" aria-pressed="false"></button>
         <button data-mode="visited" data-t="visited" aria-pressed="false"></button>
       </div>
-      <p id="visitSummary" role="status"></p>
+      <div class="reportLine"><p id="visitSummary" role="status"></p><button class="btn ghost" id="report" data-t="report"></button></div>
       <button class="reset" id="visitReset" data-t="reset" hidden></button>
       <p id="empty" data-t="empty" hidden></p>
       <div id="visitList"></div>

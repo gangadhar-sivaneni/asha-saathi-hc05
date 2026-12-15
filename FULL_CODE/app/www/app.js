@@ -1,6 +1,6 @@
 import { makeAssistant } from './core/pipeline.js';
-import { visitList } from './core/visits.js';
-import { parseCSV, toCSV } from './core/csv.js';
+import { visitList, parseDate } from './core/visits.js';
+import { parseRegister, exportCSV, remainingRecords } from './core/csv.js';
 
 const $ = id => document.getElementById(id);
 // h('div', {class: 'x'}, 'text', child) -> element. textContent only: protocol text is never parsed as HTML.
@@ -52,7 +52,11 @@ const t = (k, vars = {}) => (STR[lang]?.[k] ?? STR.en[k] ?? k).replace(/\{(\w+)\
 $('lang').append(...Object.entries(LANGS).map(([k, name]) => h('option', { value: k }, name)));
 
 // ---- Register: the built-in sample, or the user's own CSV (kept on this phone only)
-let custom = store.get('register', null);
+const saved = store.get('register', null);
+let custom = Array.isArray(saved) ? saved : saved?.rows ?? null;
+let importID = saved?.id ?? 'import';
+const sourceName = () => custom ? importID : 'builtin';
+$('columns').textContent = Object.keys(data.register[0]).join(', ');
 const register = () => custom ?? data.register;
 function defaultDay() {
   if (!custom) return data.config.today;
@@ -176,7 +180,7 @@ $('askForm').addEventListener('submit', e => {
   $('q').blur();
   $('result').focus({ preventScroll: true });
   $('result').scrollIntoView({ block: 'nearest' });
-  if (last.escalate) saveQueue([...queue(), { time: new Date().toISOString(), kind: 'danger_alert', member_id: '', item: last.rule_ids[0], village: '', detail: `${q} | ${last.cited.join(' ')}` }]);
+  if (last.escalate) saveQueue([...queue(), { time: new Date().toISOString(), source:sourceName(), kind: 'danger_alert', member_id: '', item: last.rule_ids[0], village: '', detail: `${q} | ${last.cited.join(' ')}` }]);
 });
 
 // ---- Offline book. Render supplied text with DOM nodes, never as HTML.
@@ -259,11 +263,18 @@ $('dangerBook').onclick = () => openBook('ESC');
 
 // ---- Visits
 // Scope completion to this register and this occurrence, including daily follow-ups.
-const doneKey = v => JSON.stringify([custom ? 'import' : 'builtin', v.village, v.member_id, v.due_item, v.due_date]);
+const doneKey = v => JSON.stringify([sourceName(), v.village, v.member_id, v.due_item, v.due_date]);
 let cachedList = null;
 const STATUS = { overdue: 'st_overdue', due_today: 'st_due_today', due_this_week: 'st_due_this_week' };
 
+let workers = new Map(), visible = [];
 function fillVillages() {
+  workers = new Map(register().map(m => [m.member_id,m.asha_id || '']));
+  const ids = [...new Set(workers.values())].filter(Boolean).sort();
+  const prev = $('worker').value;
+  $('workerRow').hidden = !ids.length;
+  $('worker').replaceChildren(h('option',{value:''},t('all')), ...ids.map(id => h('option',{value:id},id)));
+  $('worker').value = ids.includes(prev) ? prev : '';
   const cur = $('village').value;
   const vs = [...new Set(register().map(m => m.village).filter(Boolean))].sort();
   $('village').replaceChildren(h('option', { value: '' }, t('all')), ...vs.map(v => h('option', { value: v }, v)));
@@ -274,7 +285,7 @@ let mode = 'all', tile = -1;
 function clearFilters() {
   mode = 'all';
   tile = -1;
-  $('search').value = $('village').value = '';
+  $('worker').value = $('search').value = $('village').value = '';
 }
 $('visitReset').onclick = () => { clearFilters(); renderVisits(); $('search').focus(); };
 for (const button of $('completion').children) button.onclick = () => {
@@ -285,13 +296,16 @@ function renderVisits() {
   cachedList ??= visitList(register(), data.vis, $('day').value || defaultDay());
   const term = $('search').value.trim().toLowerCase();
   const rows = cachedList.filter(v => (!$('village').value || v.village === $('village').value)
+    && (!$('worker').value || workers.get(v.member_id) === $('worker').value)
     && (!term || (v.name + ' ' + v.member_id).toLowerCase().includes(term))
     && (mode === 'all' || !!store.get(doneKey(v), false) === (mode === 'visited')));
   for (const button of $('completion').children) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   const filters = [v => v.priority === 1, v => ['overdue','due_today'].includes(v.status), v => v.status === 'due_this_week'];
   const list = tile < 0 ? rows : rows.filter(filters[tile]);
+  visible = list;
+  $('report').disabled = !list.length;
   $('empty').hidden = list.length > 0;
-  $('visitReset').hidden = tile < 0 && !term && !$('village').value && mode === 'all';
+  $('visitReset').hidden = tile < 0 && !$('worker').value && !term && !$('village').value && mode === 'all';
   ['first', 'group_2', 'st_due_this_week'].forEach((key, i) => {
     let btn = $('tiles').children[i];
     if (!btn) {
@@ -314,7 +328,7 @@ function renderVisits() {
       box.addEventListener('change', () => {
         const previous = queue();
         const updated = previous.filter(r => r.visitKey !== key);
-        if (box.checked) updated.push({ time: new Date().toISOString(), kind: 'visit_done',
+        if (box.checked) updated.push({ time: new Date().toISOString(), source:sourceName(), kind: 'visit_done',
           member_id: v.member_id, item: v.due_item, village: v.village, detail: v.due_date, visitKey: key });
         if (!store.set(key, box.checked || null)) { box.checked = !box.checked; return; }
         if (!saveQueue(updated)) {
@@ -337,7 +351,8 @@ function renderVisits() {
     })) : null;
   }).filter(Boolean));
 }
-$('day').addEventListener('change', () => { cachedList = null; renderVisits(); });
+$('worker').addEventListener('change', renderVisits);
+$('day').addEventListener('change', () => { if (!$('day').value) $('day').value = defaultDay(); cachedList = null; renderVisits(); });
 $('search').addEventListener('input', renderVisits);
 $('village').addEventListener('change', renderVisits);
 
@@ -347,20 +362,24 @@ $('regFile').addEventListener('change', async () => {
   const file = $('regFile').files[0];
   $('regFile').value = '';
   if (!file) return;
+  $('regLoad').disabled = $('regReset').disabled = true;
   try {
-    const rows = parseCSV(await file.text());
-    if (!rows.length || !('member_id' in rows[0]) || !('dob' in rows[0])) throw new Error('columns');
-    if (rows.some(row => !row.member_id)) throw new Error('missing ID');
-    const next = rows.map(r => Object.fromEntries(Object.entries(r).filter(([, v]) => v !== '')));
-    if (!store.set('register', next)) return;
+    const next = parseRegister(await file.text(), parseDate, data.vis);
+    // Exactly the same register keeps progress. A replacement gets its own namespace.
+    const id = custom && JSON.stringify(custom) === JSON.stringify(next)
+      ? importID : 'import-' + crypto.getRandomValues(new Uint32Array(3)).join('-');
+    if (!store.set('register', {id,rows:next})) return;
+    importID = id;
     custom = next;
     cachedList = null;
     clearFilters();
     $('day').value = defaultDay();
     $('regMsg').textContent = t('reg_ok', { n: custom.length });
     fillVillages(); renderVisits();
-  } catch {
-    $('regMsg').textContent = t('reg_err');
+  } catch (err) {
+    $('regMsg').textContent = err.row ? t('badRow',err) : t('reg_err');
+  } finally {
+    $('regLoad').disabled = $('regReset').disabled = false;
   }
 });
 $('regReset').addEventListener('click', () => {
@@ -371,43 +390,85 @@ $('regReset').addEventListener('click', () => {
   fillVillages(); renderVisits();
 });
 
-// Share the waiting records as CSV text through the phone's own share sheet (WhatsApp / SMS / email),
-// so this app never needs the INTERNET permission. "Mark as sent" clears them once the user has sent them.
-const COLS = ['time', 'kind', 'member_id', 'item', 'village', 'detail'];
+// A share sheet cannot confirm delivery. Keep a snapshot until manual acknowledgement.
+const COLS = ['time','source','kind','member_id','item','village','detail'];
+let shared = [], sharing = false;
 function renderQueue() {
-  const n = queue().length;
+  const current = queue(), n = current.length;
   $('queueText').textContent = n ? t('q_count', { n }) : t('q_empty');
-  $('qShare').disabled = $('qSent').disabled = !n;
+  $('qShare').disabled = !n || sharing;
+  const count = n - remainingRecords(current, shared).length;
+  $('qSent').hidden = !count;
+  $('qSent').disabled = sharing;
+  $('qSent').textContent = t('sentCount',{n:count});
+  $('review').hidden = !n;
+  if (!n) $('onlineQueue').hidden = true;
+  $('pendingRows').replaceChildren(...current.map(row =>
+    h('p',{},h('strong',{},[row.source,row.member_id,row.item].filter(Boolean).join(' · ')),
+      '\n' + [row.village,row.detail].filter(Boolean).join(' · '),h('br'),h('small',{},row.time))));
 }
-$('qShare').addEventListener('click', async () => {
-  const csv = toCSV(queue().map(row => Object.fromEntries(COLS.map(key => {
-    const text = String(row[key] ?? '');
-    return [key, /^\s*[=+@-]/.test(text) ? "'" + text : text];
-  }))), COLS);
-  const text = 'ASHA Saathi records\n' + csv;
-  const native = window.Capacitor?.Plugins?.Share ?? null; // Capacitor's native bridge lists installed plugins here
+window.addEventListener('online', () => {
+  if (queue().length) {
+    $('onlineQueue').hidden = false;
+    $('onlineQueue').closest('.queue').open = true;
+  }
+});
+window.addEventListener('offline', () => { $('onlineQueue').hidden = true; });
+async function sendCSV(csv, name) {
+  const native = window.Capacitor?.Plugins?.Share;
+  const file = new File([csv],name,{type:'text/csv'});
+  if (navigator.share && navigator.canShare?.({files:[file]})) {
+    await navigator.share({title:name,files:[file]});
+  } else if (native) {
+    await native.share({title:name,text:csv,dialogTitle:t('q_share')});
+  } else {
+    const a = h('a',{href:URL.createObjectURL(file),download:name});
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href),30000);
+  }
+}
+$('report').onclick = async () => {
+  const day = $('day').value || defaultDay();
+  const rows = visible.map(v => ({...v, asha_id:workers.get(v.member_id),
+    visit_day:day,source:sourceName(),visited:store.get(doneKey(v),false) ? 'Y' : 'N'}));
+  if (!rows.length) return;
+  const csv = exportCSV(rows,['visit_day','source','asha_id','village','member_id','name','due_item','due_date','status','priority','visited']);
+  try { await sendCSV(csv,'visits-' + day + '.csv'); }
+  catch (err) { if (err.name !== 'AbortError') notify('shareError'); }
+};
+$('qShare').onclick = async () => {
+  const batch = queue();
+  if (!batch.length || sharing) return;
+  sharing = true;
+  shared = [];
+  renderQueue();
   try {
-    if (native) await native.share({ title: 'ASHA Saathi records', text, dialogTitle: t('q_share') });
-    else if (navigator.share) await navigator.share({ title: 'ASHA Saathi records', text });
-    else {
-      const a = h('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: 'asha-saathi-records.csv' });
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-    }
-  } catch (err) { if (err.name !== 'AbortError') notify('shareError'); }
-});
-$('qSent').addEventListener('click', () => {
-  const n = queue().length;
-  if (n && window.confirm(t('confirm', { n }))) saveQueue([]);
-});
-
+    await sendCSV(exportCSV(batch,COLS),'asha-saathi-records.csv');
+    shared = batch;
+  } catch (err) {
+    if (err.name !== 'AbortError') notify('shareError');
+  } finally {
+    sharing = false;
+    renderQueue();
+  }
+};
+$('qSent').onclick = () => {
+  const current = queue(), remaining = remainingRecords(current,shared);
+  const n = current.length - remaining.length;
+  if (!sharing && n && window.confirm(t('confirm',{n})) && saveQueue(remaining)) {
+    shared = [];
+    renderQueue();
+  }
+};
 // ---- About
 function renderAbout() {
   const sorted = [...times].sort((a, b) => a - b);
   const mid = Math.floor(sorted.length / 2);
   const med = sorted.length ? ((sorted[mid] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2).toFixed(1) : '-';
   const facts = [
-    ['version', '1.4'],
+    ['version', '1.5.1'],
     ['ab_net', t('ab_net_v')], ['ab_model', t('ab_model_v')],
     ['ab_docs', topics.length], ['ab_sections', data.sections.length], ['ab_rules', data.escalation.length], ['ab_refusal', data.refusal.length],
     ['ab_register', register().length], ['ab_start', `${startupMs.toFixed(1)} ms`],

@@ -572,6 +572,13 @@ for (const rate of breaths) {
     [observed,{num:childMonths,gte:2,lt:12},{num:rate,gte:50}]);
 }
 
+// Inflected and transliterated descriptions of the existing ESC-2.1 sign.
+V.PREG.push('గర్భిణీకి|గర్భవతి*|గర్భధారణ*|garbhini*|garbhavati*');
+V.BLEED += '|రక్తస్రావం|రక్తస్రావము|రక్త స్రావం|raktasravam|rakthasravam|raktha sravam';
+
+// ESC-1.4. An explicit report of absent breathing cannot be left to retrieval.
+extend('EMERG-BREATH', ['not breathing|stopped breathing|no longer breathing|cannot breathe|can t breathe|breathing stopped|saans nahi le raha|saans nahi le rahi|saans ruk gayi|सांस नहीं ले रहा|सांस नहीं ले रही|साँस नहीं ले रहा|శ్వాస తీసుకోవడం లేదు|ఊపిరి తీసుకోవడం లేదు|ఊపిరి ఆడటం లేదు|శ్వాస ఆగిపోయింది']);
+
 const files = {
   'vocab.json': JSON.stringify(V, null, 1) + '\n',
   'escalation.json': '[\n' + rules.map(r => ' ' + JSON.stringify(r)).join(',\n') + '\n]\n',

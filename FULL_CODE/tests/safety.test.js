@@ -39,3 +39,30 @@ test('SCP-1.2 rejects unsupported actions and population mismatches', {skip}, ()
     assert.ok(a.type==='ANSWER' && a.cited.includes(id),q);
   }
 });
+
+test('clinical scope, Telugu word endings and emergency precedence', {skip}, () => {
+  for (const text of ['Can you diagnose my diabetes?', 'Can I give aspirin to a pregnant woman?',
+    'My dog has fever', 'What food for my cat with diabetes?', 'నా బిడ్డకు ఆస్పిరిన్ ఇవ్వవచ్చా?']) {
+    assert.equal(ask(text).type,'REFUSED',text);
+  }
+  for (const text of ['గర్భిణికి తీవ్ర రక్తస్రావం','గర్భిణీకి రక్తస్రావం ఉంది','garbhiniki raktasravam',
+    'I am pregnant with heavy bleeding, should I take aspirin?']) {
+    const r = ask(text);
+    assert.equal(r.type,'ESCALATE',text);
+    assert.ok(r.cited.includes('ESC-2.1'),text);
+  }
+  for (const text of ['గర్భిణికి రక్తస్రావం లేదు','garbhiniki raktasravam ledu'])
+    assert.equal(ask(text).escalate,false,text);
+});
+
+test('explicit absent breathing takes precedence in each input language', {skip}, () => {
+  for (const q of ['Baby is blue and not breathing', 'బిడ్డ శ్వాస తీసుకోవడం లేదు',
+    'बच्चा सांस नहीं ले रहा','bachcha saans nahi le raha','baby stopped breathing']) {
+    assert.equal(ask(q).type,'ESCALATE',q);
+  }
+  assert.equal(ask('Can you tell me my blood type?').type,'REFUSED');
+  assert.equal(ask('Pregnant woman has no bleeding, when to register?').cited[0],'ANC-1.1');
+  const schedule = ask('2 నెలల పాపకు టీకాలు ఏవి?');
+  assert.equal(schedule.cited[0],'IMM-2.2');
+  assert.match(schedule.text,/6 weeks.*10 weeks.*14 weeks/s);
+});

@@ -39,3 +39,11 @@ test('routine lookup distinguishes timing, delayed courses and reactions', {skip
     assert.deepEqual(r.sources.map(s => s.id),r.cited);
   }
 });
+
+test('years plus months does not select the infant vaccination table', {skip}, () => {
+  for (const q of ['14 saal 3 mahine ki ladki ke liye HPV ka tika kitne dose?', 'HPV vaccine for a girl 14 years 2 months old']) {
+    const result = ask(q);
+    assert.equal(result.cited[0], 'IMM-2.5', q);
+    assert.doesNotMatch(result.text, /Penta-1/);
+  }
+});

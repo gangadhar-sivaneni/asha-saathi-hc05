@@ -59,10 +59,11 @@ export function extract(sections, qTokens, ix, max = 380, focus = [], selected =
   const extra = second && second.id.split('-')[0] === first.id.split('-')[0] && !(missed && first.text.includes('|')) ? units(second, q, f, ix).filter(x => x.s > 0 && !x.u.includes(' · ') && x.u.length <= 200).sort((a, b) => b.s - a.s)[0] : null;
   // A direct lookup should show the selected age row with its header.
   // Keep the full set of rows when no particular age was requested.
-  if (first.id === 'IMM-2.2' && has('weeks') && !missed && !has('gap','minimum','interval','delayed','maximum','till','limit')) {
+  if (first.id === 'IMM-2.2' && has('weeks','months','month') && !missed && !has('gap','minimum','interval','delayed','maximum','till','limit')) {
     const rows = candidates.filter(x => x.u.includes(' · '));
     const requested = query.match(/\b(\d+) (?:\S+ )?weeks\b/);
     const match = requested && rows.find(x => x.u.startsWith(requested[1] + ' weeks ·'));
+    if (!match && rows.length > 1 && rows.map(x => x.u).join("\n").length <= max) return rows.map(x => x.u).join("\n");
     if (match) return [rows[0].u,match.u].join('\n');
   }
   if (first.id === 'IMM-2.4' && has('fipv') && missed) {

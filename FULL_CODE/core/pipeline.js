@@ -41,6 +41,12 @@ function rerank(hits, words, vis) {
   function prefer(id, n=24) { weights.set(id, Math.max(n, weights.get(id) ?? 0)); }
   const list = any('list','planner','register','window','priority','overdue','columns','csv','सूची') || /due this week|due today/.test(q);
   const vaccine = any('vaccines','vaccine','tika','bcg','tikakaran','immunisation','immunization','pcv','opv','penta','rvv','fipv','dpt','mr');
+  if (any('register','registration') && any('pregnancy','pregnant','antenatal','garbhavati','गर्भवती') &&
+      !any('list','planner','columns','csv','overdue','window')) prefer('ANC-1.1',58);
+  // Month components of an older child's age do not indicate infant eligibility.
+  if (vaccine && any('months','month') &&
+      !any('years','year','yrs','yr','saal','साल','वर्ष','ఏళ్లు','సంవత్సరాలు','hpv','td','tt','booster','school','gap','interval','missed','delayed','between','late','restart') &&
+      /\b[1-3] (?:\S+ )?months?\b/.test(q)) prefer('IMM-2.2',38);
   if (list) {
     if (any('fields','csv','columns','column','format')) prefer('VIS-6.2');
     if (any('duplicate','duplicates','twice','repeated','do') && any('date','tareekh','tarikh','duplicate','duplicates')) prefer('VIS-1.4',65);

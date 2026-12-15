@@ -246,3 +246,13 @@ th {background:var(--foam)}
   .compose #voice {font-size:.89rem}
   .row input {min-width:0}
 }
+
+#workerRow,.reportLine {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+#workerRow {font-size:.9rem;color:var(--muted);font-weight:650;padding-left:12px}
+#worker {max-width:65%;border:1px solid var(--line);background:white;padding:0 12px;border-radius:12px;color:var(--teal)}
+.reportLine #visitSummary {margin:0;flex:1}
+.reportLine .btn {flex:0 1 auto;max-width:52%;font-size:.85rem;padding:8px 12px;min-height:48px}
+#pendingRows {max-height:38vh;overflow:auto}
+#pendingRows p {font-size:.9rem;padding:10px;border-top:1px solid var(--line);white-space:pre-wrap}
+#onlineQueue {color:var(--teal);font-weight:650}
+#columns {font-family:monospace;overflow-wrap:anywhere}
