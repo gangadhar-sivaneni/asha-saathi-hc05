@@ -71,7 +71,11 @@
     "storage": "Could not save on this device. Check available storage.",
     "language": "Language",
     "shareError": "Records were not shared. Your queue is unchanged.",
-    "load_error": "Protocol data could not load. Rebuild or reinstall the app."
+    "load_error": "Protocol data could not load. Rebuild or reinstall the app.",
+    "speak": "Speak offline",
+    "listening": "Listening… Tap to cancel",
+    "voiceError": "Type your question or check microphone access and the offline language pack.",
+    "review": "Check the words and numbers before submitting."
   },
   "hi": {
     "app_sub": "प्रोटोकॉल साथी · बिना इंटरनेट चलता है",
@@ -145,7 +149,11 @@
     "storage": "सेव नहीं हुआ। फ़ोन में जगह जाँचें।",
     "language": "भाषा",
     "shareError": "रिकॉर्ड नहीं भेजे गए। वे सुरक्षित हैं।",
-    "load_error": "प्रोटोकॉल लोड नहीं हुआ। ऐप फिर से इंस्टॉल करें।"
+    "load_error": "प्रोटोकॉल लोड नहीं हुआ। ऐप फिर से इंस्टॉल करें।",
+    "speak": "ऑफ़लाइन बोलें",
+    "listening": "सुन रहे हैं… रोकने के लिए दबाएँ",
+    "voiceError": "सवाल लिखें या माइक और ऑफ़लाइन भाषा जाँचें।",
+    "review": "भेजने से पहले शब्द और अंक जाँचें।"
   },
   "te": {
     "app_sub": "ప్రోటోకాల్ సహాయకుడు · ఇంటర్నెట్ లేకుండా పనిచేస్తుంది",
@@ -219,7 +227,11 @@
     "storage": "సేవ్ కాలేదు. ఫోన్‌లో ఖాళీ స్థలం చూడండి.",
     "language": "భాష",
     "shareError": "రికార్డులు పంపలేదు. అవి జాబితాలో ఉన్నాయి.",
-    "load_error": "ప్రోటోకాల్ డేటా లోడ్ కాలేదు. యాప్ మళ్లీ ఇన్‌స్టాల్ చేయండి."
+    "load_error": "ప్రోటోకాల్ డేటా లోడ్ కాలేదు. యాప్ మళ్లీ ఇన్‌స్టాల్ చేయండి.",
+    "speak": "ఆఫ్‌లైన్‌లో మాట్లాడండి",
+    "listening": "వింటున్నాం… ఆపడానికి నొక్కండి",
+    "voiceError": "ప్రశ్న టైప్ చేయండి లేదా మైక్, ఆఫ్‌లైన్ భాషను తనిఖీ చేయండి.",
+    "review": "పంపే ముందు పదాలు, సంఖ్యలు చూడండి."
   },
   "hinglish": {
     "app_sub": "protocol companion · bina internet chalta hai",
@@ -293,7 +305,11 @@
     "storage": "Save nahi hua. Phone ki storage dekhein.",
     "language": "Bhasha",
     "shareError": "Records nahi gaye. Queue mein hain.",
-    "load_error": "Protocol load nahi hua. App phir se install karein."
+    "load_error": "Protocol load nahi hua. App phir se install karein.",
+    "speak": "Offline bolein",
+    "listening": "Sun rahe hain… Rokne ke liye dabayein",
+    "voiceError": "Sawal likhein ya mic aur offline bhasha check karein.",
+    "review": "Bhejne se pehle shabd aur ank dekhein."
   },
   "tenglish": {
     "app_sub": "protocol sahayakudu · internet lekunda panichestundi",
@@ -367,6 +383,10 @@
     "storage": "Save kaaledu. Phone storage choodandi.",
     "language": "Bhasha",
     "shareError": "Records pampaledu. Queue lo unnayi.",
-    "load_error": "Protocol load kaaledu. App malli install cheyandi."
+    "load_error": "Protocol load kaaledu. App malli install cheyandi.",
+    "speak": "Offline maatlaadandi",
+    "listening": "Vintunnam… Aapadaniki nokkandi",
+    "voiceError": "Prashna type cheyandi leda mic, offline language check cheyandi.",
+    "review": "Pampe mundu padaalu, sankhyalu choodandi."
   }
 }

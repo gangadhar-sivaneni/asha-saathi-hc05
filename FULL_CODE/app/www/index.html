@@ -51,6 +51,11 @@
       <form id="askForm">
         <label class="sr" for="q" data-t="q_label"></label>
         <textarea id="q" required rows="3" data-t-ph="q_placeholder"></textarea>
+        <button id="voice" type="button" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+          <span id="voiceLabel" data-t="speak"></span>
+        </button>
+        <p class="meta" id="voiceStatus" role="status"></p>
         <button type="submit"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4L21 12L3 20L6 12Z M6 12H14"/></svg><span data-t="ask_btn"></span></button>
       </form>
       <div id="result" tabindex="-1" aria-live="polite"></div>

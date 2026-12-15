@@ -58,7 +58,7 @@ const V = {
     'नौवां', 'नौवें', 'आठवां', 'आठवें', 'सातवां', 'सातवें', 'छठा महीना', 'पांचवा', 'पांचवां', 'पांचवें', 'चौथा महीना', 'तीसरा महीना', 'आखिरी महीना',
     'period nahi aaya', 'mc nahi aayi', 'pregnancy test positive', 'upt positive', 'kit positive', 'pet se ba', 'pet se', 'पेट से', 'maas er pet', 'maser pet', 'mas er pet', 'pet hoyeche', 'dulhin', 'mahine wali bahu', 'pancham mahina', 'pehla mahina', 'paanchva mahina', 'chhata mahina', 'saatva mahina', 'aathva mahina', 'nauva mahina', 'maser pregnant', 'gorbhoboti', 'pet me bachcha', 'pet mein bachcha', 'garbh me', 'गर्भ में'),
   PREG: ['@PREG_WORDS', { num: '@PREG_MONTHS_KI', gte: 1, lte: 10 }, { num: '@PREG_WEEKS', gte: 6, lte: 42 }, { num: '@PREG_MONTH_ORD', gte: 1, lte: 10 }, { num: '@PREG_MONTHS', gte: 1, lte: 10 }],
-  POST_WORDS: L('delivery ke baad', 'delivery ke bad', 'delivery hui', 'delivery huyi', 'delivery ho gayi', 'delivery ho gai', 'delivery hue',
+  POST_WORDS: L('gave birth', 'given birth', 'delivery ke baad', 'delivery ke bad', 'delivery hui', 'delivery huyi', 'delivery ho gayi', 'delivery ho gai', 'delivery hue',
     'delivered', 'prasav ke baad', 'prasav hua', 'jachcha', 'jachha', 'zachcha', 'sutika', 'after delivery', 'post delivery', 'postpartum',
     'post partum', 'postnatal', 'pnc', 'operation se delivery', 'c section', 'caesarean', 'cesarean', 'bachcha hua', 'bachchi hui', 'baby hua',
     'beta hua', 'beti hui', 'जच्चा', 'प्रसूता', 'prasuta', 'prasooti', 'baccha hoyeche', 'bachcha hoyeche', 'bachcha hua tha', 'प्रसव को', 'प्रसव के बाद', 'डिलीवरी के बाद', 'prasuti', 'baalantin', 'delivery r por', 'delivery er por', 'prosob er por', 'prosober por', 'delivery ke baad se'),
@@ -76,7 +76,7 @@ const V = {
     'thoda fever', 'thoda garam', 'halka garam', 'हल्का बुखार', 'bukhar nahi hai', 'bukhar nhi hai', 'bukhar bhi nahi', 'koi bukhar nahi', 'no fever', 'fever nahi hai', 'bukhar nahi badboo'),
   HIGH_TEMP: [{ num: '@TEMP_BEFORE', gt: 38, lte: 45 }, { num: '@TEMP_BEFORE', gt: 100.4, lte: 110 }, { num: '@TEMP_DEG', gt: 38, lte: 45 }, { num: '@TEMP_DEG', gt: 100.4, lte: 110 }, { num: '@TEMP_F', gt: 100.4, lte: 110 }, { num: '@TEMP_C', gt: 38, lte: 45 }, { num: '@TEMP_NEAR', gt: 38, lte: 45 }, { num: '@TEMP_NEAR', gt: 100.4, lte: 110 },
     'tez bukhar|tej bukhar|tez bukhaar|bahut bukhar|bahut tez bukhar|high fever|bahut zyada bukhar|तेज बुखार'],
-  BLEED: L('khoon aa*', 'khoon gir*', 'khoon beh*', 'khoon bah*', 'khoon nikal*', 'khoon ja raha', 'khoon jaa raha', 'khoon dikh*', 'khoon ke daag',
+  BLEED: L('blood from the vagina', 'blood coming from the vagina', 'blood is coming from the vagina', 'blood coming from vagina', 'blood is coming from vagina', 'soaking pads', 'soaking pad after pad', 'khoon aa*', 'khoon gir*', 'khoon beh*', 'khoon bah*', 'khoon nikal*', 'khoon ja raha', 'khoon jaa raha', 'khoon dikh*', 'khoon ke daag',
     'khoon ka daag', 'khoon ke thakke', 'thakke gir*', 'chhote thakke', 'rokto por*', 'धब्बा', 'भूरा लाल', 'लाल धब्बा', 'khoon aata', 'khoon aati', 'खून आता', 'थक्के', 'खून के थक्के', 'khoon ruk hi nahi', 'khoon band hi nahi', 'khoon ruk nahi', 'khoon laga', 'khoon lag gaya', 'laal dhabbe', 'lal dhabbe', 'dhabbe', 'rokto jachhe', 'rokto porche', 'लाल धब्बे', 'धब्बे', 'daag', 'khoon ka nishan', 'blood laga', 'laal paani', 'laal pani', 'lal pani', 'rokto*', 'rakto', 'khun aa*', 'khun beh*', 'khun gir*', 'khun nikal*', 'bleeding', 'bleed*', 'spotting', 'bahut khoon',
     'khoon bahut', 'zyada khoon', 'khoon zyada', 'lal paani', 'blood aa*', 'blood discharge', 'haemorrhage', 'hemorrhage', 'pph', 'aph',
     'रक्तस्राव', 'खून आ*', 'खून बह*', 'खून गिर*', 'खून निकल*', 'রক্ত পড়*', 'রক্তপাত', 'rakt sraav', 'raktasrav', 'raktsrav', 'rakt yet', 'rakt jaat', 'రక్తం'),
@@ -89,7 +89,7 @@ const V = {
     'akad raha', 'akad rahi', 'haath pair kaanpne lage', 'haath pair akad*', 'haath pair ainth*', 'aankh upar', 'aankhen upar', 'aankh palat*', 'aankh upar chadh*', 'muh se jhaag',
     'munh se jhaag', 'jhaag aa*', 'झटके', 'झटका', 'दौरा', 'दौरे', 'মিরগি', 'খিঁচুনি', 'khichuni', 'ఫిట్స్', 'aakdi', 'आकडी', 'aakadi'),
   UNCON: L('behosh', 'behos', 'beshuddh', 'bebhaan', 'unconscious', 'unconcious', 'hosh nahi', 'hosh me nahi', 'hosh kho*', 'hosh nhi',
-    'jaag nahi raha', 'jaag nahi rahi', 'jag nahi', 'uth nahi raha', 'uth nahi rahi', 'koi response nahi', 'unresponsive', 'uth hi nahi', 'होश नहीं', 'bulane pe jawab nahi', 'bulane par jawab nahi', 'bulane pe koi jawab nahi', 'hosh nahi tha', 'nahi jaagta', 'nahi jaagti', 'jagane pe nahi', 'jagane par nahi', 'jagane se nahi', 'so raha jagane', 'aankh nahi khol*', 'aankh hi nahi khol*', 'uthat nahi', 'behoshi', 'बेहोशी', 'बेहोश', 'अचेत',
+    'jaag nahi raha', 'jaag nahi rahi', 'jag nahi', 'uth nahi raha', 'uth nahi rahi', 'koi response nahi', 'won t wake', 'will not wake', 'cannot wake', 'unresponsive',  'uth hi nahi', 'होश नहीं', 'bulane pe jawab nahi', 'bulane par jawab nahi', 'bulane pe koi jawab nahi', 'hosh nahi tha', 'nahi jaagta', 'nahi jaagti', 'jagane pe nahi', 'jagane par nahi', 'jagane se nahi', 'so raha jagane', 'aankh nahi khol*', 'aankh hi nahi khol*', 'uthat nahi', 'behoshi', 'बेहोशी', 'बेहोश', 'अचेत',
     'অজ্ঞান', 'অচেতন', 'స్పృహ', 'spruha', 'shuddh nahi', 'shuddhit nahi', 'bhaan nahi'),
   LETHARGIC: L('sust', 'susti', 'lethargic', 'letharg*', 'limp', 'dheela pad*', 'dheela ho*', 'dheela hai', 'dheele', 'dheeli', 'nidhal',
     'nidhaal', 'pada rehta', 'padi rehti', 'pada rahta', 'latak jaat*', 'kapde jaise latak*', 'jhopet', 'jhopla', 'oongh*', 'ungh*', 'haath pair dheele', 'neend se nahi uth*', 'bahut neend', 'sota rehta', 'sota hi rehta', 'sota hi rahta', 'harkat nahi kar*',
@@ -112,7 +112,7 @@ const V = {
   CRY: L('rona band', 'ro nahi raha', 'ro nahi rahi', 'ro nahi pa*', 'kamzor ro*', 'dheere ro*', 'halka ro*', 'awaz nahi nikal*', 'weak cry',
     'cry weak', 'cry stopped', 'not crying', 'rona kam', 'mimiya*', 'theek se rota nahi', 'theek se roti nahi', 'rona kamzor', 'rona dheema', 'rona dheere', 'kamzor rona', 'cry kamzor', 'awaaz kamzor', 'roya nahi', 'nahi roya', 'royi nahi', 'nahi royi'),
   VOMIT_ALL: L('sab wapas nikal*', 'wapas nikal deti', 'wapas nikal deta', 'sab bahar nikal*', 'sab kuch ulti', 'sab ulti', 'har cheez ulti', 'har chiz ulti', 'kuch nahi tik*', 'kuch bhi nahi tik*', 'paani bhi nahi tik*',
-    'pani bhi nahi tik*', 'paani bhi ulti', 'pani bhi ulti', 'doodh bhi ulti', 'vomits everything', 'vomiting everything', 'ulti hi ulti',
+    'pani bhi nahi tik*', 'paani bhi ulti', 'pani bhi ulti', 'doodh bhi ulti', 'throws up everything', 'throws up every single thing', 'vomits every single thing', 'vomits everything',  'vomiting everything', 'ulti hi ulti',
     'सब उल्टी', 'सब कुछ उल्टी', 'sagla ulti', 'sagle ulti', 'kahi thambat nahi', 'pot madhe thambat nahi', 'thambat nahi'),
   VOMIT_EXCESS: L('bahut ulti', 'bahut zyada ulti', 'din bhar ulti', 'lagatar ulti', 'baar baar ulti', 'bar bar ulti', 'ulti ruk nahi',
     'ulti band nahi', 'ulti hi ulti', 'har baar ulti', 'nahi tik*', 'kuch kha nahi pa*', 'kuch bhi kha nahi', 'kuch nahi kha pa*',
@@ -263,8 +263,8 @@ const V = {
     'dizz*', 'dhundhla*', 'dhundla*', 'blur*', 'low sugar', 'sugar low', 'sugar kam', 'sugar gir*', 'hypo', 'hypoglyc*', 'पसीना', 'कांप*', 'घबराहट', 'चक्कर'),
   SUGAR_HI: ['high likh*|bahut high|bahut zyada|bahut jyada|very high', { num: R`(?<![a-z])hi(?![a-z])\s*(?:likh|aa|dikh|bata|show|reading|aaya|aya)` }, { num: R`(?:glucometer|meter|machine|reading)\D{0,12}(?<![a-z])hi(?![a-z])` }],
   HI_SYMPT: L('@VOMIT_WORD', 'neend', 'drowsy', 'sust', 'confus*', 'behki', 'chakkar', 'ghabrahat', '@UNCON'),
-  SNAKE: L('do daant jaise nishan', 'daant jaise nishan', 'daant ke nishan', 'kuch kaat gaya', 'kisi cheez ne kaat*', 'kisi keede ne kaat*', 'saanp', 'saap', 'saamp', 'sanp', 'snake*', 'paamu', 'pamu', 'naag', 'सांप', 'সাপ'),
-  BITE: L('kaat*', 'kata', 'kaata', 'bite', 'bitten', 'das*', 'dans*', 'डस*', 'काट*', 'kaatesindi'),
+  SNAKE: L('పాము', 'do daant jaise nishan', 'daant jaise nishan', 'daant ke nishan', 'kuch kaat gaya', 'kisi cheez ne kaat*', 'kisi keede ne kaat*', 'saanp', 'saap', 'saamp', 'sanp', 'snake*', 'paamu', 'pamu', 'naag', 'सांप', 'সাপ'),
+  BITE: L('bit', 'కరిచింది', 'కరిచిన*', 'kaat*', 'kata', 'kaata', 'bite', 'bitten', 'das*', 'dans*', 'डस*', 'काट*', 'kaatesindi'),
   NOT_BITTEN: L('kaata nahi', 'nahi kaata', 'kata nahi', 'kisi ko nahi kaata', 'kaatne se bachao'),
   BURN_DEV: L('आग लग*', 'जल गए', 'जल गई', 'जल गया', 'छाले', 'jhulas gay*', 'chhale pad*'),
   INJURY: L('gir gaya', 'gir gayi', 'gir pada', 'gir padi', 'gire', 'fall', 'accident', 'takkar', 'chot lagi', 'chot lag*', 'tractor se', 'chhat se', 'ped se'),
@@ -494,6 +494,52 @@ extend('CHILD-BREATH',['cough|khansi',{num:'@AGE_MONTHS',gte:12,lte:60},
   {num:R`minute me (\d+) saans`,gte:40}]);
 extend('VAX-REACTION',['teeka|tika|vaccination','muh suj*|muh sooj*']);
 extend('STROKE',['ekdum se|achanak','dikhna band|dikhai dena band']);
+
+// Additional common descriptions of the ESC signs. Preserve original rule order.
+V.PREG.push('mahine ka garbh|saatve mahine|satve mahine|garbh hai');
+V.NEWBORN.push('mahine bhar ka baby|mahine bhar ka bachcha|mahine bhar ki bachchi');
+extend('PREG-BLEED', ['@PREG','blood spot*|blood stain*|khoon ka daag']);
+extend('PREG-FITS', ['@PREG','hosh chala*|hosh kho*|hosh nahi']);
+extend('POST-BREATH-PALLOR-PAIN', ['@POST','pet|abdomen','bina ruke|lagatar|continuous','zor ka dard|bahut dard|severe pain']);
+extend('NB-JAUNDICE', ['peeli|peela|pilia|jaundice',{num:R`(?:paida|janam|birth)(?: hue| hua| hui| ko| se)?\s+(\d+) (?:ghante|hours?)`,lt:24}]);
+extend('CHILD-DIARRHOEA', ['dast|diarrhoea','aankh dhansi|aankh dhasi|eyes sunken','chamdi|skin',{num:R`(\d+) sec`,gt:2}]);
+extend('CHILD-BREATH', ['khansi|cough',{num:R`\b(\d+) (?:mahine|months?)\b`,gte:2,lt:12},
+  {num:R`\b(\d+) (?:saans|breaths) (?:per minute|ek minute|minute me)`,gte:50}],
+  ['khansi|cough','chup baitha|shaant|shant|calm','saans andar|breathing in','karkash awaaz|karkash awaz|harsh sound']);
+extend('HEART-ATTACK', ['chest centre|chest center|chhati ke beech|seene ke beech','bojh|kasav|kasaav|dabav|pressure|tightness']);
+extend('STROKE', ['@SUDDEN','baya haath|daya haath|baaya haath|daaya haath','uth nahi*|nahi uth*']);
+extend('EMERG-SPECIFIC', ['jaan de deg*|jaan de dung*|jaan le lung*']);
+
+// English age expressions and alternate descriptions, grouped by the same ESC leaves.
+V.NEWBORN.push('one month baby|month old baby|born yesterday|mahine bhar ka|one month old infant',
+  {num:R`\bday (\d+) (?:baby|infant|newborn)`,lte:28},
+  {num:R`\b(\d+) days? old (?:baby|infant)`,lte:28});
+V.CHILD.push('toddler|month old|one year old|two year old|three year old|four year old|five year old|age two|age three|age four');
+extend('EMERG-SPECIFIC', ['spray wali dawa|spray ki dawa|insecticide|pesticide','pee li|pi li|pi gaya|swallowed|drank'],
+  ['@SUDDEN|achanak','pehchan nahi pa*|pehchaan nahi pa*|cannot recognise*']);
+extend('PREG-BLEED',['@PREG|pregnancy test positive','blood','underwear|panty|vaginal|kapde']);
+extend('PREG-FITS',['@PREG','fainted|fainting|lost consciousness']);
+extend('PREG-ABDO-VOMIT',['@PREG','ulti|vomiting','paani nahi ruk*|cannot keep water down']);
+extend('PREG-WATER-LABOUR',['labour pain|labor pain|prasav ka dard',{num:'@HOURS',gt:12}],
+  ['delivery me|delivery ke waqt|labour me','pehle','pair dikh*|paon dikh*|haath dikh*']);
+extend('POST-BLEED-HEAVY',['mother|@POST','bleeding','today|one day|per day',{num:R`\b(\d+) pads?\b`,gt:5}]);
+extend('POST-FITS-MIND',['@POST|mother','splitting headache|severe headache','blurry vision|blurred vision']);
+extend('NB-FEED',[NB,'can t suck|cannot suck|unable to suck|won t feed']);
+extend('NB-LIMP',[NB,'floppy|limp','limbs|arms and legs']);
+extend('NB-FEED', ['paapa|papa|babu|baby|@NEWBORN','paalu taagatledu|paalu tagatledu|paalu taagadam ledu']);
+extend('CHILD-BREATH', ['@CHILD','gasping for breath|gasping for air']);
+extend('NB-BREATH',['infant|baby|newborn','lips','tongue','blue']);
+extend('NB-JAUNDICE',['baby|infant|newborn','yellow|jaundice',{num:R`\b(\d+) hours? old`,lt:24}],
+  ['peeliya|pilia|jaundice',{num:R`\b(\d+) din ho gay`,gt:14,lte:60}]);
+extend('NB-ABDOMEN',[NB,'tummy|abdomen|belly','swollen|distended']);
+extend('CHILD-VOMIT-ALL',['@CHILD','throws up every*|vomits every*','feed|water|sip|meal']);
+extend('CHILD-BREATH',['cough*|khansi',{num:R`\b(?:aged?|age of) (\d+)`,gte:1,lte:5},{num:R`\bbreathing (\d+) per min`,gte:40}],
+  ['@CHILD','calm','harsh noise|harsh sound','breathing in']);
+extend('STOOL-BLOOD',['bloody loose stools|bloody stool*|bloody diarr*']);
+extend('CHILD-DIARRHOEA',['@CHILD','severely malnourished|severe malnutrition','diarrhoea|diarrhea|dast']);
+extend('CHILD-FEVER',['@CHILD','fever each day|fever every day',{num:R`\b(\d+) days`,gt:7}]);
+extend('VAX-REACTION',['after injection|after vaccine|after vaccination','struggling to breathe|difficulty breathing']);
+extend('STROKE',['@SUDDEN|suddenly','cannot get words out|can t speak|unable to speak']);
 
 const files = {
   'vocab.json': JSON.stringify(V, null, 1) + '\n',

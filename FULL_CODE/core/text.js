@@ -44,11 +44,11 @@ const units = 'zero one two three four five six seven eight nine ten eleven twel
 const values = new Map(units.map((word, i) => [word, i]));
 'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ').forEach((w,i) => values.set(w, 20+i*10));
 'ek do teen chaar paanch chhe saat aath nau das'.split(' ').forEach((w,i) => values.set(w,i+1));
-for (const [w,n] of Object.entries({char:4,panch:5,chhah:6,bees:20,tees:30,chalis:40,chaalis:40,pachas:50,sattar:70,assi:80,nabbe:90})) values.set(w,n);
+for (const [w,n] of Object.entries({char:4,panch:5,chhah:6,terah:13,bees:20,tees:30,chalis:40,chaalis:40,pachas:50,sattar:70,assi:80,nabbe:90})) values.set(w,n);
 const words = [...values.keys()].join('|');
 const reading = new RegExp(String.raw`\b(?:(one|two|ek|do)[ -]+(?:(hundred|sau)(?:[ -]+and)?[ -]+)?(?=(?:${words})\b))?(${words})(?:[ -]+(one|two|three|four|five|six|seven|eight|nine))?(?: point (${words}))?\b`, 'g');
 function numericText(raw) {
-  if (!/\b(bp|pressure|hb|haemoglobin|hemoglobin|sugar|glucose|temperature|temp|thermometer|breaths|rr|muac|fever|bukhar|pad|bumps|days|minutes|pustules|weeks|jaundice)\b/.test(raw)) return raw;
+  if (!/\b(bp|pressure|hb|haemoglobin|hemoglobin|sugar|glucose|temperature|temp|thermometer|breaths|rr|muac|fever|bukhar|pad|bumps|days?|hours?|ghante|minutes|pustules|weeks|jaundice)\b/.test(raw)) return raw;
   return raw.replace(reading, (all, lead, hundred, word, digit, fraction) => {
     let n = values.get(word);
     if (lead && !hundred && n < 20 || digit && n < 20 || values.get(fraction) > 9) return all;

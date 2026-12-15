@@ -2,7 +2,7 @@
 
 Zenith 2K26 Healthcare, HC-05. This offline Android and browser demo helps frontline workers look up protocol sections and plan household visits. It checks danger signs first, redirects out-of-scope questions and quotes the supplied protocols with section IDs. The same JavaScript engine produces the scored outputs.
 
-**Synthetic hackathon demo only.** A clinician must review decisions. The system missed 11 of 100 danger questions and flagged 6 of 100 routine questions in a separate evaluation. Do not use it for clinical care or enter real patient information. Imported registers and queued records are stored locally. Sharing is user initiated.
+**Synthetic hackathon demo only.** A clinician must review decisions. The rules can miss urgent wording and overreact to negation. On an extra synthetic check, the initial run missed 8 of 20 danger descriptions. After tuning on those cases, it detected all 20 and still flagged 1 of 20 routine questions. This is a regression check only. Do not use it for clinical care or enter real patient information. Imported registers and queued records are stored locally. Workers share queued records manually and confirm before clearing them. There is no automatic server sync.
 
 ## Setup
 
@@ -34,9 +34,9 @@ npm run score:dev
 npm run submit
 ```
 
-The official dev scorer uses uv with Python, pandas and NumPy. Its measured score was 0.9691 on 40 dev questions. Hidden test accuracy is unknown. Run `npm run rules` after editing `rules/escalation.src.mjs`.
+The official dev scorer uses uv with Python, pandas and NumPy. Its measured score was 1.0000 on 40 development questions after tuning, with 39 of 39 expected visit entries matched. Hidden test accuracy is unknown. Run `npm run rules` after editing `rules/escalation.src.mjs`.
 
-The final command regenerates the three required files in `submission/`. `H5_answers.jsonl` contains 200 predictions with protocol quotations and citations. `H5_visit_list.csv` contains synthetic member IDs, due items and priorities for 2026-10-26. `H5_footprint.json` records the machine and measurements. On the recorded laptop, median latency was 8.235 ms and peak RAM was 80.4 MB. Timing varies by machine.
+The final command regenerates the three required files in `submission/`. `H5_answers.jsonl` contains 200 predictions with protocol quotations and citations. `H5_visit_list.csv` contains synthetic member IDs, due items and priorities for 2026-10-26. `H5_footprint.json` records the machine and measurements. On the recorded laptop, median latency was 18.64 ms and peak RAM was 77.6 MB. Timing varies by machine.
 
 ## Build Android
 
@@ -50,7 +50,7 @@ cd android
 .\gradlew.bat assembleDebug
 ```
 
-The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. The Android manifest omits internet permission. Verify the current build on a device before demonstrating it. Device latency and memory have not been established for this version.
+The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. The Android manifest omits internet permission. Version 1.1 offers optional dictation on Android 12 or later with a supported on-device recognizer and installed language model. Grant microphone access only for dictation. Review and edit the transcript before tapping the submit button. Typing remains available. Verify the current build on a device before demonstrating it. Device latency and memory have not been established for this version.
 
 ## Credits and licence
 

@@ -18,11 +18,19 @@ function units(sec, q, f, ix) {
 export function extract(sections, qTokens, ix, max = 380, focus = []) {
   const [first, second] = [].concat(sections);
   const q = new Set(qTokens.filter(t => !STOP.has(t))), f = new Set(focus);
-  const extra = second ? units(second, q, f, ix).filter(x => x.s > 0 && x.u.length <= 200).sort((a, b) => b.s - a.s)[0] : null;
+  // Keep the requested part of the primary section ahead of incidental cross-references.
+  const missed = q.has('chhoot') || q.has('missed') || q.has('catchup') ||
+    (qTokens.includes('nahi') && qTokens.some(w => /^(laga|lage|lagi|lagaya|lagwa)/.test(w)));
+  const extra = second && !(missed && first.text.includes('|')) ? units(second, q, f, ix).filter(x => x.s > 0 && x.u.length <= 200).sort((a, b) => b.s - a.s)[0] : null;
   const budget = max - (extra ? extra.u.length + 1 : 0);
   const pick = [];
   let len = 0;
-  for (const x of units(first, q, f, ix).sort((a, b) => b.s - a.s || a.i - b.i)) {
+  const candidates = units(first, q, f, ix);
+  // In catch-up questions the eligibility window matters more than the routine timetable.
+  if (missed) for (const x of candidates) {
+    if (/\b(till|delayed|missing|catch-up|missed|only up to)\b/i.test(x.u)) x.s += 5;
+  }
+  for (const x of candidates.sort((a, b) => b.s - a.s || a.i - b.i)) {
     if (pick.length && len + x.u.length + 1 > budget) continue;
     pick.push(x);
     len += x.u.length + 1;

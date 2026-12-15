@@ -5,6 +5,17 @@ import { extract } from './answer.js';
 
 const ASK = /(^|[^\p{L}])(kab|kitna|kitni|kitne|kya|kaise|kaun|kaunsa|kaunse|konsa|kahan|kyu|kyon|kis|chahiye|sakte|what|when|how|which|why|कब|कितना|कितनी|क्या|कैसे|कौन)([^\p{L}]|$)/iu;
 
+// Search-only translations. They cannot add or suppress a danger or refusal trigger.
+const equivalents = {
+  exercise: 'physical activity', kasrat: 'physical activity', vyayam: 'physical activity',
+  nehlana: 'bathe', nahlana: 'bathe', nehlaye: 'bathe', nahana: 'bathe',
+
+  wapas: 'back', gaadi: 'transport', chhodne: 'drop',
+  haemoglobin: 'hb'
+};
+const searchTerms = words => words.flatMap(w => Object.hasOwn(equivalents, w)
+  ? [w, ...equivalents[w].split(' ')] : [w]);
+
 // One question -> one result. The order is fixed (docs/PLAN.md section 4):
 //   1. danger-sign rules (before anything else; nothing later can undo an escalation)
 //   2. refusal rules + "retrieval not confident" -> refuse and redirect to a doctor
@@ -38,8 +49,16 @@ export function makeAssistant({ sections, escalation, refusal, synonyms, keyword
     // focus = the clause that asks: the last one with "?" or a question word, else the last clause.
     const clauses = String(question).split(/(?<=[?])|[,.;!\n।]+/).map(x => x.trim()).filter(Boolean);
     const asks = clauses.filter(c => c.includes('?') || ASK.test(c));
-    const focus = normalize((asks.length ? asks : clauses).pop() ?? '', synonyms).tokens;
-    const hits = retrieve(ix, norm.tokens, 2, focus);
+    const focus = searchTerms(normalize((asks.length ? asks : clauses).pop() ?? '', synonyms).tokens);
+    const terms = searchTerms(norm.tokens);
+    if (terms.includes('hb')) {
+      const followUp = terms.some(w => ['dobara','retest','repeat','goli','treatment','ilaj','ilaaj','karna','sudhar'].includes(w));
+      terms.push(followUp ? 'treatment' : 'haemoglobin');
+    }
+    const hits = retrieve(ix, terms, 2, focus);
+    // Ordinal words help select a table row but should not promote unrelated schedules.
+    const ordinal = { pehla: '1st', doosra: '2nd', dusra: '2nd', teesra: '3rd', chautha: '4th' };
+    for (const word of norm.tokens) if (Object.hasOwn(ordinal, word)) terms.push(ordinal[word]);
     const ref = matchRules(norm, refusal, opts);
     if (ref.length || !hits.length || hits[0].score < (config.min_score ?? 0)) {
       return done({
@@ -52,7 +71,7 @@ export function makeAssistant({ sections, escalation, refusal, synonyms, keyword
     return done({
       type: 'ANSWER', escalate: false, refused: false, rule_ids: [],
       cited: hits.map(h => h.section.id),
-      text: `${extract(hits.map(h => h.section), norm.tokens, ix, 380, focus)} [${hits.map(h => h.section.id).join(', ')}]`,
+      text: `${extract(hits.map(h => h.section), terms, ix, 380, focus)} [${hits.map(h => h.section.id).join(', ')}]`,
     });
   };
 }

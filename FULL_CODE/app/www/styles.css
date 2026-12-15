@@ -153,3 +153,7 @@ main:has(#visits:not([hidden])) .villageArt {width:144px}
   textarea {min-height:94px; resize:none}
   :lang(te) .examples button {padding-block:9px}
 }
+
+#voice {background:var(--foam); color:var(--teal); font-size:.95rem; margin-top:0}
+#voice svg {transform:none}
+#voiceStatus:not(:empty) {margin-top:8px}

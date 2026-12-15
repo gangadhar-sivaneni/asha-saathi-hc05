@@ -68,6 +68,38 @@ function saveQueue(q) {
   return ok;
 }
 
+// Native offline recognition only. A worker must review and explicitly submit the draft.
+const voice = globalThis.Capacitor?.Plugins?.OfflineVoice;
+let listening = false;
+if (voice) voice.available().then(r => { $('voice').hidden = !r.available; }).catch(() => {});
+function stopListening() {
+  if (!listening) return;
+  listening = false;
+  voice.cancel().catch(() => {});
+  $('voiceLabel').textContent = t('speak');
+}
+$('voice').addEventListener('click', async () => {
+  if (listening) { stopListening(); return; }
+  listening = true;
+  $('voiceStatus').textContent = '';
+  $('voiceLabel').textContent = t('listening');
+  const language = { en: 'en-IN', hi: 'hi-IN', te: 'te-IN', hinglish: 'hi-IN', tenglish: 'te-IN' }[lang];
+  try {
+    const result = await voice.listen({ language });
+    if (listening && result.text) {
+      $('q').value = [$('q').value.trim(), result.text].filter(Boolean).join(' ');
+      last = null;
+      renderResult();
+      $('voiceStatus').textContent = t('review');
+    }
+  } catch {
+    if (listening) $('voiceStatus').textContent = t('voiceError');
+  } finally {
+    listening = false;
+    $('voiceLabel').textContent = t('speak');
+  }
+});
+
 // ---- Tabs
 const tabs = document.querySelectorAll('nav button');
 function pageTitle() {
@@ -86,6 +118,7 @@ tabs.forEach((b, i) => {
     next.focus();
   });
   b.addEventListener('click', () => {
+    stopListening();
     tabs.forEach(x => x.setAttribute('aria-selected', String(x === b)));
     for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== b.dataset.tab;
     tabs.forEach(x => { x.tabIndex = x === b ? 0 : -1; });
@@ -102,6 +135,8 @@ $('q').addEventListener('input', () => {
   if (last) { last = null; renderResult(); }
 });
 document.querySelectorAll('.examples button').forEach(button => button.addEventListener('click', () => {
+  stopListening();
+  $('voiceStatus').textContent = '';
   $('q').value = button.textContent;
   $('q').focus();
   last = null;
@@ -126,6 +161,8 @@ function renderResult() {
 }
 $('askForm').addEventListener('submit', e => {
   e.preventDefault();
+  stopListening();
+  $('voiceStatus').textContent = '';
   const q = $('q').value.trim();
   if (!q) { $('q').focus(); return; }
   last = ask(q);
@@ -262,7 +299,7 @@ function renderAbout() {
   const mid = Math.floor(sorted.length / 2);
   const med = sorted.length ? ((sorted[mid] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2).toFixed(1) : '-';
   const facts = [
-    ['version', '1.0'],
+    ['version', '1.1'],
     ['ab_net', t('ab_net_v')], ['ab_model', t('ab_model_v')],
     ['ab_sections', data.sections.length], ['ab_rules', data.escalation.length], ['ab_refusal', data.refusal.length],
     ['ab_register', register().length], ['ab_start', `${startupMs.toFixed(1)} ms`],
@@ -273,6 +310,8 @@ function renderAbout() {
 
 // ---- Apply the language to everything on screen
 function applyLang() {
+  stopListening();
+  $('voiceStatus').textContent = '';
   document.documentElement.lang = { hi: 'hi', te: 'te' }[lang] ?? 'en';
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
   document.querySelectorAll('[data-t-ph]').forEach(e => { e.placeholder = t(e.dataset.tPh); });
