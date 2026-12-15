@@ -16,7 +16,7 @@ button:active:not(:disabled) {transform:translateY(1px)}
 :focus-visible {outline:3px solid #1476ad; outline-offset:3px}
 .sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
 svg {flex:none; display:block}
-header {background:#095968; color:white}
+header {background:#064951; color:white}
 .bar,main {max-width:1024px; margin:auto; padding:0 18px}
 .bar,.brand,.lang,nav,form button,.examples button,.note,.actions,.calls,.visit,.search,.card h2 {display:flex; align-items:center; gap:10px}
 .bar {justify-content:space-between; padding-block:14px}
@@ -27,13 +27,13 @@ h1 small:before {content:''; display:inline-block; width:7px; height:7px; border
 .lang svg {stroke:white; width:19px}
 .lang select {font-weight:600; max-width:112px; font-size:.92rem; color:white}
 .lang option {color:var(--ink); background:white}
-.scene {position:relative; isolation:isolate; background:linear-gradient(115deg,#def3f0,#d8f2ee 61%,#faefcc); margin:0 -18px -16px; padding:25px 36% 42px 18px; min-height:146px; display:flex; align-items:center; overflow:hidden}
-.villageArt {position:absolute; bottom:14px; right:-5px; width:46%; max-height:100%; z-index:-1}
+.scene {position:relative; isolation:isolate; background:#d9f3eb; margin:0 -18px -16px; padding:23px 48% 42px 20px; min-height:146px; display:flex; align-items:center; overflow:hidden}
+.villageArt {position:absolute; bottom:16px; right:-9px; width:55%; max-height:89%; z-index:-1}
 .eyebrow {color:var(--teal); font-weight:700; font-size:.76rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:5px}
 h2 {font-size:clamp(1.52rem,5.8vw,2rem); line-height:1.22; letter-spacing:-.04em; color:var(--deep)}
 :lang(te) h2,:lang(hi) h2 {letter-spacing:normal; line-height:1.45}
 section {position:relative}
-form,.examples button,.card,.data,.queue,.visit,#facts,.row,.search,#tiles div {border-radius:18px; box-shadow:var(--shadow); background:white; border:1px solid var(--line)}
+form,.examples button,.card,.data,.queue,.visit,#facts,.row,.search,#tiles button {border-radius:18px; box-shadow:var(--shadow); background:white; border:1px solid var(--line)}
 form {padding:15px; box-shadow:0 7px 26px #0d444410}
 textarea {display:block; width:100%; padding:6px 4px 12px; resize:vertical; font-size:1.08rem; min-height:105px; border-radius:10px}
 textarea::placeholder,input::placeholder {color:#587078; opacity:1}
@@ -72,9 +72,9 @@ pre {white-space:pre-wrap; font:inherit; padding:0 14px 16px; margin:0}
 .row label {min-width:0; font-size:.86rem; font-weight:600; color:var(--muted)}
 .row select,.row input {display:block; width:100%; border:1px solid #bdd4d3; padding:7px; border-radius:10px; margin-top:4px; font-size:.95rem; color:var(--ink)}
 #tiles {display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-block:14px}
-#tiles div {padding:12px; border-radius:14px; font-size:.85rem; font-weight:550; color:var(--muted)}
+#tiles button {padding:12px; border-radius:14px; font-size:.85rem; font-weight:550; color:var(--muted)}
 #tiles strong {font-size:1.65rem; display:block; color:var(--teal)}
-#tiles div:first-child strong,.overdue {color:#a12831}
+#tiles button:first-child strong,.overdue {color:#a12831}
 .search {padding:0 14px; color:var(--muted)}
 .search input {flex:1; color:var(--ink)}
 .data,.queue {margin-top:10px; border-radius:14px; padding:0 15px}
@@ -111,11 +111,11 @@ dd:nth-child(4) {color:#135932; padding:12px; background:#e6f6ec; border-radius:
   .lang svg {display:none}
   .row {grid-template-columns:1.18fr 1fr; padding:9px}
   .row input {font-size:.85rem}
-  .scene {padding-right:41%}
+  .scene {padding-right:48%}
 }
 @media(min-width:640px) {
   .scene {margin:20px 0 -20px; min-height:172px; border-radius:24px 24px 0 0; padding-left:30px}
-  .villageArt {width:300px; bottom:16px}
+  .villageArt {width:260px; bottom:20px;right:0}
   .bar {padding-block:20px}
   #ask {display:grid; grid-template-columns:1.25fr 1fr; align-items:start; gap:16px 22px}
   form {padding:22px}
@@ -124,7 +124,7 @@ dd:nth-child(4) {color:#135932; padding:12px; background:#e6f6ec; border-radius:
   #result,.note {grid-column:1}
   #result:empty {display:none}
   .card {margin:0}
-  #tiles div {display:flex; align-items:center; gap:14px; padding-inline:20px}
+  #tiles button {display:flex; align-items:center; gap:14px; padding-inline:20px}
   #visitList>div {display:grid; grid-template-columns:1fr 1fr; column-gap:12px}
   #visitList h3 {grid-column:1/-1}
   #facts {display:grid; grid-template-columns:1fr 2fr; align-items:baseline; gap:18px}
@@ -136,8 +136,6 @@ dd:nth-child(4) {color:#135932; padding:12px; background:#e6f6ec; border-radius:
 }
 
 /* Keep the first visit visible without expanding the register or the export controls. */
-main:has(#visits:not([hidden])) .scene {min-height:98px; padding-block:13px 30px}
-main:has(#visits:not([hidden])) .villageArt {width:144px}
 .tools {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
 .tools:has(details[open]) {display:block}
 .tools details {padding:0 10px}
@@ -148,7 +146,7 @@ main:has(#visits:not([hidden])) .villageArt {width:144px}
 #visitList h3 {margin-top:12px}
 @media(max-width:639px) {
   #tiles {margin-block:10px}
-  #tiles div {font-size:.82rem; padding:9px}
+  #tiles button {font-size:.82rem; padding:9px}
   #tiles strong {line-height:1.25; margin-bottom:4px}
   textarea {min-height:94px; resize:none}
   :lang(te) .examples button {padding-block:9px}
@@ -157,3 +155,93 @@ main:has(#visits:not([hidden])) .villageArt {width:144px}
 #voice {background:var(--foam); color:var(--teal); font-size:.95rem; margin-top:0}
 #voice svg {transform:none}
 #voiceStatus:not(:empty) {margin-top:8px}
+
+/* Question composer and compact actions */
+html {scroll-padding-bottom:105px}
+.bar {padding-block:10px}
+h2 {font-size:clamp(1.7rem,7.3vw,2.4rem);line-height:1.12}
+.eyebrow {font-size:.72rem;letter-spacing:.14em}
+form {border-color:#c7ded9;box-shadow:0 5px 18px #0c464b0d;padding:13px}
+form:focus-within {border-color:#158276}
+.compose {display:flex;gap:8px;align-items:stretch}
+.compose button {flex:1.35;margin:0;gap:7px;font-size:.95rem;padding:10px 8px;background:#00695f}
+.compose #voice {flex:1}
+.compose button:only-child,.compose #voice[hidden]+button {flex:1}
+textarea {min-height:80px;font-size:1rem}
+.examples {margin:19px 0 12px;gap:0}
+.examples strong {margin:0 0 10px 3px;color:#25484e}
+.examples button {border-radius:0;padding:10px 13px;box-shadow:none;font-size:.95rem}
+.examples button:first-of-type {border-radius:17px 17px 0 0}
+.examples button+button {border-top:0}
+.examples button:last-of-type {border-radius:0 0 17px 17px}
+.examples i {height:34px;width:34px;border-radius:11px}
+.shortcuts {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.shortcuts button {display:flex;align-items:center;justify-content:center;gap:7px;font-size:.9rem;border-radius:14px;color:#075b55;background:#daf0eb;padding:10px 5px}
+.shortcuts button:first-child {background:#fce9e7;color:#952a32}
+.note {font-size:.82rem}
+.note b {display:block;margin-bottom:3px;color:#31555c}
+nav {gap:2px;padding-inline:max(6px,calc(50% - 315px))}
+nav button {padding:5px 1px;font-size:.82rem;line-height:1.35}
+nav button[aria-selected=true] {background:#d8f1e9;color:#00594f}
+nav svg {stroke-width:1.8}
+body:not([data-page=ask]) main .scene {min-height:0;padding:21px 0 17px;margin:0;background:transparent}
+body:not([data-page=ask]) .scene h2 {font-size:1.65rem}
+body:not([data-page=ask]) .scene svg,body:not([data-page=ask]) .eyebrow {display:none}
+#regSource {margin:-10px 0 12px;font-size:.9rem;font-weight:600;color:var(--teal)}
+#tiles button {text-align:start;line-height:1.32}
+#tiles button[aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--teal);background:var(--foam)}
+.segments {display:flex;padding:4px;border-radius:15px;background:#e1ecea;margin-top:12px}
+.segments button {flex:1;padding:5px;font-size:.9rem;color:var(--muted);border-radius:12px}
+.segments [aria-pressed=true] {background:white;color:var(--teal);box-shadow:0 1px 4px #0c464b19}
+.reset {color:var(--teal);text-decoration:underline;padding:0}
+#visitList h3 {margin-top:8px}
+.training {padding:12px;background:#fff0d6;color:#704111;border-radius:12px;margin-bottom:14px;font-weight:600}
+.bookLine,.chapter>summary {display:flex;align-items:center;gap:12px}
+.bookLine {justify-content:space-between;margin:10px 0}
+.bookLine select {max-width:66%;background:#deefeb;color:var(--teal);padding:0 10px;border-radius:12px;font-weight:600}
+#matches {font-size:.86rem;color:var(--muted)}
+.chapter {border-radius:16px;background:white;border:1px solid var(--line);margin-bottom:10px}
+.chapter>summary {padding:13px;list-style:none}
+.chapter>summary::-webkit-details-marker {display:none}
+.chapter>summary:after {content:'';width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);flex:none;margin:0 4px 4px}
+.chapter[open]>summary:after {transform:rotate(225deg);margin-top:6px}
+.chapter b {font-size:.78rem;letter-spacing:.03em;font-weight:750}
+.chapter>summary b {background:#ddf2ed;color:#07665d;padding:9px 0;border-radius:10px;text-align:center;width:54px;flex:none}
+.ESC>summary,.ESC>summary b {color:#a52630}
+.ESC>summary b {background:#ffe7e5}
+.chapter small {margin-left:auto;color:var(--muted)}
+.leaf {border-top:1px solid var(--line)}
+.leaf summary {font-size:.96rem;color:var(--ink)}
+.leaf summary b {margin-right:8px;color:#07665d}
+.source {padding:0 16px 12px;line-height:1.6}
+.source li,.source p {margin-bottom:9px}
+.source ul {padding-left:19px;margin:0}
+.tableWrap {overflow:auto;margin-bottom:12px}
+table {border-collapse:collapse;width:100%;font-size:.93rem}
+th,td {text-align:left;padding:8px;border:1px solid #b9d5cf;vertical-align:top;min-width:85px;overflow-wrap:normal}
+th {background:var(--foam)}
+@media(max-width:360px) {
+  main {padding-inline:12px}
+  .scene {margin-inline:-12px;padding-left:14px}
+  nav button {font-size:.77rem}
+  .compose button,.compose #voice,.shortcuts button {font-size:.84rem}
+  .row {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+  :lang(te) .compose #voice {flex:1.2}
+  .compose button {gap:4px;padding-inline:5px}
+}
+@media(min-width:640px) {
+  .examples {margin:0;grid-row:1/5}
+  .shortcuts {grid-column:1;margin:0}
+  #ask {gap:14px 22px}
+  #chapters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;margin-bottom:16px}
+  .chapter {margin:0}
+  .chapter[open] {grid-column:1/-1}
+}
+#pageTitle:focus {outline:none}
+@media(max-width:639px) {
+  #tiles button {padding:9px 8px}
+  .tools summary {font-size:.86rem}
+  .tools small {margin-left:0}
+  .compose #voice {font-size:.89rem}
+  .row input {min-width:0}
+}

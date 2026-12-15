@@ -104,9 +104,12 @@ $('voice').addEventListener('click', async () => {
 const tabs = document.querySelectorAll('nav button');
 function pageTitle() {
   const active = [...tabs].find(tab => tab.getAttribute('aria-selected') === 'true')?.dataset.tab || 'ask';
-  $('pageTitle').textContent = t(active === 'ask' ? 'q_label' : 'tab_' + active);
+  document.body.dataset.page = active;
+  $('pageTitle').textContent = t(active === 'book' ? 'bookTitle' : active === 'ask' ? 'q_label' : 'tab_' + active);
 }
 tabs.forEach((b, i) => {
+  b.id = 'tab-' + b.dataset.tab;
+  $(b.dataset.tab).setAttribute('aria-labelledby', b.id);
   b.setAttribute('aria-controls', b.dataset.tab);
   b.tabIndex = i ? -1 : 0;
   b.addEventListener('keydown', e => {
@@ -122,6 +125,7 @@ tabs.forEach((b, i) => {
     tabs.forEach(x => x.setAttribute('aria-selected', String(x === b)));
     for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== b.dataset.tab;
     tabs.forEach(x => { x.tabIndex = x === b ? 0 : -1; });
+    if (b.dataset.tab === 'book' && !$('chapters').childElementCount) renderBook();
     if (b.dataset.tab === 'about') renderAbout();
     if (b.dataset.tab === 'visits' && !cachedList) renderVisits();
     pageTitle();
@@ -175,6 +179,84 @@ $('askForm').addEventListener('submit', e => {
   if (last.escalate) saveQueue([...queue(), { time: new Date().toISOString(), kind: 'danger_alert', member_id: '', item: last.rule_ids[0], village: '', detail: `${q} | ${last.cited.join(' ')}` }]);
 });
 
+// ---- Offline book. Render supplied text with DOM nodes, never as HTML.
+const chapter = section => section.id.split('-')[0];
+const topics = [...new Set(data.sections.map(chapter))];
+function sourceBody(text) {
+  const body = h('div', { class:'source', lang:'en' });
+  const inline = value => value.split(/(\*\*.+?\*\*)/g).map(x =>
+    x.startsWith('**') ? h('strong', {}, x.slice(2,-2)) : x);
+  let table, ul;
+  for (const line of text.split('\n').map(l => l.trim())) {
+    if (!line.startsWith('|')) table = null;
+    if (!line.startsWith('- ')) ul = null;
+    if (!line) continue;
+    if (line.startsWith('|')) {
+      if (/^[| :\-]+$/.test(line)) continue;
+      const tag = table ? 'td' : 'th';
+      if (!table) {
+        table = h('table');
+        body.append(h('div',{class:'tableWrap', tabIndex:0},table));
+      }
+      const cells = line.replace(/^\||\|$/g,'').split('|');
+      table.append(h('tr',{},cells.map(c => h(tag,{},inline(c.trim())))));
+    } else if (line.startsWith('- ')) {
+      if (!ul) { ul = h('ul'); body.append(ul); }
+      ul.append(h('li',{},inline(line.slice(2))));
+    } else body.append(h('p',{},inline(line)));
+  }
+  return body;
+}
+function bookLabels() {
+  const current = $('topic').value;
+  $('topic').ariaLabel = t('topic');
+  $('lookup').ariaLabel = t('bookSearch');
+  $('topic').replaceChildren(h('option',{value:''},t('all')),
+    ...topics.map(id => h('option',{value:id},t(id))));
+  $('topic').value = current;
+}
+function renderBook() {
+  const query = $('lookup').value.trim().toLowerCase();
+  const topic = $('topic').value;
+  const terms = query.split(/\s+/);
+  const matches = data.sections.filter(s => {
+    if (/^[a-z]+-\d+\.\d+$/i.test(query)) return (!topic || chapter(s) === topic) && s.id.toLowerCase() === query;
+    const code = chapter(s);
+    if (topic && code !== topic) return false;
+    const index = [s.id, t(code), s.title, s.group, data.keywords[s.id], s.text].join(' ').toLowerCase();
+    return terms.every(w => index.includes(w) || (Object.hasOwn(data.synonyms,w) && index.includes(data.synonyms[w])));
+  });
+  $('matches').textContent = t('sections',{n:matches.length});
+  $('bookReset').hidden = !topic && !query;
+  $('noSections').hidden = !!matches.length;
+  $('chapters').replaceChildren(...topics.flatMap(code => {
+    const items = matches.filter(s => chapter(s) === code);
+    if (!items.length) return [];
+    const group = h('details',{class:'chapter '+code,open:!!(topic || query)},
+      h('summary',{},h('b',{},code),h('span',{},t(code)),h('small',{},String(items.length))));
+    for (const s of items) {
+      const leaf = h('details',{class:'leaf'},h('summary',{lang:'en'},h('b',{},s.id),s.title));
+      leaf.addEventListener('toggle', () => {
+        if (leaf.open && leaf.childElementCount === 1) leaf.append(sourceBody(s.text));
+      });
+      group.append(leaf);
+    }
+    return [group];
+  }));
+}
+$('lookup').addEventListener('input',renderBook);
+$('topic').addEventListener('change',renderBook);
+function openBook(code) {
+  $('lookup').value = '';
+  $('topic').value = code;
+  renderBook();
+  $('tab-book').click();
+  $('pageTitle').focus({preventScroll:true});
+}
+$('bookReset').onclick = () => openBook('');
+$('allBook').onclick = () => openBook('');
+$('dangerBook').onclick = () => openBook('ESC');
+
 // ---- Visits
 // Scope completion to this register and this occurrence, including daily follow-ups.
 const doneKey = v => JSON.stringify([custom ? 'import' : 'builtin', v.village, v.member_id, v.due_item, v.due_date]);
@@ -188,17 +270,38 @@ function fillVillages() {
   $('village').value = vs.includes(cur) ? cur : '';
 }
 
+let mode = 'all', tile = -1;
+function clearFilters() {
+  mode = 'all';
+  tile = -1;
+  $('search').value = $('village').value = '';
+}
+$('visitReset').onclick = () => { clearFilters(); renderVisits(); $('search').focus(); };
+for (const button of $('completion').children) button.onclick = () => {
+  mode = button.dataset.mode;
+  renderVisits();
+};
 function renderVisits() {
   cachedList ??= visitList(register(), data.vis, $('day').value || defaultDay());
   const term = $('search').value.trim().toLowerCase();
-  const list = cachedList.filter(v => (!$('village').value || v.village === $('village').value)
-    && (!term || (v.name + ' ' + v.member_id).toLowerCase().includes(term)));
+  const rows = cachedList.filter(v => (!$('village').value || v.village === $('village').value)
+    && (!term || (v.name + ' ' + v.member_id).toLowerCase().includes(term))
+    && (mode === 'all' || !!store.get(doneKey(v), false) === (mode === 'visited')));
+  for (const button of $('completion').children) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+  const filters = [v => v.priority === 1, v => ['overdue','due_today'].includes(v.status), v => v.status === 'due_this_week'];
+  const list = tile < 0 ? rows : rows.filter(filters[tile]);
   $('empty').hidden = list.length > 0;
-  const counts = [list.filter(v => v.priority === 1).length,
-    list.filter(v => ['overdue', 'due_today'].includes(v.status)).length,
-    list.filter(v => v.status === 'due_this_week').length];
-  $('tiles').replaceChildren(...['first', 'group_2', 'st_due_this_week'].map((key, i) =>
-    h('div', {}, h('strong', {}, String(counts[i])), t(key))));
+  $('visitReset').hidden = tile < 0 && !term && !$('village').value && mode === 'all';
+  ['first', 'group_2', 'st_due_this_week'].forEach((key, i) => {
+    let btn = $('tiles').children[i];
+    if (!btn) {
+      btn = h('button');
+      btn.onclick = () => { tile = tile === i ? -1 : i; renderVisits(); };
+      $('tiles').append(btn);
+    }
+    btn.setAttribute('aria-pressed',String(tile === i));
+    btn.replaceChildren(h('strong', {}, String(rows.filter(filters[i]).length)), t(key));
+  });
   $('visitSummary').textContent = t('visits_summary', { n: list.length });
   $('regSource').textContent = custom ? t('reg_custom', { n: custom.length }) : t('reg_builtin');
   $('regReset').hidden = !custom;
@@ -218,6 +321,11 @@ function renderVisits() {
           box.checked = !box.checked;
           store.set(key, box.checked || null);
           notify('storage');
+        } else if (mode !== 'all') {
+          const index = [...$('visitList').querySelectorAll('input')].indexOf(box);
+          renderVisits();
+          const left = $('visitList').querySelectorAll('input');
+          (left[Math.min(index,left.length-1)] || $('completion').querySelector('[aria-pressed=true]')).focus();
         }
       });
       return h('label', { class: `visit p${v.priority}` }, box,
@@ -247,7 +355,7 @@ $('regFile').addEventListener('change', async () => {
     if (!store.set('register', next)) return;
     custom = next;
     cachedList = null;
-    $('search').value = $('village').value = '';
+    clearFilters();
     $('day').value = defaultDay();
     $('regMsg').textContent = t('reg_ok', { n: custom.length });
     fillVillages(); renderVisits();
@@ -258,7 +366,7 @@ $('regFile').addEventListener('change', async () => {
 $('regReset').addEventListener('click', () => {
   if (!store.set('register', null)) return;
   custom = cachedList = null;
-  $('search').value = $('village').value = '';
+  clearFilters();
   $('day').value = defaultDay(); $('regMsg').textContent = '';
   fillVillages(); renderVisits();
 });
@@ -299,9 +407,9 @@ function renderAbout() {
   const mid = Math.floor(sorted.length / 2);
   const med = sorted.length ? ((sorted[mid] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2).toFixed(1) : '-';
   const facts = [
-    ['version', '1.3'],
+    ['version', '1.4'],
     ['ab_net', t('ab_net_v')], ['ab_model', t('ab_model_v')],
-    ['ab_sections', data.sections.length], ['ab_rules', data.escalation.length], ['ab_refusal', data.refusal.length],
+    ['ab_docs', topics.length], ['ab_sections', data.sections.length], ['ab_rules', data.escalation.length], ['ab_refusal', data.refusal.length],
     ['ab_register', register().length], ['ab_start', `${startupMs.toFixed(1)} ms`],
     ['ab_last', times.map(x => x.toFixed(1)).join(', ') || '-'], ['ab_median', `${med} ms`], ['ab_built', data.built_at],
   ];
@@ -319,6 +427,8 @@ function applyLang() {
   $('lang').ariaLabel = t('language');
   $('search').ariaLabel = t('search');
   pageTitle();
+  bookLabels();
+  if (!$('book').hidden || $('chapters').childElementCount) renderBook();
   fillVillages();
   if (!$('visits').hidden || cachedList) renderVisits();
   renderQueue(); renderResult(); renderAbout();

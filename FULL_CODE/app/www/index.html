@@ -20,14 +20,15 @@
   <nav role="tablist">
     <button role="tab" data-tab="ask" aria-selected="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4H20V16H10L4 21Z M8 9H16M8 12H13"/></svg><span data-t="tab_ask"></span></button>
     <button role="tab" data-tab="visits" aria-selected="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 5H19V21H5Z M9 3H15V7H9Z M8 13L11 16L16 10"/></svg><span data-t="tab_visits"></span></button>
+    <button role="tab" data-tab="book" aria-selected="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg><span data-t="tab_book"></span></button>
     <button role="tab" data-tab="about" aria-selected="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3M12 11V16M12 7V8"/></svg><span data-t="tab_about"></span></button>
   </nav>
 
   <main>
     <div class="scene">
-      <div><p class="eyebrow" data-t="guide"></p><h2 id="pageTitle" data-t="q_label"></h2></div>
+      <div><p class="eyebrow" data-t="guide"></p><h2 id="pageTitle" tabindex="-1" data-t="q_label"></h2></div>
       <svg class="villageArt" viewBox="0 0 240 140" fill="none" aria-hidden="true">
-        <circle cx="148" cy="51" r="30" fill="#ffd486"/>
+        <circle cx="138" cy="58" r="49" fill="#ffda89"/>
         <path d="M63 45h46c-1-6-6-9-12-8-3-14-21-12-24 0q-8-1-10 8M169 61h61q-3-11-14-9c-4-18-26-16-29 0q-15-3-18 9" fill="white"/>
         <path d="M57 23q5-1 8 4 1-6 7-7m9-8q4 0 6 3 1-4 5-5" stroke="#478184" stroke-width="1.7" stroke-linecap="round"/>
         <path d="M0 118Q54 60 104 76T240 54V140H0" fill="#b1ded5"/>
@@ -45,18 +46,48 @@
         <path d="M200 46q-14-26-34-8 19-2 27 8-22-5-27 20 14-16 30-17-15 9-8 26 4-15 13-24 14 3 22 20 4-19-16-24 15-3 28 4-7-19-29-9 10-12 23-15-23-6-29 19" fill="#146960"/>
         <path d="M0 140q13-25 31-21 2-28 27-16 16-1 18 18 20-6 22 19m59 0q4-29 23-23 2-25 25-20 18-25 35-12v55" fill="#166c66"/>
         <path d="M21 140q2-11 16-10-2-17 17-16 18-1 20 26m109 0q4-22 23-18 9-21 34-18v36" fill="#10515b"/>
+        <g transform="translate(74 0)">
+          <path fill="#133942" d="M28 84Q20 72 31 50C25 17 55 7 70 21Q98 20 91 62L102 97Z"/>
+          <path fill="#bb623e" d="M47 58h26l3 22 16 9-27 35-37-37 18-9z"/>
+          <path fill="#89412b" d="M47 63l26-5v16Q57 82 47 72"/>
+          <path fill="#df8657" d="M35 41q0-12 15-14 10 11 26 12l1 10q8-7 7 3-1 7-9 9-11 18-23 13-17-7-17-33"/>
+          <path fill="#183b40" d="M33 43q8-1 15-13 7 9 29 12l2 9 6-19-34-12-18 12Z"/>
+          <path d="M38 44q4-3 9-1m11 0q6-3 11 1" stroke="#392d29" stroke-width="1.9" stroke-linecap="round"/>
+          <g fill="#24272b"><ellipse cx="43" cy="48" rx="1.65" ry="2.2"/><ellipse cx="63" cy="48" rx="1.65" ry="2.2"/></g>
+          <circle cx="52" cy="39" r="2.1" fill="#922833"/>
+          <path d="M51 49l-2 7 3 1" stroke="#aa4d32" stroke-width="1.3"/>
+          <path fill="#8e302e" d="M46 61q7 2 15-1-7 10-15 1"/>
+          <circle cx="78" cy="61" r="3.1" fill="#ffe286"/>
+          <path d="M12 140l4-37q1-15 29-24 10 17 31 0 31 4 36 23l8 38Z" fill="#07515a"/>
+          <path d="M44 79q9 17 32 0l-9 19-17 1Z" fill="#a95338"/>
+          <path fill="#f6f4db" d="M31 85l12-6q10 20 60 45l-3 16H39Z"/>
+          <path fill="#20a59b" d="M16 140Q83 92 74 76l17 6 7 58Z"/>
+          <path fill="#08736f" d="M43 140q43-30 44-50l6 50"/>
+          <path d="M81 78q3 17-60 62" stroke="#f5dfac" stroke-width="6"/>
+          <path d="M84 79q3 21-55 61" stroke="#c3543b" stroke-width="2.5"/>
+          <g transform="rotate(-13 32 111)">
+            <rect x="4" y="95" width="47" height="62" rx="5" fill="#14414d"/>
+            <rect x="8" y="99" width="39" height="52" rx="2" fill="#fff9eb"/>
+            <rect x="17" y="92" width="20" height="10" rx="3" fill="#ee9c4b"/>
+            <path d="M22 116h12m-6-6v12" stroke="#0e8179" stroke-width="4"/>
+            <path d="M16 129h22m-22 5h15" stroke="#8bbfba" stroke-width="2"/>
+          </g>
+          <path d="M36 140l-3-9q-1-6 3-5l5 4-1-11q1-5 5-2l12 15 10 8Z" fill="#df8657"/>
+        </g>
       </svg>
     </div>
     <section id="ask" role="tabpanel">
       <form id="askForm">
         <label class="sr" for="q" data-t="q_label"></label>
         <textarea id="q" required rows="3" data-t-ph="q_placeholder"></textarea>
+        <div class="compose">
         <button id="voice" type="button" hidden>
           <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
           <span id="voiceLabel" data-t="speak"></span>
         </button>
-        <p class="meta" id="voiceStatus" role="status"></p>
         <button type="submit"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4L21 12L3 20L6 12Z M6 12H14"/></svg><span data-t="ask_btn"></span></button>
+      </div>
+        <p class="meta" id="voiceStatus" role="status"></p>
       </form>
       <div id="result" tabindex="-1" aria-live="polite"></div>
       <div class="examples">
@@ -65,10 +96,15 @@
         <button type="button"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></i><span data-t="eg2"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
         <button type="button"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19a5 5 0 0 1 0-7l7-7a5 5 0 1 1 7 7l-7 7a5 5 0 0 1-7 0M8.5 8.5l7 7"/></svg></i><span data-t="eg3"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
       </div>
-      <p class="note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v5q0 6 8 10 8-4 8-10V6zM8 12l3 3 5-6"/></svg><span data-t="note"></span></p>
+      <div class="shortcuts">
+        <button id="dangerBook"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 9v5m0 2v2"/></svg><span data-t="ESC"></span></button>
+        <button id="allBook"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg><span data-t="bookTitle"></span></button>
+      </div>
+      <p class="note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v5q0 6 8 10 8-4 8-10V6zM8 12l3 3 5-6"/></svg><span><b data-t="demo"></b><span data-t="note"></span></span></p>
     </section>
 
     <section id="visits" role="tabpanel" hidden>
+      <p id="regSource"></p>
       <div class="row">
         <label><span data-t="date"></span> <input type="date" id="day"></label>
         <label><span data-t="village"></span> <select id="village"></select></label>
@@ -77,7 +113,7 @@
       <label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type="search" id="search" data-t-ph="search" autocomplete="off"></label>
       <div class="tools">
       <details class="data"><summary data-t="data"></summary>
-      <p id="regSource" class="meta"></p>
+      <p class="meta" data-t="demo"></p>
       <div class="actions">
         <button type="button" class="btn" id="regLoad" data-t="reg_load"></button>
         <button type="button" class="btn ghost" id="regReset" data-t="reg_reset" hidden></button>
@@ -93,12 +129,28 @@
         <p class="meta" data-t="q_hint"></p>
       </details>
       </div>
-      <p id="visitSummary"></p>
+      <div class="segments" id="completion">
+        <button data-mode="all" data-t="all" aria-pressed="true"></button>
+        <button data-mode="pending" data-t="pending" aria-pressed="false"></button>
+        <button data-mode="visited" data-t="visited" aria-pressed="false"></button>
+      </div>
+      <p id="visitSummary" role="status"></p>
+      <button class="reset" id="visitReset" data-t="reset" hidden></button>
       <p id="empty" data-t="empty" hidden></p>
       <div id="visitList"></div>
     </section>
 
+    <section id="book" role="tabpanel" hidden>
+      <label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type="search" id="lookup" data-t-ph="bookSearch" autocomplete="off"></label>
+      <div class="bookLine"><select id="topic"></select><strong id="matches" role="status"></strong></div>
+      <button class="reset" id="bookReset" data-t="reset" hidden></button>
+      <p id="noSections" data-t="bookEmpty" hidden></p>
+      <div id="chapters"></div>
+      <p class="meta" data-t="ab_note"></p>
+    </section>
+
     <section id="about" role="tabpanel" hidden>
+      <p class="training" data-t="demo"></p>
       <dl id="facts"></dl>
       <p class="meta" data-t="ab_note"></p>
     </section>
