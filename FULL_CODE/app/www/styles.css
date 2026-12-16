@@ -345,3 +345,51 @@ input,textarea {caret-color:var(--teal); color:var(--ink); -webkit-user-select:t
   #visits #workerRow {grid-column:auto; grid-template-columns:1fr; grid-template-rows:auto 1fr; align-items:end; padding:0; border:none}
   #tiles button {flex-direction:row; align-items:center; gap:12px; padding:16px}
 }
+
+/* Account access and empty visit workspace */
+.bar {gap:8px}
+.lang {margin-left:auto}
+#account,#closeProfile {display:grid;place-items:center;width:44px;height:44px;min-height:44px;flex:none;border-radius:50%;background:#ffffff20;font-weight:700}
+#account.active {background:#cef2e6;color:#064951}
+#profile {width:min(410px,94vw);max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;padding:20px;border:0;border-radius:22px;color:var(--ink);box-shadow:0 18px 60px #05333733}
+#profile::backdrop {background:#082a32a6}
+.profileHead,.toggle,#who {display:flex;align-items:center;gap:12px}
+.profileHead,#who {justify-content:space-between}
+.profileHead h2 {font-size:1.35rem}
+#closeProfile {background:var(--foam);font-size:1.55rem}
+#syncBox {padding:12px 0 0}
+#syncBox .field {margin:14px 0 0}
+#syncBox .btn {display:block;width:100%}
+#syncBox .ghost {background:white;color:var(--teal);border:1px solid var(--line)}
+#syncBox .textBtn {margin:0 0 0 auto;width:auto;min-height:44px;padding:0 2px;background:none;color:var(--teal);font-size:.9rem}
+#syncForm .meta:last-child,#syncMsg:not(:empty),#syncState {margin-top:14px}
+#syncMsg:not(:empty),#syncState {padding:12px;border-radius:12px;background:var(--foam);color:var(--deep);font-size:.9rem}
+#syncAs {font-weight:700}
+.toggle {font-weight:650}
+.toggle input {width:22px;accent-color:var(--teal)}
+.panel {background:white;border:1px solid var(--line);border-radius:18px;padding:22px}
+.panel p {color:var(--muted);margin:8px 0 16px}
+#who {width:100%;padding:12px 14px;background:var(--foam);border-radius:14px;text-align:left;color:var(--teal);font-size:.89rem}
+#who:after {content:'›';font-size:1.25rem}
+#workspace #regSource {margin:12px 0 8px}
+#workspace.empty .tools {display:block}
+#workspace.empty .data {padding:4px 16px 14px}
+#workspace.empty .actions {flex-wrap:wrap}
+#workspace.empty .actions button {flex-basis:100%}
+@media(max-width:420px){
+ .bar .brand {gap:6px}
+ .bar .brand svg {width:32px;flex:none}
+ .bar h1 {font-size:1rem}
+ .bar h1 small {font-size:.72rem}
+ .bar .lang {padding-inline:6px;max-width:32%}
+ .bar .lang svg {display:none}
+ .bar .lang select {max-width:100%;font-size:.86rem}
+}
+
+#syncBox .actions {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#syncBox .actions .btn {padding:10px 6px;font-size:.95rem}
+#syncForm #google {color:var(--deep);border-color:#9bbbba;background:#f6faf9}
+#syncForm .meta {line-height:1.5}
+#profile input[type=checkbox] {margin:0}
+#profile form .btn {margin-top:10px}
+#profile .toggle {margin-top:8px}

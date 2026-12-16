@@ -15,7 +15,41 @@
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#095968" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19"/></svg>
       <select id="lang" aria-label="Language"></select>
     </label>
+    <button id="account" aria-haspopup="dialog">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>
+    </button>
   </div></header>
+  <dialog id="profile" aria-labelledby="profileTitle">
+    <div class="profileHead"><h2 id="profileTitle" data-t="profile"></h2><button id="closeProfile">×</button></div>
+    <div id="syncBox" class="sync">
+      <p id="noService" data-t="noService" hidden></p>
+      <form id="syncForm">
+        <p class="meta" data-t="guestInfo"></p>
+        <button type="button" class="btn ghost" id="google" data-t="google"></button>
+        <label class="field"><span data-t="sync_email"></span><input id="syEmail" type="email" autocomplete="username" required></label>
+        <label class="field"><span data-t="sync_pass"></span><input id="syPass" type="password" autocomplete="current-password" minlength="6" required></label>
+        <button type="button" class="textBtn" id="forgot" data-t="forgot"></button>
+        <button type="submit" class="btn" id="syIn" data-t="sync_in"></button>
+        <button type="button" class="btn ghost" id="syUp" data-t="sync_up"></button>
+        <p class="meta" data-t="sync_hint"></p>
+      </form>
+      <form id="resetForm" hidden>
+        <label class="field"><span data-t="newPass"></span><input id="newPass" type="password" minlength="6" autocomplete="new-password" required></label>
+        <button data-t="changePass"></button>
+      </form>
+      <div id="syncUser" hidden>
+        <p id="syncAs"></p>
+        <label class="toggle"><input type="checkbox" id="autoSync"><span data-t="automatic"></span></label>
+        <p class="meta" data-t="sync_hint"></p>
+        <p id="syncState"></p>
+        <div class="actions">
+          <button class="btn" id="syNow" data-t="sync_now"></button>
+          <button class="btn ghost" id="syOut" data-t="sync_out"></button>
+        </div>
+      </div>
+      <p id="syncMsg" role="status"></p>
+    </div>
+  </dialog>
 
   <nav role="tablist">
     <button role="tab" data-tab="ask" aria-selected="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4H20V16H10L4 21Z M8 9H16M8 12H13"/></svg><span data-t="tab_ask"></span></button>
@@ -130,7 +164,15 @@
     </section>
 
     <section id="visits" role="tabpanel" hidden>
+      <div id="visitGate" class="panel">
+        <h3 data-t="privateVisits"></h3>
+        <p data-t="guestInfo"></p>
+        <button class="btn" id="visitLogin" data-t="sync_in"></button>
+      </div>
+      <div id="workspace" hidden>
+      <button id="who" aria-haspopup="dialog"></button>
       <p id="regSource"></p>
+      <div id="filters" hidden>
       <div class="row">
         <label><span data-t="date"></span> <input type="date" id="day"></label>
         <label><span data-t="village"></span> <select id="village"></select></label>
@@ -138,10 +180,12 @@
       </div>
       <div id="tiles"></div>
       <label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type="search" id="search" data-t-ph="search" autocomplete="off"></label>
+      </div>
       <div class="tools">
       <details class="data"><summary data-t="data"></summary>
       <p class="meta" data-t="demo"></p>
       <div class="actions">
+        <button type="button" class="btn" id="reopen" data-t="reopen" hidden></button>
         <button type="button" class="btn" id="regLoad" data-t="reg_load"></button>
         <button type="button" class="btn ghost" id="regReset" data-t="reg_reset" hidden></button>
         <input type="file" id="regFile" accept=".csv,text/csv,text/plain" hidden>
@@ -157,28 +201,9 @@
           <button type="button" class="btn ghost" id="qSent" data-t="q_sent"></button>
         </div>
         <p class="meta" data-t="q_hint"></p>
-        <div id="syncBox" class="sync" hidden>
-          <h4 data-t="sync_title"></h4>
-          <p class="meta" data-t="sync_hint"></p>
-          <form id="syncForm" autocomplete="on">
-            <label class="field"><span data-t="sync_email"></span><input id="syEmail" type="email" autocomplete="username" required></label>
-            <label class="field"><span data-t="sync_pass"></span><input id="syPass" type="password" autocomplete="current-password" minlength="6" required></label>
-            <div class="actions">
-              <button type="submit" class="btn" id="syIn" data-t="sync_in"></button>
-              <button type="button" class="btn ghost" id="syUp" data-t="sync_up"></button>
-            </div>
-          </form>
-          <div id="syncUser" hidden>
-            <p class="meta" id="syncAs"></p>
-            <div class="actions">
-              <button type="button" class="btn" id="syNow" data-t="sync_now"></button>
-              <button type="button" class="btn ghost" id="syOut" data-t="sync_out"></button>
-            </div>
-          </div>
-          <p class="meta" id="syncMsg" role="status"></p>
-        </div>
       </details>
       </div>
+      <div id="visitResults" hidden>
       <div class="segments" id="completion">
         <button data-mode="all" data-t="all" aria-pressed="true"></button>
         <button data-mode="pending" data-t="pending" aria-pressed="false"></button>
@@ -188,6 +213,7 @@
       <button class="reset" id="visitReset" data-t="reset" hidden></button>
       <p id="empty" data-t="empty" hidden></p>
       <div id="visitList"></div>
+      </div></div>
     </section>
 
     <section id="book" role="tabpanel" hidden>

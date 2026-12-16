@@ -49,7 +49,7 @@ It assists the health worker. It never replaces a doctor. All data is the organi
 5. **Five app languages:** English, हिन्दी, తెలుగు, Hinglish, Tenglish. Questions can be typed in Hindi, Hinglish or English.
 6. **Searchable protocol book** of all 107 sections, offline.
 7. **Your own register:** import a CSV (validated strictly, never uploaded).
-8. **Records to send later:** ticked visits and danger alerts queue on the phone and go out through the share sheet, or through the optional cloud sync.
+8. **Account and progress.** Sign in to open Visits. Mark visits offline and sync completion or undo events when connected. Sharing queued alerts is a separate manual action.
 9. **Test new questions and protocols:** load a question CSV or an updated protocol book and review the outcomes on the phone.
 
 <details>
@@ -80,9 +80,9 @@ Design, scoring strategy and build steps: [`FULL_CODE/docs/PLAN.md`](FULL_CODE/d
 | Permission | Why |
 |---|---|
 | Microphone | Optional on-device voice input (no network fallback) |
-| Internet | **Only** for the optional Supabase sign-in and *Sync now*. Questions, danger rules, refusals and the visit list never use it |
+| Internet | Supabase sign-in, recovery and visit progress sync in configured builds. Questions, book searches and visit calculations run locally |
 
-The sync is off in the downloadable APK. Records leave the phone only when the worker shares them or, if you build with your own Supabase project, signs in and taps *Sync now*.
+Guest mode opens immediately. Visits requires a configured account. The Android bundle contains the protocol book and register column names only. No household rows are preloaded.
 
 ## Results (measured)
 | Measure | Value |
@@ -91,12 +91,12 @@ The sync is off in the downloadable APK. Records leave the phone only when the w
 | Components on dev | escalation recall 1.000 · false escalation 0.000 · refusal 1.000 · citation 0.971 · key facts 0.824 · visit list 1.000 |
 | Answers on new wording | A fresh set of 195 unseen questions (written by an independent agent, scored before any change) gave refusal 0.92, citation 0.65, key facts 0.70. The 211-question set we tuned on gives 1.00. See [evaluation notes](FULL_CODE/docs/eval_results.md). |
 | Footprint | 0 MB model. Laptop median 10.6 ms, p95 16.2 ms, peak RAM 85.9 MB (i3-1005G1). APK about 4.9 MB, microphone and internet permissions. Device measurements are in [footprint.md](FULL_CODE/docs/footprint.md); the latest build has not been measured on a phone yet. |
-| Offline | Works in airplane mode from first launch. The INTERNET permission is used only by the optional Supabase sign-in and *Sync now* (off unless you add `sync.config.json`) |
+| Offline | Ask and Book work from first launch. After signing in, you can reopen your own saved register offline. |
 
 ## Using the app
 - **Language:** tap the globe at the top right. Menus, buttons, danger-card headers and instructions change language. **Protocol answers stay in English**: the protocol text is the only allowed source, and translating clinical sentences ourselves could change a number. You can type questions in Hindi, Hinglish or English (Telugu and Tenglish questions are only partly understood).
-- **Your own register:** Visits tab → *Load my register (CSV)*. The file needs `member_id` and `dob` columns and the same columns as the organisers' register. It is read on the phone and never uploaded; *Back to the sample register* undoes it. With your own register the date defaults to today.
-- **Records to send later:** ticking a visit and every danger alert are saved on the phone. *Send / share records* opens Android's share sheet with the records as CSV text; send them to your ANM when you have signal, then tap *Mark as sent*. Nothing is sent automatically. By default this is a queue plus hand-off. If you set up the optional [cloud sync](#optional-cloud-sync-supabase) you can also sign in and tap *Sync now*. There is no government-system integration (the brief rules it out).
+- **Your own register.** Sign in under Visits and choose *Load my register (CSV)*. Include unique member_id and dob fields. Use only synthetic files. Open a saved register explicitly after restarting. Removing a CSV leaves progress records intact.
+- **Records to send later.** Signed-in alerts can include typed questions. Review the local queue before sharing a CSV. Automatic sync excludes question text, names, villages and raw register files. Manual delivery confirmation only clears the shared queue.
 
 ## Safety and responsibility
 - Escalation never depends on a model; rules use the protocol's exact cut-offs, and "if not sure, treat as present" (ESC-1.2) for the broad signs.
@@ -107,7 +107,7 @@ The sync is off in the downloadable APK. Records leave the phone only when the w
 - Tested on an Android emulator, not yet on a real low-end phone. The release APK is signed with the Android debug key (sideload build).
 - New phrasing can cause missed or unnecessary referrals. On independent batches 6, 7 and 8, recall before tuning was 56%, 83% and 90%. In a separate final validation set, the app missed 11/100 danger cases and escalated 6/100 routine cases. Telugu support remains partial. Use synthetic examples only.
 - Common English and Roman Hindi readings are supported. Unusual number words and mixed units may still fail.
-- Voice input (stretch goal) is built as **on-device dictation only** (Android 12+ with an offline recognizer installed; no network fallback; the transcript is never submitted automatically) and has not been tested on hardware. The send-later queue hands records to WhatsApp/SMS/email by the user's own tap. The optional Supabase sync is manual and has been tested against a mock server and the sign-in error path of a real project, not yet with a confirmed account on a phone.
+- Voice input (stretch goal) is built as **on-device dictation only** (Android 12+ with an offline recognizer installed; no network fallback; the transcript is never submitted automatically) and has not been tested on hardware. The send-later queue hands records to WhatsApp/SMS/email by the user's own tap. Supabase visit sync runs when signed in and has been tested against a mock server and the sign-in error path of a real project, not yet with a confirmed account on a phone.
 - Translations of the app's own wording (Hindi, Telugu, Hinglish, Tenglish) were written by an AI and should be checked by a native speaker, especially the red danger-card lines.
 
 ## AI tools used
@@ -181,13 +181,21 @@ npm run zip -- <teamID>
 ```
 This writes `<teamID>_H5.zip` from the committed state, with only `README.md`, `submission/`, `FULL_CODE/`, `.gitignore` and `LICENSE` at the top level (the `.github/` folder is excluded on purpose).
 
-## Optional cloud sync (Supabase sign-in)
+## Accounts and automatic sync
 
-Off by default. To turn it on with your own free Supabase project:
+To configure an Android or browser build for a Supabase project, follow these steps.
 
 1. Create a project at supabase.com, then run [`FULL_CODE/docs/supabase_setup.sql`](FULL_CODE/docs/supabase_setup.sql) in its SQL editor (one table, row-level security: each user sees only their own rows).
 2. Copy `FULL_CODE/sync.config.example.json` to `FULL_CODE/sync.config.json` and fill in the project URL and the public (anon / publishable) key. The file is git-ignored. Never put the service-role key anywhere in the app.
-3. `npm run build:app` (and rebuild the APK). Queue tab shows *Cloud sync*: create an account or sign in, then *Sync now* uploads the queued records (idempotent, retry-safe) and removes them from the phone's queue. Without a connection or a login, records simply stay queued.
+3. In Supabase Authentication → URL Configuration, allow the exact Android callback `org.zenith.hc05://auth/callback` for password recovery and Google. For web builds also add the full deployed page URL including its path. Open recovery links on the initiating device. Set the Site URL to a valid email confirmation landing page.
+4. For Google, create a Web OAuth client in Google Cloud. Add the callback shown by the Supabase Google provider as an authorized redirect URI. Enter the client ID and secret only in the Supabase dashboard and enable Google. Use the external browser on Android. See [Google setup](https://supabase.com/docs/guides/auth/social-login/auth-google).
+5. Run `npm run build:app`, copy the assets with `npx cap copy android` and rebuild. Without configuration, guest features remain available. Confirm the email address when prompted before signing in.
+
+**How progress works.** Each profile uses the Supabase project and authenticated user ID. The app starts empty and opens a CSV only on request. The same parsed file produces a stable account-specific register ID. Use the same file on another device to recover visit progress. Earlier unscoped local records remain separate and never upload automatically. Reimport the CSV to start using a profile.
+
+Signed-in changes queue locally and sync after a brief delay, on reconnect, on resume, and every two minutes while the app is active. A closed app waits for the next launch. Use the account menu to pause automatic sync, check the last sync, sync manually or sign out. Visit events contain member ID, task, due date, completion or undo, timestamp, event ID and register ID. The latest device timestamp wins for a visit. Keep device clocks accurate.
+
+**Storage limits.** This synthetic demo stores sessions and per-user data in WebView or browser local storage. Sign out before handing over a phone. Sign-out clears the active session locally, and attempts remote logout when online. Saved files and unsent progress remain on that device for the same account. Storage is not an encrypted clinical vault. Do not enter patient information.
 
 ## Project and community
 

@@ -43,6 +43,13 @@ Update this at the end of every session (see `AGENTS.md`). Newest handoff at the
 
 ## Handoff log
 
+### 2026-12-16 · Profile access and automatic visit sync · 1.8.0
+
+Ask and Book remain open to guests. Visits requires a Supabase identity and explicit CSV selection. The APK includes column names only. Account-scoped device storage, sync on reconnect and resume, periodic foreground sync, progress restoration, undo, PKCE browser return, recovery and sign-out are implemented. No automatic question upload. Mobile build verified against previous signing identity. No household data or project credentials added to Git.
+
+npm test passed 44/44 (previously 41). npm run report retained 1.000 estimated primary. npm run score:blind retained 1.000 refusal, citation and key fact metrics on 211 cases. Edge tests with simulated authentication and storage verified two-account isolation, recovery, Google callback, offline, reconnect, undo and manual sync. Production settings show email enabled with confirmation, Google disabled. Configure Google credentials and callback allowlist. Live account, email recovery, cross-device RLS and physical Android remain unverified.
+
+
 ### 2026-12-16 · Mobile UI and input · 1.7.1
 
 Reported issues included typing, dictation, blue tap feedback, system bar visibility, bottom overlap and Visits alignment. Updated the Android activity, offline voice plugin, manifest, Capacitor configuration and web UI. Kept the worker filter, export and queue available alongside daily visits.
