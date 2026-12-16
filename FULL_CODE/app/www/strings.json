@@ -128,7 +128,11 @@
     "clearBatch": "Clear results",
     "processing": "Reading files…",
     "batchInvalid": "Check CSV headers, unique IDs and nonempty questions (up to 2,000 characters each). Previous results retained.",
-    "bookInvalid": "Incompatible book. Check all 107 headings and unchanged ESC, SCP and VIS rules. Previous book retained."
+    "bookInvalid": "Incompatible book. Check all 107 headings and unchanged ESC, SCP and VIS rules. Previous book retained.",
+    "micUnavailable": "Offline voice needs Android 12+ and an on-device speech service. You can type your question.",
+    "micDenied": "Allow microphone access in Settings → Apps → ASHA Saathi → Permissions.",
+    "micLanguage": "Install the offline speech pack for this language or change the app language.",
+    "micSilent": "No speech detected. Tap the mic and try again."
   },
   "hi": {
     "app_sub": "प्रोटोकॉल साथी · बिना इंटरनेट चलता है",
@@ -259,7 +263,11 @@
     "clearBatch": "परिणाम हटाएँ",
     "processing": "फ़ाइल पढ़ रहे हैं…",
     "batchInvalid": "CSV, अनूठे ID और प्रश्न जाँचें। पुराने परिणाम सुरक्षित हैं।",
-    "bookInvalid": "107 शीर्षक और ESC, SCP, VIS नियम जाँचें। किताब नहीं बदली।"
+    "bookInvalid": "107 शीर्षक और ESC, SCP, VIS नियम जाँचें। किताब नहीं बदली।",
+    "micUnavailable": "ऑफ़लाइन आवाज़ के लिए Android 12+ और फ़ोन में वाक् पहचान चाहिए। आप टाइप भी कर सकते हैं।",
+    "micDenied": "सेटिंग्स में ASHA Saathi को माइक्रोफ़ोन की अनुमति दें।",
+    "micLanguage": "इस भाषा का ऑफ़लाइन वाक् पैक लगाएँ या भाषा बदलें।",
+    "micSilent": "आवाज़ नहीं मिली। माइक दबाकर फिर बोलें।"
   },
   "te": {
     "app_sub": "ప్రోటోకాల్ సహాయకుడు · ఇంటర్నెట్ లేకుండా పనిచేస్తుంది",
@@ -390,7 +398,11 @@
     "clearBatch": "ఫలితాలు తొలగించండి",
     "processing": "ఫైళ్లు చదువుతోంది…",
     "batchInvalid": "CSV, ప్రత్యేక IDలు, ప్రశ్నలు చూడండి. పాత ఫలితాలు అలాగే ఉన్నాయి.",
-    "bookInvalid": "107 శీర్షికలు, ESC, SCP, VIS నియమాలు తనిఖీ చేయండి. పుస్తకం మారలేదు."
+    "bookInvalid": "107 శీర్షికలు, ESC, SCP, VIS నియమాలు తనిఖీ చేయండి. పుస్తకం మారలేదు.",
+    "micUnavailable": "ఆఫ్‌లైన్ వాయిస్‌కు Android 12+ మరియు ఫోన్‌లో మాటల గుర్తింపు అవసరం. టైప్ చేయవచ్చు.",
+    "micDenied": "సెట్టింగ్‌లలో ASHA Saathiకి మైక్ అనుమతి ఇవ్వండి.",
+    "micLanguage": "ఆఫ్‌లైన్ వాయిస్ ప్యాక్ ఇన్‌స్టాల్ చేయండి లేదా భాష మార్చండి.",
+    "micSilent": "మాట వినబడలేదు. మైక్ నొక్కి మళ్లీ మాట్లాడండి."
   },
   "hinglish": {
     "app_sub": "protocol companion · bina internet chalta hai",
@@ -521,7 +533,11 @@
     "clearBatch": "Results hataayein",
     "processing": "Files padh rahe hain…",
     "batchInvalid": "CSV, unique IDs aur sawaal check karein. Pichhle results surakshit hain.",
-    "bookInvalid": "107 headings aur ESC, SCP, VIS rules check karein. Book nahi badli."
+    "bookInvalid": "107 headings aur ESC, SCP, VIS rules check karein. Book nahi badli.",
+    "micUnavailable": "Offline voice ke liye Android 12+ aur phone par speech service chahiye. Type bhi kar sakte hain.",
+    "micDenied": "Settings mein ASHA Saathi ko mic permission dein.",
+    "micLanguage": "Offline speech pack install karein ya bhasha badlein.",
+    "micSilent": "Aawaaz nahi mili. Mic dabakar phir bolein."
   },
   "tenglish": {
     "app_sub": "protocol sahayakudu · internet lekunda panichestundi",
@@ -652,6 +668,10 @@
     "clearBatch": "Results theeseyandi",
     "processing": "Files chaduvutondi…",
     "batchInvalid": "CSV, unique IDs, prashnalu check cheyandi. Paatha results alage unnaayi.",
-    "bookInvalid": "107 headings, ESC, SCP, VIS rules check cheyandi. Book maaraledu."
+    "bookInvalid": "107 headings, ESC, SCP, VIS rules check cheyandi. Book maaraledu.",
+    "micUnavailable": "Offline voice ki Android 12+ mariyu phone lo speech service kaavali. Type cheyavachu.",
+    "micDenied": "Settings lo ASHA Saathi ki mic permission ivvandi.",
+    "micLanguage": "Offline speech pack install cheyandi leda bhaasha maarchandi.",
+    "micSilent": "Maata vinapadaledu. Mic nokki malli maatlaadandi."
   }
 }

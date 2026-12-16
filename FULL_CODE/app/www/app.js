@@ -84,34 +84,62 @@ function saveQueue(q) {
 
 // Native offline recognition only. A worker must review and explicitly submit the draft.
 const voice = globalThis.Capacitor?.Plugins?.OfflineVoice;
-let listening = false;
-if (voice) voice.available().then(r => { $('voice').hidden = !r.available; }).catch(() => {});
+let listening = false, attempt = 0;
+function micState(active) {
+  listening = active;
+  $('voice').setAttribute('aria-pressed',String(active));
+  $('voiceLabel').textContent = t(active ? 'listening' : 'speak');
+}
 function stopListening() {
+  attempt++;
   if (!listening) return;
-  listening = false;
+  micState(false);
   voice.cancel().catch(() => {});
-  $('voiceLabel').textContent = t('speak');
 }
 $('voice').addEventListener('click', async () => {
   if (listening) { stopListening(); return; }
-  listening = true;
+  $('q').blur();
+  const id = ++attempt;
   $('voiceStatus').textContent = '';
-  $('voiceLabel').textContent = t('listening');
   const language = { en: 'en-IN', hi: 'hi-IN', te: 'te-IN', hinglish: 'hi-IN', tenglish: 'te-IN' }[lang];
   try {
-    const result = await voice.listen({ language });
-    if (listening && result.text) {
-      $('q').value = [$('q').value.trim(), result.text].filter(Boolean).join(' ');
-      last = null;
-      renderResult();
-      $('voiceStatus').textContent = t('review');
+    if (!voice || !(await voice.available()).available) {
+      if (id === attempt) $('voiceStatus').textContent = t('micUnavailable');
+      return;
     }
-  } catch {
-    if (listening) $('voiceStatus').textContent = t('voiceError');
+    if (id !== attempt) return;
+    micState(true);
+    const result = await voice.listen({ language });
+    if (id !== attempt) return;
+    if (!result.text?.trim()) throw Error('silent');
+    $('q').value = [$('q').value.trim(), result.text.trim()].filter(Boolean).join(' ');
+    last = null;
+    renderResult();
+    $('voiceStatus').textContent = t('review');
+  } catch (err) {
+    const key = {permission:'micDenied', language:'micLanguage', silent:'micSilent', unavailable:'micUnavailable'}[err.message];
+    if (id === attempt) $('voiceStatus').textContent = t(key || 'voiceError');
   } finally {
-    listening = false;
-    $('voiceLabel').textContent = t('speak');
+    if (id === attempt) micState(false);
   }
+});
+document.addEventListener('click', e => {
+  if (e.isTrusted && e.target.matches('textarea,input:is([type=search],[type=email],[type=password])')) {
+    e.target.focus();
+    voice?.keyboard?.().catch(() => {});
+  }
+});
+$('q').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+    e.preventDefault();
+    if (!e.repeat && $('q').value.trim()) $('askForm').requestSubmit();
+  }
+});
+// A permission prompt may pause the WebView. Native lifecycle handles capture.
+$('q').addEventListener('focus', () => {
+  setTimeout(() => {
+    if (document.activeElement === $('q')) $('askForm').scrollIntoView({block:'nearest'});
+  }, 280);
 });
 
 // ---- Tabs
@@ -143,13 +171,15 @@ tabs.forEach((b, i) => {
     if (b.dataset.tab === 'about') renderAbout();
     if (b.dataset.tab === 'visits' && !cachedList) renderVisits();
     pageTitle();
-    window.scrollTo(0, 0);
+    document.querySelector('main').scrollTop = 0;
   });
 });
 
 // ---- Ask
 let last = null;
 $('q').addEventListener('input', () => {
+  stopListening();
+  $('voiceStatus').textContent = '';
   if (last) { last = null; renderResult(); }
 });
 document.querySelectorAll('.examples button').forEach(button => button.addEventListener('click', () => {
@@ -189,7 +219,7 @@ $('askForm').addEventListener('submit', e => {
   renderResult();
   $('q').blur();
   $('result').focus({ preventScroll: true });
-  $('result').scrollIntoView({ block: 'nearest' });
+  requestAnimationFrame(() => $('result').scrollIntoView({ block: 'start' }));
   if (last.escalate) saveQueue([...queue(), { time: new Date().toISOString(), source:sourceName(), kind: 'danger_alert', member_id: '', item: last.rule_ids[0], village: '', detail: `${q} | ${last.cited.join(' ')}` }]);
 });
 
@@ -523,7 +553,7 @@ function renderAbout() {
   const mid = Math.floor(sorted.length / 2);
   const med = sorted.length ? ((sorted[mid] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2).toFixed(1) : '-';
   const facts = [
-    ['version', '1.7.0'],
+    ['version', '1.7.1'],
     ['ab_net', t('ab_net_v')], ['ab_model', t('ab_model_v')],
     ['ab_docs', topics.length], ['ab_sections', data.sections.length], ['ab_rules', data.escalation.length], ['ab_refusal', data.refusal.length],
     ['ab_register', register().length], ['ab_start', `${startupMs.toFixed(1)} ms`],

@@ -3,6 +3,8 @@ package org.zenith.hc05;
 import android.Manifest;
 import android.content.Intent;
 import android.os.Build;
+import android.view.inputmethod.InputMethodManager;
+import android.webkit.WebView;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -23,11 +25,28 @@ public class OfflineVoice extends Plugin {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private SpeechRecognizer recognizer;
     private PluginCall pending;
+    private volatile PluginCall requesting;
     private final Runnable timeout = () -> finish(null);
 
+    // Called only on a direct tap in an editable field.
+    @PluginMethod
+    public void keyboard(PluginCall call) {
+        ui.post(() -> {
+            WebView web = getBridge().getWebView();
+            if (web.isAttachedToWindow() && web.hasWindowFocus()) {
+                web.requestFocus();
+                InputMethodManager ime = getContext().getSystemService(InputMethodManager.class);
+                if (ime != null) ime.showSoftInput(web, InputMethodManager.SHOW_IMPLICIT);
+            }
+            call.resolve();
+        });
+    }
+
     private boolean supported() {
-        return Build.VERSION.SDK_INT >= 31 &&
-            SpeechRecognizer.isOnDeviceRecognitionAvailable(getContext());
+        try {
+            return Build.VERSION.SDK_INT >= 31 &&
+                SpeechRecognizer.isOnDeviceRecognitionAvailable(getContext());
+        } catch (RuntimeException e) { return false; }
     }
 
     @PluginMethod
@@ -41,12 +60,15 @@ public class OfflineVoice extends Plugin {
     public void listen(PluginCall call) {
         if (!supported()) { call.reject("unavailable"); return; }
         if (getPermissionState("mic") != PermissionState.GRANTED) {
+            requesting = call;
             requestPermissionForAlias("mic", call, "afterPermission");
-        } else afterPermission(call);
+        } else ui.post(() -> start(call));
     }
 
     @PermissionCallback
     private void afterPermission(PluginCall call) {
+        if (requesting != call) { call.reject("cancelled"); return; }
+        requesting = null;
         if (getPermissionState("mic") != PermissionState.GRANTED) {
             call.reject("permission"); return;
         }
@@ -69,7 +91,18 @@ public class OfflineVoice extends Plugin {
                 public void onEndOfSpeech() {}
                 public void onPartialResults(Bundle partial) {}
                 public void onEvent(int type, Bundle data) {}
-                public void onError(int code) { if (pending == call) finish(null); }
+                public void onError(int code) {
+                    if (pending != call) return;
+                    String reason = switch (code) {
+                        case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "permission";
+                        case SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED,
+                             SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE -> "language";
+                        case SpeechRecognizer.ERROR_NO_MATCH,
+                             SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "silent";
+                        default -> "recognizer";
+                    };
+                    finish(null, reason);
+                }
                 public void onResults(Bundle data) {
                     if (pending != call) return;
                     ArrayList<String> words = data.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
@@ -82,10 +115,12 @@ public class OfflineVoice extends Plugin {
             intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
             ui.postDelayed(timeout, 20000);
             recognizer.startListening(intent);
-        } catch (RuntimeException e) { finish(null); }
+        } catch (RuntimeException e) { finish(null, "recognizer"); }
     }
 
-    private void finish(String text) {
+    private void finish(String text) { finish(text, "silent"); }
+
+    private void finish(String text, String reason) {
         PluginCall call = pending;
         pending = null;
         ui.removeCallbacks(timeout);
@@ -95,7 +130,7 @@ public class OfflineVoice extends Plugin {
             current.destroy();
         }
         if (call == null) return;
-        if (text == null || text.trim().isEmpty()) { call.reject("no transcript"); return; }
+        if (text == null || text.trim().isEmpty()) { call.reject(reason); return; }
         JSObject result = new JSObject();
         result.put("text", text);
         call.resolve(result);
@@ -103,6 +138,7 @@ public class OfflineVoice extends Plugin {
 
     @PluginMethod
     public void cancel(PluginCall call) {
+        requesting = null;
         ui.post(() -> { finish(null); call.resolve(); });
     }
 

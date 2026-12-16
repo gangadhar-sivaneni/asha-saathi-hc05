@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <!-- Offline guarantee: the page may load and fetch only its own bundled files. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; img-src 'self' data:; style-src 'self'; script-src 'self'">
   <title>ASHA Saathi</title>
@@ -79,9 +79,9 @@
     <section id="ask" role="tabpanel">
       <form id="askForm">
         <label class="sr" for="q" data-t="q_label"></label>
-        <textarea id="q" required rows="3" data-t-ph="q_placeholder"></textarea>
+        <textarea id="q" required inputmode="text" enterkeyhint="send" autocomplete="off" rows="3" data-t-ph="q_placeholder"></textarea>
         <div class="compose">
-        <button id="voice" type="button" hidden>
+        <button id="voice" type="button" aria-pressed="false">
           <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
           <span id="voiceLabel" data-t="speak"></span>
         </button>
@@ -134,8 +134,8 @@
       <div class="row">
         <label><span data-t="date"></span> <input type="date" id="day"></label>
         <label><span data-t="village"></span> <select id="village"></select></label>
+        <label id="workerRow"><span data-t="worker"></span><select id="worker"></select></label>
       </div>
-      <label id="workerRow"><span data-t="worker"></span><select id="worker"></select></label>
       <div id="tiles"></div>
       <label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type="search" id="search" data-t-ph="search" autocomplete="off"></label>
       <div class="tools">

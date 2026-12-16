@@ -43,6 +43,13 @@ Update this at the end of every session (see `AGENTS.md`). Newest handoff at the
 
 ## Handoff log
 
+### 2026-12-16 · Mobile UI and input · 1.7.1
+
+Reported issues included typing, dictation, blue tap feedback, system bar visibility, bottom overlap and Visits alignment. Updated the Android activity, offline voice plugin, manifest, Capacitor configuration and web UI. Kept the worker filter, export and queue available alongside daily visits.
+
+Before and after, npm test passed all 41 tests. npm run report gave an estimated 1.000 and 39/39 matched visits. npm run score:blind retained 1.000 refusal, citation and fact scores across 211 cases. Edge tested five languages at widths 320, 360, 390, 430 and 768, keyboard-height layout, editing, IME composition, mocked dictation and cancellation, tap highlighting and last-row clearance. On-device checks remain open for microphone, permission prompts, keyboard, cutouts and gesture or three-button navigation. No device was connected.
+
+
 ### 2026-12-16 · audit, refusal fix, sync (Claude)
 Audited the repo after the Codex phases. Findings: two unrelated git histories (GitHub 9 commits, trimmed "public subset" without `docs/`; local 5 commits plus 63 uncommitted files); scores on tuned sets (1.000) overstate performance (unseen set 0.923 / 0.650 / 0.696); docs and deck stale. Fixes: `rules/refusal.json` (split the "any medicine?" trigger so "koi dawai nahi leta" no longer refuses, anaemia/Hb tablets are in scope, Hindi-script and Marathi request words, lab/ECG report terms, a few unrelated topics, leave requests), `core/pipeline.js` (Hindi-script spellings of protocol terms, Hindi ordinals, vaccine-session "dose" is not a medicine dose). Effect on the 200 test answers: 3 changed (BP 142/88 now answered NCD-1.2 instead of refused; Hindi calcium question now cites ANC-2.3 instead of ESC-2.2); no escalation changed; visit list unchanged. Tests 34/34, dev 1.0000. Docs, README, deck (v4) and repos synchronised. **Next:** items under Open questions.
 

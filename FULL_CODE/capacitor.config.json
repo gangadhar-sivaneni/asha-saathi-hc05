@@ -1,5 +1,12 @@
 {
   "appId": "org.zenith.hc05",
   "appName": "ASHA Saathi",
-  "webDir": "app/www"
+  "webDir": "app/www",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "style": "LIGHT",
+      "hidden": false
+    }
+  }
 }

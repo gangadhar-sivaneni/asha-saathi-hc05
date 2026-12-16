@@ -38,6 +38,8 @@ It assists the health worker. It never replaces a doctor. All data is the organi
 
 **Requirements:** Android 8 or newer. Offline voice input needs Android 12+ with an on-device speech recognizer. Check the file's SHA-256 on the [release page](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest).
 
+**Mobile input in 1.7.1.** Tap the question box to type. Press Enter or tap Check protocol to submit. Shift+Enter adds a line. For offline dictation, tap Speak offline, grant microphone access and review the transcript before submitting. If your phone lacks an offline recognizer or a language pack, the app explains how to continue. The web version supports typed input. The Visits screen keeps the navigation bar separate from the scrolling list.
+
 ## What it does
 
 1. **Danger signs first:** 64 fixed rules, built from the protocol's danger-sign document, run before anything else. Pure code, no model. Red card with the protocol section and **Call 108 / Call 102** buttons.
@@ -88,7 +90,7 @@ The sync is off in the downloadable APK. Records leave the phone only when the w
 | Official `evaluate.py`, dev set | **1.0000**, escalation gate **PASS** (organisers' baseline: 0.3068). Dev has 40 questions and was used for tuning, so treat it as a regression check, not a forecast. |
 | Components on dev | escalation recall 1.000 · false escalation 0.000 · refusal 1.000 · citation 0.971 · key facts 0.824 · visit list 1.000 |
 | Answers on new wording | A fresh set of 195 unseen questions (written by an independent agent, scored before any change) gave refusal 0.92, citation 0.65, key facts 0.70. The 211-question set we tuned on gives 1.00. See [evaluation notes](FULL_CODE/docs/eval_results.md). |
-| Footprint | 0 MB model. Laptop median 10.6 ms, p95 16.2 ms, peak RAM 85.9 MB (i3-1005G1). APK about 4.9 MB, microphone permission only. Device measurements are in [footprint.md](FULL_CODE/docs/footprint.md); the latest build has not been measured on a phone yet. |
+| Footprint | 0 MB model. Laptop median 10.6 ms, p95 16.2 ms, peak RAM 85.9 MB (i3-1005G1). APK about 4.9 MB, microphone and internet permissions. Device measurements are in [footprint.md](FULL_CODE/docs/footprint.md); the latest build has not been measured on a phone yet. |
 | Offline | Works in airplane mode from first launch. The INTERNET permission is used only by the optional Supabase sign-in and *Sync now* (off unless you add `sync.config.json`) |
 
 ## Using the app
