@@ -92,10 +92,12 @@ test('protocol book parses into 107 leaf sections', { skip: !hasPack && 'no pack
   assert.equal(ctx.sections.length, 107);
 });
 
-test('app has no outside URLs (offline guarantee)', () => {
+// The one allowed outside host: the optional Supabase sync (see core/sync.js, which accepts only *.supabase.co).
+const SYNC_HOST = /https:\/\/\*\.supabase\.co/g;
+test('app has no outside URLs except the optional *.supabase.co sync host', () => {
   const dirs = [join(CODE, 'app', 'www'), join(CODE, 'core')];
   const found = dirs.flatMap(d => readdirSync(d).filter(f => /\.(html|js|css)$/.test(f))
-    .filter(f => /https?:\/\//.test(readFileSync(join(d, f), 'utf8'))).map(f => join(d, f)));
+    .filter(f => /https?:\/\//.test(readFileSync(join(d, f), 'utf8').replace(SYNC_HOST, ''))).map(f => join(d, f)));
   assert.deepEqual(found, []);
 });
 

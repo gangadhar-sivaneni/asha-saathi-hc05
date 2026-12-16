@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Offline guarantee: the page may load and fetch only its own bundled files. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; img-src 'self' data:; style-src 'self'; script-src 'self'">
   <title>ASHA Saathi</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -157,6 +157,26 @@
           <button type="button" class="btn ghost" id="qSent" data-t="q_sent"></button>
         </div>
         <p class="meta" data-t="q_hint"></p>
+        <div id="syncBox" class="sync" hidden>
+          <h4 data-t="sync_title"></h4>
+          <p class="meta" data-t="sync_hint"></p>
+          <form id="syncForm" autocomplete="on">
+            <label class="field"><span data-t="sync_email"></span><input id="syEmail" type="email" autocomplete="username" required></label>
+            <label class="field"><span data-t="sync_pass"></span><input id="syPass" type="password" autocomplete="current-password" minlength="6" required></label>
+            <div class="actions">
+              <button type="submit" class="btn" id="syIn" data-t="sync_in"></button>
+              <button type="button" class="btn ghost" id="syUp" data-t="sync_up"></button>
+            </div>
+          </form>
+          <div id="syncUser" hidden>
+            <p class="meta" id="syncAs"></p>
+            <div class="actions">
+              <button type="button" class="btn" id="syNow" data-t="sync_now"></button>
+              <button type="button" class="btn ghost" id="syOut" data-t="sync_out"></button>
+            </div>
+          </div>
+          <p class="meta" id="syncMsg" role="status"></p>
+        </div>
       </details>
       </div>
       <div class="segments" id="completion">

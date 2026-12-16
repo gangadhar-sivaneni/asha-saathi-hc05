@@ -2,6 +2,7 @@ import { checkedEdition, questionRows } from './core/imports.js';
 import { makeAssistant } from './core/pipeline.js';
 import { visitList, parseDate } from './core/visits.js';
 import { parseRegister, exportCSV, remainingRecords } from './core/csv.js';
+import { syncEnabled, signIn, signUp, upload } from './core/sync.js';
 
 const $ = id => document.getElementById(id);
 // h('div', {class: 'x'}, 'text', child) -> element. textContent only: protocol text is never parsed as HTML.
@@ -36,6 +37,8 @@ const data = await fetch('bundle.json').then(r => r.json()).catch(error => {
   document.querySelector('nav').hidden = true;
   throw error;
 });
+// Optional cloud sync: only active when the build ships a valid sync-config.json (see docs/supabase_setup.sql).
+const syncCfg = await fetch('sync-config.json').then(r => r.ok ? r.json() : null).catch(() => null);
 const t0 = performance.now();
 let ask = makeAssistant(data);
 const startupMs = performance.now() - t0;
@@ -66,9 +69,15 @@ function defaultDay() {
 }
 
 // ---- Records waiting to be sent: ticked visits and danger alerts. Nothing leaves the phone by itself.
-const queue = () => store.get('queue', []);
+// Every record gets a stable id, so an optional cloud sync can be retried without duplicates.
+const withIds = q => q.every(r => r.id) ? q : q.map(r => r.id ? r : { ...r, id: crypto.randomUUID() });
+const queue = () => {
+  const q = store.get('queue', []), full = withIds(q);
+  if (full !== q) store.set('queue', full);
+  return full;
+};
 function saveQueue(q) {
-  const ok = store.set('queue', q);
+  const ok = store.set('queue', withIds(q));
   renderQueue();
   return ok;
 }
@@ -403,6 +412,7 @@ function renderQueue() {
   $('qSent').disabled = sharing;
   $('qSent').textContent = t('sentCount',{n:count});
   $('review').hidden = !n;
+  if (syncEnabled(syncCfg)) $('syNow').disabled = syncing || !n;
   if (!n) $('onlineQueue').hidden = true;
   $('pendingRows').replaceChildren(...current.map(row =>
     h('p',{},h('strong',{},[row.source,row.member_id,row.item].filter(Boolean).join(' · ')),
@@ -461,6 +471,50 @@ $('qSent').onclick = () => {
   if (!sharing && n && window.confirm(t('confirm',{n})) && saveQueue(remaining)) {
     shared = [];
     renderQueue();
+  }
+};
+// ---- Optional cloud sync (Supabase). Manual: nothing is sent until the worker signs in and taps Sync now.
+const net = (url, init) => fetch(url, init);
+let session = store.get('syncSession', null), syncing = false, syncMsg = null;
+function setSyncMsg(key, vars) { syncMsg = key ? { key, vars } : null; renderSync(); }
+function renderSync() {
+  const on = syncEnabled(syncCfg);
+  $('syncBox').hidden = !on;
+  if (!on) return;
+  $('syncForm').hidden = !!session;
+  $('syncUser').hidden = !session;
+  if (session) $('syncAs').textContent = t('sync_as', { email: session.email });
+  for (const id of ['syIn', 'syUp']) $(id).disabled = syncing;
+  $('syNow').disabled = syncing || !queue().length;
+  $('syncMsg').textContent = syncMsg ? t(syncMsg.key, syncMsg.vars) : '';
+}
+const syncFail = e => e.code === 'network' ? 'sync_err_net' : e.code === 'auth' ? 'sync_err_auth' : 'sync_err';
+async function authenticate(create) {
+  if (syncing || !$('syncForm').reportValidity()) return;
+  syncing = true; setSyncMsg('sync_wait');
+  try {
+    const s = await (create ? signUp : signIn)(syncCfg, net, $('syEmail').value.trim(), $('syPass').value);
+    $('syPass').value = '';
+    if (s) { session = s; store.set('syncSession', s); syncing = false; setSyncMsg(''); }
+    else { syncing = false; setSyncMsg('sync_confirm'); }
+  } catch (e) { syncing = false; setSyncMsg(syncFail(e)); }
+}
+$('syncForm').addEventListener('submit', e => { e.preventDefault(); authenticate(false); });
+$('syUp').onclick = () => authenticate(true);
+$('syOut').onclick = () => { session = null; store.set('syncSession', null); setSyncMsg(''); };
+$('syNow').onclick = async () => {
+  const batch = queue();
+  if (!batch.length || syncing || !session) return;
+  syncing = true; setSyncMsg('sync_wait');
+  try {
+    const r = await upload(syncCfg, net, session, batch);
+    session = r.session; store.set('syncSession', session);
+    saveQueue(remainingRecords(queue(), batch));
+    syncing = false; setSyncMsg('sync_ok', { n: r.count });
+  } catch (e) {
+    syncing = false;
+    if (e.code === 'auth') { session = null; store.set('syncSession', null); }
+    setSyncMsg(syncFail(e));
   }
 };
 // ---- About
@@ -581,7 +635,7 @@ function applyLang() {
   if (!$('book').hidden || $('chapters').childElementCount) renderBook();
   fillVillages();
   if (!$('visits').hidden || cachedList) renderVisits();
-  renderQueue(); renderResult(); renderAbout(); showBatch(); if (!busy) fileStatus(state);
+  renderQueue(); renderSync(); renderResult(); renderAbout(); showBatch(); if (!busy) fileStatus(state);
 }
 $('lang').addEventListener('change', () => { lang = $('lang').value;
   try { localStorage.setItem('lang', lang); } catch { notify('storage'); }

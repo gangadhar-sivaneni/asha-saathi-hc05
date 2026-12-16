@@ -10,7 +10,7 @@ Any agent (Claude, Codex, Gemini, Cursor, a teammate) can pick up this project f
 5. Run `npm test` and `npm run report` from `FULL_CODE/` so you start from measured numbers, not from memory.
 
 ## Hard rules
-1. **No network at runtime.** No outside URLs, CDNs, web fonts, analytics or cloud AI in `core/` or `app/`. A test enforces this.
+1. **No network on the core path.** Questions, danger rules, refusals and visit lists never touch the network. No outside URLs, CDNs, web fonts, analytics or cloud AI in `core/` or `app/`. The only exception is the optional, manual Supabase sign-in + *Sync now* (`core/sync.js`, host `*.supabase.co` only, inert without `sync.config.json`). A test enforces both.
 2. **Answers come only from the protocol text.** Never write clinical facts, numbers, schedules or thresholds from your own knowledge into code, rules or answers. Every number in `rules/` must be copied from a protocol document. If it is not in the pack, it does not exist for this app.
 3. **Danger rules run first and are pure code.** Nothing may remove or override an escalation. No model ever decides escalation.
 4. **Recall first, then false alarms.** Missing one danger question halves the score. But more than 20% false escalations also halves it, so match the *sign*, not the topic. Targets: dev recall 1.000, dev false-escalation ≤ 8%.

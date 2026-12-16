@@ -23,7 +23,7 @@ It assists the health worker; it never replaces a doctor. All data is the organi
 | Components on dev | escalation recall 1.000 · false escalation 0.000 · refusal 1.000 · citation 0.971 · key facts 0.824 · visit list 1.000 |
 | Answers on new wording | A fresh set of 195 unseen questions (written by an independent agent, scored before any change) gave refusal 0.92, citation 0.65, key facts 0.70. The 211-question set we tuned on gives 1.00. See [evaluation notes](FULL_CODE/docs/eval_results.md). |
 | Footprint | 0 MB model. Laptop median 10.6 ms, p95 16.2 ms, peak RAM 85.9 MB (i3-1005G1). APK about 4.9 MB, microphone permission only. Device measurements are in [footprint.md](FULL_CODE/docs/footprint.md); the latest build has not been measured on a phone yet. |
-| Offline | APK has **no INTERNET permission**; works in airplane mode from first launch |
+| Offline | Works in airplane mode from first launch. The INTERNET permission is used only by the optional Supabase sign-in and *Sync now* (off unless you add `sync.config.json`) |
 
 ## Folder layout
 ```
@@ -101,7 +101,7 @@ Design, scoring strategy and build steps: `FULL_CODE/docs/PLAN.md`. Every decisi
 ## Safety and responsibility
 - Escalation never depends on a model; rules use the protocol's exact cut-offs, and "if not sure, treat as present" (ESC-1.2) for the broad signs.
 - No diagnosis, no medicine doses beyond what the protocols state; every screen says it assists and does not replace a doctor.
-- Synthetic data only; nothing leaves the phone (no network permission at all).
+- Synthetic data only. Nothing leaves the phone unless the worker signs in to the optional cloud sync and taps *Sync now*.
 
 ## Known limits
 - Tested on an Android emulator, not yet on a real low-end phone.
@@ -115,3 +115,11 @@ OpenAI Codex contributed to the interface, language matching, packaging and inde
 
 ## Licence and data
 The [MIT licence](LICENSE) covers original code only. The organisers’ data pack is excluded. Submission outputs include protocol quotations and synthetic visit rows. Use synthetic registers only. Imported data and queued questions remain in local device storage until cleared.
+
+## Optional cloud sync (Supabase sign-in)
+
+Off by default. To turn it on with your own free Supabase project:
+
+1. Create a project at supabase.com, then run [`FULL_CODE/docs/supabase_setup.sql`](FULL_CODE/docs/supabase_setup.sql) in its SQL editor (one table, row-level security: each user sees only their own rows).
+2. Copy `FULL_CODE/sync.config.example.json` to `FULL_CODE/sync.config.json` and fill in the project URL and the public **anon** key. The file is git-ignored. Never put the service-role key anywhere in the app.
+3. `npm run build:app` (and rebuild the APK). Queue tab shows *Cloud sync*: create an account or sign in, then *Sync now* uploads the queued records (idempotent, retry-safe) and removes them from the phone's queue. Without a connection or a login, records simply stay queued.

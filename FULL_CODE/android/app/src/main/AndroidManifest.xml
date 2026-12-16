@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <queries>
         <intent><action android:name="android.speech.RecognitionService" /></intent>
@@ -41,7 +42,6 @@
         </provider>
     </application>
 
-    <!-- Microphone is optional. No INTERNET permission on purpose: the app is offline by design and Android itself
-         blocks any network use. Capacitor serves the bundled files from inside the APK (https://localhost is
-         handled in-process, not over the network). Do not add INTERNET back. -->
+    <!-- Microphone is optional. INTERNET is used only by the optional Supabase sign-in and Sync now button,
+         and only when the build ships sync-config.json. Questions, danger rules and visit lists never use the network. -->
 </manifest>

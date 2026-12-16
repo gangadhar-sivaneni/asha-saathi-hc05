@@ -268,3 +268,9 @@ th {background:var(--foam)}
 #batchList .urgent {color:#a02a22}
 #fileState:not(:empty),#edition {margin:10px 0; font-weight:600; color:var(--deep)}
 #batchFilter {margin:6px 0; width:100%}
+.sync {border-top:1px solid var(--line); margin-top:6px; padding-bottom:14px}
+.sync h4 {margin:14px 0 4px; font-size:1rem}
+.sync form {box-shadow:none; border:0; padding:0; display:block; background:none}
+.sync .field {display:block; margin:8px 0}
+.sync .field span {display:block; font-size:.85rem; color:var(--muted); margin-bottom:4px}
+.sync .field input {width:100%; min-height:48px; border:1px solid var(--line); border-radius:12px; padding:0 12px; font:inherit; background:white}

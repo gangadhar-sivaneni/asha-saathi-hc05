@@ -13,7 +13,7 @@ Update this at the end of every session (see `AGENTS.md`). Newest handoff at the
 | Danger regression cases | 1,883 questions (1,075 danger) in `tests/cases.json`; all strict cases pass, 30 `known_false_alarm` | `npm test` (34 tests pass) |
 | Test split output (200 questions) | 55 escalated, 30 refused, 115 answered. Format validated against every checklist item; regenerating reproduces the files | `npm run submit` |
 | Laptop speed and memory | median 10.6 ms, p95 16.2 ms, peak RAM 85.9 MB, model 0 MB (i3-1005G1) | `npm run submit` |
-| APK | v1.6.0 debug, about 4.9 MB, permissions: microphone only (**no INTERNET**) | `aapt2 dump permissions` |
+| APK | v1.6.0 debug, about 4.9 MB, permissions: microphone + INTERNET (INTERNET used only by the optional Supabase sync) | `aapt2 dump permissions` |
 
 ## Phase checklist (details: `docs/PLAN.md` section 9)
 - [x] **0** Pack, inventory, baseline
@@ -25,7 +25,7 @@ Update this at the end of every session (see `AGENTS.md`). Newest handoff at the
 - [x] **6** APK builds (Capacitor 9, v1.6.0, about 4.9 MB, no INTERNET); redesigned UI with Ask, Visits, Book, About, Call 108/102 buttons
 - [~] **7** Phone footprint: Lava LXX503 (Android 14, mid-range) measured 95 MB at launch on an older build. **The v1.6.0 build (voice, new UI) has not been run on any device yet**
 - [ ] **8** Team ID and name, README against Guidelines rule 12 (never seen), fresh-clone zip `teamID_H5.zip`, deck placeholders, demo video
-- [~] **9** Stretch: offline voice built (on-device recognizer only, Android 12+, untested on hardware); send-later queue is a share-sheet hand-off (no auto-sync, no server)
+- [~] **9** Stretch: offline voice built (on-device recognizer only, Android 12+, untested on hardware); send-later queue: share-sheet hand-off, plus optional manual Supabase sign-in + Sync now (built, tested with mocks; not yet run against a real project)
 
 ## Open questions
 - Guidelines **rule 12** text (what the README must cover). Team ID and team name.
