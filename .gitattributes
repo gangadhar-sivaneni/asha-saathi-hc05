@@ -1,0 +1,5 @@
+# Keep the hackathon zip layout (README, submission/, FULL_CODE/, .gitignore, LICENSE) when building it with `npm run zip`.
+.github export-ignore
+.gitattributes export-ignore
+*.apk binary
+*.png binary

@@ -1,0 +1,14 @@
+name: Feature request
+description: Suggest an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help a health worker?
+    validations: {required: true}
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Does it need the internet or a model?
+      description: The core path (questions, danger rules, visit list) must stay offline and quote only the protocol text.

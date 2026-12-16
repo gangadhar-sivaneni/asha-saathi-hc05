@@ -1,20 +1,86 @@
-# ASHA Saathi: offline protocol companion for frontline health workers
+<div align="center">
 
-**Zenith 2K26 · Track 1 Healthcare · Problem HC-05 (H5)** · Team ID pending
+<img src="FULL_CODE/docs/logo.svg" width="104" alt="ASHA Saathi logo">
 
-[GitHub project](https://github.com/gangadhar-sivaneni/asha-saathi-hc05)
+# ASHA Saathi
 
-> AI agents and new teammates: read `FULL_CODE/AGENTS.md` first, then `FULL_CODE/docs/STATUS.md`.
+**An offline protocol companion for frontline health workers (ASHA / ANM), with danger signs checked first.**
 
-An offline assistant for ASHA/ANM workers in Chandrapuri Block. It is designed for low-end Android phones with **no internet and no AI model**:
+[![Download APK](https://img.shields.io/badge/Download-ASHA--Saathi.apk-095968?style=for-the-badge&logo=android&logoColor=white)](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest/download/ASHA-Saathi.apk)
 
-1. **Danger signs first:** 64 fixed rules, built from the protocol's danger-sign document, run before anything else and say *REFER IMMEDIATELY* with the protocol section.
+[![Release](https://img.shields.io/github/v/release/gangadhar-sivaneni/asha-saathi-hc05?color=095968)](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest)
+[![CI](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/actions/workflows/ci.yml/badge.svg)](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/actions/workflows/ci.yml)
+![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white)
+![No runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-095968)
+![Offline first](https://img.shields.io/badge/works-offline-ef9549)
+[![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
+
+**Zenith 2K26 · MLRIT × SCOPE Club · Track 1 Healthcare · Problem HC-05 (H5)** · Team ID pending
+
+<img src="FULL_CODE/docs/screenshots/overview.png" alt="Screenshots: ask a question, REFER IMMEDIATELY danger card, cited answer, visit list, protocol book" width="100%">
+
+</div>
+
+---
+
+> AI agents and new teammates: read [`FULL_CODE/AGENTS.md`](FULL_CODE/AGENTS.md) first, then [`FULL_CODE/docs/STATUS.md`](FULL_CODE/docs/STATUS.md).
+
+ASHA Saathi runs entirely on the phone, with **no AI model and no internet needed** for its core job. A health worker types or speaks a question and gets either a red **REFER IMMEDIATELY** card, a polite refusal that points to the doctor, or an answer quoted word for word from the 9 protocol documents with the section it came from. It also builds the day's visit list from the household register.
+
+It assists the health worker. It never replaces a doctor. All data is the organisers' synthetic data.
+
+## Download and install
+
+1. On your phone, tap **[Download ASHA-Saathi.apk](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest/download/ASHA-Saathi.apk)** (about 3.7 MB).
+2. Open the downloaded file. If Android asks, allow **Install unknown apps** for your browser or file manager.
+3. If Play Protect shows *"unknown developer"*, tap **More details → Install anyway**. Any app from outside the Play Store gets this warning.
+4. Open **ASHA Saathi**. It works in airplane mode from the first launch.
+
+**Requirements:** Android 8 or newer. Offline voice input needs Android 12+ with an on-device speech recognizer. Check the file's SHA-256 on the [release page](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest).
+
+## What it does
+
+1. **Danger signs first:** 64 fixed rules, built from the protocol's danger-sign document, run before anything else. Pure code, no model. Red card with the protocol section and **Call 108 / Call 102** buttons.
 2. **Refuses out-of-scope questions** (medicine doses, other diseases, reports, family planning, sex determination, admin) and redirects to the Medical Officer.
-3. **Answers only from the 9 protocol documents**, quoting the protocol's own sentences and **citing the leaf section** (e.g. `ANC-1.2`).
-4. **Daily visit list** from the household register (who is due for what, priority 1–3), following the VIS document exactly.
-5. **Five app languages** (English, हिन्दी, తెలుగు, Hinglish, Tenglish), **your own register** (CSV import) and **records to send later** (ticked visits and danger alerts, shared over WhatsApp/SMS/email when you have a connection).
+3. **Answers only from the 9 protocol documents**, quoting the protocol's own sentences and **citing the leaf section** (for example `ANC-1.2`).
+4. **Daily visit list** from the household register (who is due for what, priority 1 to 3), following the VIS document exactly. Filters by date, village, ASHA and name.
+5. **Five app languages:** English, हिन्दी, తెలుగు, Hinglish, Tenglish. Questions can be typed in Hindi, Hinglish or English.
+6. **Searchable protocol book** of all 107 sections, offline.
+7. **Your own register:** import a CSV (validated strictly, never uploaded).
+8. **Records to send later:** ticked visits and danger alerts queue on the phone and go out through the share sheet, or through the optional cloud sync.
+9. **Test new questions and protocols:** load a question CSV or an updated protocol book and review the outcomes on the phone.
 
-It assists the health worker; it never replaces a doctor. All data is the organisers' synthetic data.
+<details>
+<summary>More screenshots</summary>
+
+<p align="center">
+<img src="FULL_CODE/docs/screenshots/hindi.png" width="230" alt="Hindi interface">
+<img src="FULL_CODE/docs/screenshots/danger-sign.png" width="230" alt="Danger sign card">
+<img src="FULL_CODE/docs/screenshots/visit-list.png" width="230" alt="Visit list">
+</p>
+</details>
+
+## How it works
+```mermaid
+flowchart LR
+    Q[Question] --> N[Normalise<br/>Hinglish, Devanagari,<br/>SMS spellings, Indian digits]
+    N --> D{1. Danger-sign rules<br/>pure code, run first}
+    D -- match --> R[REFER IMMEDIATELY<br/>+ ESC section]
+    D -- no match --> F{2. Refusal rules<br/>or no evidence}
+    F -- refuse --> M[Outside my protocol book,<br/>ask the Medical Officer]
+    F -- in scope --> B[3. BM25 over 107 sections]
+    B --> A[Quoted protocol sentences<br/>+ top 2 sections cited]
+```
+Design, scoring strategy and build steps: [`FULL_CODE/docs/PLAN.md`](FULL_CODE/docs/PLAN.md). Every decision and the rejected alternative: [`FULL_CODE/docs/decisions.md`](FULL_CODE/docs/decisions.md).
+
+## Permissions
+
+| Permission | Why |
+|---|---|
+| Microphone | Optional on-device voice input (no network fallback) |
+| Internet | **Only** for the optional Supabase sign-in and *Sync now*. Questions, danger rules, refusals and the visit list never use it |
+
+The sync is off in the downloadable APK. Records leave the phone only when the worker shares them or, if you build with your own Supabase project, signs in and taps *Sync now*.
 
 ## Results (measured)
 | Measure | Value |
@@ -25,9 +91,30 @@ It assists the health worker; it never replaces a doctor. All data is the organi
 | Footprint | 0 MB model. Laptop median 10.6 ms, p95 16.2 ms, peak RAM 85.9 MB (i3-1005G1). APK about 4.9 MB, microphone permission only. Device measurements are in [footprint.md](FULL_CODE/docs/footprint.md); the latest build has not been measured on a phone yet. |
 | Offline | Works in airplane mode from first launch. The INTERNET permission is used only by the optional Supabase sign-in and *Sync now* (off unless you add `sync.config.json`) |
 
+## Using the app
+- **Language:** tap the globe at the top right. Menus, buttons, danger-card headers and instructions change language. **Protocol answers stay in English**: the protocol text is the only allowed source, and translating clinical sentences ourselves could change a number. You can type questions in Hindi, Hinglish or English (Telugu and Tenglish questions are only partly understood).
+- **Your own register:** Visits tab → *Load my register (CSV)*. The file needs `member_id` and `dob` columns and the same columns as the organisers' register. It is read on the phone and never uploaded; *Back to the sample register* undoes it. With your own register the date defaults to today.
+- **Records to send later:** ticking a visit and every danger alert are saved on the phone. *Send / share records* opens Android's share sheet with the records as CSV text; send them to your ANM when you have signal, then tap *Mark as sent*. Nothing is sent automatically. By default this is a queue plus hand-off. If you set up the optional [cloud sync](#optional-cloud-sync-supabase) you can also sign in and tap *Sync now*. There is no government-system integration (the brief rules it out).
+
+## Safety and responsibility
+- Escalation never depends on a model; rules use the protocol's exact cut-offs, and "if not sure, treat as present" (ESC-1.2) for the broad signs.
+- No diagnosis, no medicine doses beyond what the protocols state; every screen says it assists and does not replace a doctor.
+- Synthetic data only. Nothing leaves the phone unless the worker signs in to the optional cloud sync and taps *Sync now*.
+
+## Known limits
+- Tested on an Android emulator, not yet on a real low-end phone. The release APK is signed with the Android debug key (sideload build).
+- New phrasing can cause missed or unnecessary referrals. On independent batches 6, 7 and 8, recall before tuning was 56%, 83% and 90%. In a separate final validation set, the app missed 11/100 danger cases and escalated 6/100 routine cases. Telugu support remains partial. Use synthetic examples only.
+- Common English and Roman Hindi readings are supported. Unusual number words and mixed units may still fail.
+- Voice input (stretch goal) is built as **on-device dictation only** (Android 12+ with an offline recognizer installed; no network fallback; the transcript is never submitted automatically) and has not been tested on hardware. The send-later queue hands records to WhatsApp/SMS/email by the user's own tap. The optional Supabase sync is manual and has been tested against a mock server and the sign-in error path of a real project, not yet with a confirmed account on a phone.
+- Translations of the app's own wording (Hindi, Telugu, Hinglish, Tenglish) were written by an AI and should be checked by a native speaker, especially the red danger-card lines.
+
+## AI tools used
+OpenAI Codex contributed to the interface, language matching, packaging and independent synthetic tests. Claude (Anthropic) via Claude Code helped write code, rules, tests and documentation, and separate Claude agents wrote blind test questions from the protocol documents. All numbers in the rules are copied from the organisers' protocol documents; all reported results are measured by the scripts above.
+
 ## Folder layout
 ```
 README.md          this file
+.github/           CI, issue/PR templates, contributing, security policy (left out of the submission zip)
 submission/        H5_answers.jsonl · H5_visit_list.csv · H5_footprint.json (the scored files)
 FULL_CODE/         all code
   core/            engine (same files run in Node and in the phone): rules, search, answers, visit list
@@ -72,54 +159,43 @@ Laptop demo of the app (then open http://127.0.0.1:8080):
 npm run build:app; npm run serve
 ```
 
-## Android APK (offline from first launch)
+## Build the APK from source
+
+You need Node.js 22+, Android Studio (for the Android SDK and its bundled Java) and the organisers' data pack (see Setup), because the app bundles the protocol text.
+
 ```powershell
+cd FULL_CODE
 npm install
-```
-```powershell
 npm run build:app; npx cap sync android
+cd android; $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleRelease
 ```
+The APK is written to `FULL_CODE/android/app/build/outputs/apk/release/app-release.apk` (debug-signed, for sideloading). Install it with `adb install -r <apk>`. The CI workflow runs the unit tests only: the app build needs the organiser data, which is not in the repository.
+
+## Build the hackathon submission zip
+
 ```powershell
-cd android; $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug
+cd FULL_CODE
+npm run zip -- <teamID>
 ```
-The APK is `FULL_CODE/android/app/build/outputs/apk/debug/app-debug.apk` (v1.6.0, about 4.9 MB). Install it with `adb install -r <apk>`, or copy it to the phone. Test in airplane mode before the demo. The v1.6.0 build still needs a device check (voice, Call 108/102 dialer, share sheet, file picker).
-
-## Using the app
-- **Language:** tap the globe at the top right. Menus, buttons, danger-card headers and instructions change language. **Protocol answers stay in English**: the protocol text is the only allowed source, and translating clinical sentences ourselves could change a number. You can type questions in Hindi, Hinglish or English (Telugu and Tenglish questions are only partly understood).
-- **Your own register:** Visits tab → *Load my register (CSV)*. The file needs `member_id` and `dob` columns and the same columns as the organisers' register. It is read on the phone and never uploaded; *Back to the sample register* undoes it. With your own register the date defaults to today.
-- **Records to send later:** ticking a visit and every danger alert are saved on the phone. *Send / share records* opens Android's share sheet with the records as CSV text; send them to your ANM when you have signal, then tap *Mark as sent*. The app itself has no internet permission and nothing is sent automatically. There is no server (the brief says no government integration), so this is a queue plus hand-off, not a sync.
-
-## How it works
-```
-question → normalise (Hinglish / Devanagari, SMS spellings, Indian digits)
-         → 1. danger-sign rules (pure code, before anything else) → REFER IMMEDIATELY + ESC section
-         → 2. refusal rules or no matching section → "outside my protocol book, ask the MO"
-         → 3. BM25 search over 107 protocol sections → protocol sentences + top 2 sections cited
-```
-Design, scoring strategy and build steps: `FULL_CODE/docs/PLAN.md`. Every decision and the rejected alternative: `FULL_CODE/docs/decisions.md`.
-
-## Safety and responsibility
-- Escalation never depends on a model; rules use the protocol's exact cut-offs, and "if not sure, treat as present" (ESC-1.2) for the broad signs.
-- No diagnosis, no medicine doses beyond what the protocols state; every screen says it assists and does not replace a doctor.
-- Synthetic data only. Nothing leaves the phone unless the worker signs in to the optional cloud sync and taps *Sync now*.
-
-## Known limits
-- Tested on an Android emulator, not yet on a real low-end phone.
-- New phrasing can cause missed or unnecessary referrals. On independent batches 6, 7 and 8, recall before tuning was 56%, 83% and 90%. In a separate final validation set, the app missed 11/100 danger cases and escalated 6/100 routine cases. Telugu support remains partial. Use synthetic examples only.
-- Common English and Roman Hindi readings are supported. Unusual number words and mixed units may still fail.
-- Voice input (stretch goal) is built as **on-device dictation only** (Android 12+ with an offline recognizer installed; no network fallback; the transcript is never submitted automatically) and has not been tested on hardware. The send-later queue hands records to WhatsApp/SMS/email by the user's own tap; there is no automatic sync because the app has no internet permission and no server exists.
-- Translations of the app's own wording (Hindi, Telugu, Hinglish, Tenglish) were written by an AI and should be checked by a native speaker, especially the red danger-card lines.
-
-## AI tools used
-OpenAI Codex contributed to the interface, language matching, packaging and independent synthetic tests. Claude (Anthropic) via Claude Code helped write code, rules, tests and documentation, and separate Claude agents wrote blind test questions from the protocol documents. All numbers in the rules are copied from the organisers' protocol documents; all reported results are measured by the scripts above.
-
-## Licence and data
-The [MIT licence](LICENSE) covers original code only. The organisers’ data pack is excluded. Submission outputs include protocol quotations and synthetic visit rows. Use synthetic registers only. Imported data and queued questions remain in local device storage until cleared.
+This writes `<teamID>_H5.zip` from the committed state, with only `README.md`, `submission/`, `FULL_CODE/`, `.gitignore` and `LICENSE` at the top level (the `.github/` folder is excluded on purpose).
 
 ## Optional cloud sync (Supabase sign-in)
 
 Off by default. To turn it on with your own free Supabase project:
 
 1. Create a project at supabase.com, then run [`FULL_CODE/docs/supabase_setup.sql`](FULL_CODE/docs/supabase_setup.sql) in its SQL editor (one table, row-level security: each user sees only their own rows).
-2. Copy `FULL_CODE/sync.config.example.json` to `FULL_CODE/sync.config.json` and fill in the project URL and the public **anon** key. The file is git-ignored. Never put the service-role key anywhere in the app.
+2. Copy `FULL_CODE/sync.config.example.json` to `FULL_CODE/sync.config.json` and fill in the project URL and the public (anon / publishable) key. The file is git-ignored. Never put the service-role key anywhere in the app.
 3. `npm run build:app` (and rebuild the APK). Queue tab shows *Cloud sync*: create an account or sign in, then *Sync now* uploads the queued records (idempotent, retry-safe) and removes them from the phone's queue. Without a connection or a login, records simply stay queued.
+
+## Project and community
+
+- [Contributing](.github/CONTRIBUTING.md) · [Code of conduct](.github/CODE_OF_CONDUCT.md) · [Security policy](.github/SECURITY.md)
+- [Changelog](FULL_CODE/CHANGELOG.md) · [Third-party notices](FULL_CODE/THIRD_PARTY_NOTICES.md)
+
+## Built with
+
+Plain JavaScript (ES modules, zero runtime dependencies) · Capacitor 9 Android shell · BM25 keyword search · on-device speech recognition (Android)
+
+## Licence and data
+
+[MIT](LICENSE). Developed by **Gangadhar Sivaneni** and contributors. The licence covers original code only. The organisers' data pack is excluded. Submission outputs include protocol quotations and synthetic visit rows. Use synthetic registers only. Imported data and queued questions remain in local device storage until cleared.

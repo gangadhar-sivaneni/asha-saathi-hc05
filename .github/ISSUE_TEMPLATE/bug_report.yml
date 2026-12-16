@@ -1,0 +1,24 @@
+name: Bug report
+description: Something in the app or the rules behaves wrongly
+labels: [bug]
+body:
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Could this put a patient at risk?
+      options: ["No", "Yes: a danger sign was not escalated", "Yes: a wrong number or fact was quoted", "Not sure"]
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Use synthetic examples only. Quote the exact question you typed.
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: App version (About tab) and Android version
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce

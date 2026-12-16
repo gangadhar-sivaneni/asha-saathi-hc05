@@ -13,7 +13,7 @@ Update this at the end of every session (see `AGENTS.md`). Newest handoff at the
 | Danger regression cases | 1,883 questions (1,075 danger) in `tests/cases.json`; all strict cases pass, 30 `known_false_alarm` | `npm test` (34 tests pass) |
 | Test split output (200 questions) | 55 escalated, 30 refused, 115 answered. Format validated against every checklist item; regenerating reproduces the files | `npm run submit` |
 | Laptop speed and memory | median 10.6 ms, p95 16.2 ms, peak RAM 85.9 MB, model 0 MB (i3-1005G1) | `npm run submit` |
-| APK | v1.6.0 debug, about 4.9 MB, permissions: microphone + INTERNET (INTERNET used only by the optional Supabase sync) | `aapt2 dump permissions` |
+| APK | v1.7.0 release (debug-signed), about 3.7 MB, permissions: microphone + INTERNET (INTERNET used only by the optional Supabase sync) | `aapt2 dump permissions` |
 
 ## Phase checklist (details: `docs/PLAN.md` section 9)
 - [x] **0** Pack, inventory, baseline

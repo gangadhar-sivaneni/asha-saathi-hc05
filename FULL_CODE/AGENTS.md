@@ -22,7 +22,7 @@ Any agent (Claude, Codex, Gemini, Cursor, a teammate) can pick up this project f
 10. **Keep it small.** Plain JS ES modules, no framework, no build step, no runtime dependencies. Add a dependency only if a few lines of our own code cannot do it, and record why in `docs/decisions.md`.
 11. **Stay in your lane.** Edit only the files your role owns (`docs/PLAN.md` §10). Need a change elsewhere? Note it in `docs/STATUS.md` under "Requests".
 12. **Clinician-assisting, never replacing.** No diagnosis, no medicine doses beyond what a protocol states, always a path to a doctor.
-13. **Keep the zip layout.** Project root holds only `README.md`, `submission/`, `FULL_CODE/`, `.gitignore` (+ LICENSE). `submission/` is committed. Never ignore `*.csv` or `*.jsonl`.
+13. **Keep the zip layout.** The *zip* holds only `README.md`, `submission/`, `FULL_CODE/`, `.gitignore` (+ LICENSE). The repo also has `.github/` and `.gitattributes`, which `export-ignore` drops: build the zip with `npm run zip -- <teamID>`, never by zipping the working folder. `submission/` is committed. Never ignore `*.csv` or `*.jsonl`.
 14. **Commits** only when the user asks. No AI co-author lines in commits.
 
 ## Work loop
