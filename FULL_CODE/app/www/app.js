@@ -1,5 +1,6 @@
 import { checkedEdition, questionRows } from './core/imports.js';
 import { makeAssistant } from './core/pipeline.js';
+import { plain } from './core/answer.js';
 import { visitList, parseDate } from './core/visits.js';
 import { parseRegister, exportCSV, remainingRecords } from './core/csv.js';
 import { syncEnabled, signIn, signUp, upload, refresh, SyncError, beginAuth, completeAuth, logout, updatePassword, digest, progressKey, mergeProgress, downloadProgress } from './core/sync.js';
@@ -11,6 +12,11 @@ const h = (tag, props = {}, ...kids) => {
   if (props.class) e.className = props.class;
   e.append(...kids.flat().filter(k => k != null && k !== false));
   return e;
+};
+const icon = name => {
+  const svg = $('icon').content.firstElementChild.cloneNode(true);
+  svg.firstElementChild.setAttribute('href', '#i-' + name);
+  return svg;
 };
 function notify(key) {
   $('notice').hidden = !key;
@@ -197,6 +203,9 @@ document.querySelectorAll('.examples button').forEach(button => button.addEventL
   last = null;
   renderResult();
 }));
+// Put quoted table rows on their own lines. Display only: the words of the answer do not change.
+const withRows = r => r.sources.flatMap(s => s.text.split('\n')).filter(l => l.trim().startsWith('|')).map(plain).filter(Boolean)
+  .reduce((text, row) => text.replace(row, () => `\n${row}\n`), r.text).replace(/\s*\n\s*/g, '\n').trim();
 function renderResult() {
   if (!last) return $('result').replaceChildren();
   const r = last;
@@ -204,14 +213,15 @@ function renderResult() {
     ? [h('p', { class: 'text' }, t('lead_ESCALATE')), r.action && h('p', { class: 'text', lang: 'en' }, r.action), r.signs && h('p', { class: 'text' }, `${t('sign_label')}: ${r.signs}`)]
     : r.type === 'REFUSED'
       ? [h('p', { class: 'text' }, t('lead_REFUSED')), r.reason && h('p', { class: 'meta' }, r.reason)]
-      : [h('p', { class: 'text' }, r.text)];
+      : [h('p', { class: 'text', lang: 'en' }, withRows(r))];
   const meta = r.type === 'ESCALATE' ? `${t('meta_ESCALATE')} ${r.rule_ids[0]}` : t(`meta_${r.type}`);
   $('result').replaceChildren(h('div', { class: `card ${r.type.toLowerCase()}` },
-    h('h2', {}, h('span', { ariaHidden: 'true' }, ({ ESCALATE: '⚠ ', REFUSED: 'ⓘ ', ANSWER: '✓ ' })[r.type]), r.type === 'ESCALATE' ? t('head_ESCALATE') : r.type === 'REFUSED' ? t('head_REFUSED') : t('head_ANSWER')),
+    h('div', { class: 'cardHead' }, h('i', {}, icon({ ESCALATE: 'triangle-alert', REFUSED: 'stethoscope', ANSWER: 'shield-check' }[r.type])),
+      h('h2', {}, t('head_' + r.type))),
     body,
     r.escalate && h('div', { class: 'calls' }, [108, 102].map(n =>
-      h('a', { href: 'tel:' + n }, t('call', { n })))),
-    r.sources.map(s => h('details', {}, h('summary', {}, `${s.id} · ${s.title}`), h('pre', {}, s.text))),
+      h('a', { href: 'tel:' + n }, icon('phone'), t('call', { n })))),
+    r.sources.map(s => h('details', {}, h('summary', { lang: 'en' }, h('b', {}, s.id), h('span', {}, s.title)), sourceBody(s.text))),
     h('p', { class: 'meta' }, `${meta} · ${r.latency_ms.toFixed(1)} ${t('ms_phone')}`)));
 }
 $('askForm').addEventListener('submit', e => {
@@ -233,6 +243,8 @@ $('askForm').addEventListener('submit', e => {
 // ---- Offline book. Render supplied text with DOM nodes, never as HTML.
 const chapter = section => section.id.split('-')[0];
 const topics = [...new Set(data.sections.map(chapter))];
+const TOPIC_ICON = { ANC: 'stethoscope', IMM: 'syringe', ESC: 'triangle-alert', HBNC: 'baby', NUT: 'ruler',
+  NCD: 'heart-pulse', CHD: 'thermometer', SCP: 'signpost', VIS: 'calendar-days' };
 function sourceBody(text) {
   const body = h('div', { class:'source', lang:'en' });
   const inline = value => value.split(/(\*\*.+?\*\*)/g).map(x =>
@@ -284,7 +296,7 @@ function renderBook() {
     const items = matches.filter(s => chapter(s) === code);
     if (!items.length) return [];
     const group = h('details',{class:'chapter '+code,open:!!(topic || query)},
-      h('summary',{},h('b',{},code),h('span',{},t(code)),h('small',{},String(items.length))));
+      h('summary',{},h('i',{},icon(TOPIC_ICON[code] ?? 'book-open')),h('span',{},t(code),h('small',{},`${code} · ${t('sections',{n:items.length})}`))));
     for (const s of items) {
       const leaf = h('details',{class:'leaf'},h('summary',{lang:'en'},h('b',{},s.id),s.title));
       leaf.addEventListener('toggle', () => {
@@ -307,6 +319,7 @@ function openBook(code) {
 $('bookReset').onclick = () => openBook('');
 $('allBook').onclick = () => openBook('');
 $('dangerBook').onclick = () => openBook('ESC');
+for (const b of document.querySelectorAll('[data-topic]')) b.onclick = () => openBook(b.dataset.topic);
 
 // ---- Visits
 // Scope completion to this register and this occurrence, including daily follow-ups.
@@ -314,6 +327,12 @@ const doneKey = v => JSON.stringify([sourceName(), v.member_id, v.due_item, v.du
 const visited = key => progress[key]?.kind === 'visit_done';
 let cachedList = null;
 const STATUS = { overdue: 'st_overdue', due_today: 'st_due_today', due_this_week: 'st_due_this_week' };
+
+// "2026-10-26" -> weekday / day / month block. Dates are calendar days, so format in UTC.
+function dateBlock(iso) {
+  const part = opts => new Intl.DateTimeFormat({ hi: 'hi-IN', te: 'te-IN' }[lang] ?? 'en-IN', { timeZone: 'UTC', ...opts }).format(new Date(iso));
+  return h('time', { dateTime: iso }, h('span', {}, part({ weekday: 'short' })), h('b', {}, part({ day: 'numeric' })), h('span', {}, part({ month: 'short' })));
+}
 
 let workers = new Map(), visible = [];
 function fillVillages() {
@@ -398,12 +417,11 @@ function renderVisits() {
           (left[Math.min(index,left.length-1)] || $('completion').querySelector('[aria-pressed=true]')).focus();
         }
       });
-      return h('label', { class: `visit p${v.priority}` }, box,
+      return h('label', { class: `visit p${v.priority}` }, dateBlock(v.due_date),
         h('span', {}, h('b', {}, v.name || v.member_id),
           h('span', { class: 'identity' }, [v.village, v.member_id].filter(Boolean).join(' · ')),
           h('span', { class: 'item' }, v.due_item),
-          h('span', { class: v.status }, t(STATUS[v.status]) + ' · ' + v.due_date)),
-        h('small', {}, `P${p}`));
+          h('span', { class: 'pills' }, h('small', { class: v.status }, t(STATUS[v.status])), h('small', {}, `P${p}`))), box);
     })) : null;
   }).filter(Boolean));
 }
@@ -762,13 +780,15 @@ function renderAbout() {
   const mid = Math.floor(sorted.length / 2);
   const med = sorted.length ? ((sorted[mid] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2).toFixed(1) : '-';
   const facts = [
-    ['version', '1.8.0'],
+    ['version', '1.9.0'],
     ['ab_net', t('ab_net_v')], ['ab_model', t('ab_model_v')],
-    ['ab_docs', topics.length], ['ab_sections', data.sections.length], ['ab_rules', data.escalation.length], ['ab_refusal', data.refusal.length],
+    ['ab_refusal', data.refusal.length],
     ['ab_register', register().length], ['ab_start', `${startupMs.toFixed(1)} ms`],
     ['ab_last', times.map(x => x.toFixed(1)).join(', ') || '-'], ['ab_median', `${med} ms`], ['ab_built', data.built_at],
   ];
-  $('facts').replaceChildren(...facts.flatMap(([k, v]) => [h('dt', {}, t(k)), h('dd', {}, String(v))]));
+  $('stats').replaceChildren(...[['ab_docs', topics.length], ['ab_sections', data.sections.length], ['ab_rules', data.escalation.length]]
+    .map(([k, v]) => h('p', {}, h('strong', {}, String(v)), t(k))));
+  $('facts').replaceChildren(...facts.map(([k, v]) => h('div', {}, h('dt', {}, t(k)), h('dd', {}, String(v)))));
 }
 
 // Temporary judge files stay in memory. Never enqueue batch questions.
@@ -789,6 +809,7 @@ function showBatch() {
       $('q').value = q.question_text;
       last = r;
       renderResult();
+      $('tab-ask').click();
       $('result').focus();
       $('result').scrollIntoView({block:'start'});
     }},h('strong',{class:r.escalate?'urgent':''},q.question_id+' · '+t('head_'+r.type)+' · '+r.cited.join(', ')),q.question_text)));
@@ -870,6 +891,8 @@ function applyLang() {
   document.documentElement.lang = { hi: 'hi', te: 'te' }[lang] ?? 'en';
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
   document.querySelectorAll('[data-t-ph]').forEach(e => { e.placeholder = t(e.dataset.tPh); });
+  document.querySelectorAll('[data-call]').forEach(e => { e.textContent = t('call', { n: e.dataset.call }); });
+  $('bookCount').textContent = t('sections', { n: data.sections.length });
   $('lang').value = lang;
   $('lang').ariaLabel = t('language');
   $('search').ariaLabel = t('search');

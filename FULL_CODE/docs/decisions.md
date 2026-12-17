@@ -52,6 +52,10 @@ Apply aliases only during retrieval, after danger and refusal decisions. Rerank 
 
 Use Capacitor's native inset handling with adjustResize. Configure edge-to-edge before bridge creation so the plugin can handle cutouts, system bars and the keyboard. Reserve a separate layout row for tabs instead of guessing their height. Keep native offline speech opt-in and display a recovery message for unsupported devices. Typed edits cancel outstanding transcripts.
 
+## 2026-12-17 · Interface icons and styling
+
+Inline a small set of Lucide icons (ISC) as an SVG sprite in `index.html`. Rejected an icon font or npm icon package: both add weight or a runtime dependency. Keep the system font so Hindi and Telugu render without bundling fonts. Rewrote the stylesheet instead of adding another override layer.
+
 ## 2026-12-16 · Guest access and visit profiles
 
 Allow offline protocol use from launch and gate the personal register behind sign-in. Exclude all register rows from the APK and retain the original CLI evaluation pack. Use Supabase IDs to scope device storage. Never assign unowned historic data to a new account. Reopening a CSV is explicit. The existing field_records table records completion and undo events. Automatic foreground sync excludes typed questions. Use PKCE and an external Android browser for Google and email recovery.

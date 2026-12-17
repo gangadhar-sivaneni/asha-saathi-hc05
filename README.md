@@ -6,12 +6,12 @@
 
 **An offline protocol companion for frontline health workers (ASHA / ANM), with danger signs checked first.**
 
-[![Download APK](https://img.shields.io/badge/Download-ASHA--Saathi.apk-095968?style=for-the-badge&logo=android&logoColor=white)](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest/download/ASHA-Saathi.apk)
+[![Download APK](https://img.shields.io/badge/Download-ASHA--Saathi.apk-0a6b54?style=for-the-badge&logo=android&logoColor=white)](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest/download/ASHA-Saathi.apk)
 
-[![Release](https://img.shields.io/github/v/release/gangadhar-sivaneni/asha-saathi-hc05?color=095968)](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest)
+[![Release](https://img.shields.io/github/v/release/gangadhar-sivaneni/asha-saathi-hc05?color=0a6b54)](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest)
 [![CI](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/actions/workflows/ci.yml/badge.svg)](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/actions/workflows/ci.yml)
 ![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white)
-![No runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-095968)
+![No runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-0a6b54)
 ![Offline first](https://img.shields.io/badge/works-offline-ef9549)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
@@ -50,7 +50,7 @@ It assists the health worker. It never replaces a doctor. All data is the organi
 6. **Searchable protocol book** of all 107 sections, offline.
 7. **Your own register:** import a CSV (validated strictly, never uploaded).
 8. **Account and progress.** Sign in to open Visits. Mark visits offline and sync completion or undo events when connected. Sharing queued alerts is a separate manual action.
-9. **Test new questions and protocols:** load a question CSV or an updated protocol book and review the outcomes on the phone.
+9. **Test new questions and protocols:** in the About tab, load a question CSV or an updated protocol book and review the outcomes on the phone.
 
 <details>
 <summary>More screenshots</summary>
@@ -88,7 +88,7 @@ Guest mode opens immediately. Visits requires a configured account. The Android 
 | Measure | Value |
 |---|---|
 | Official `evaluate.py`, dev set | **1.0000**, escalation gate **PASS** (organisers' baseline: 0.3068). Dev has 40 questions and was used for tuning, so treat it as a regression check, not a forecast. |
-| Components on dev | escalation recall 1.000 · false escalation 0.000 · refusal 1.000 · citation 0.971 · key facts 0.824 · visit list 1.000 |
+| Components on dev | escalation recall 1.000 · false escalation 0.000 · refusal 1.000 · citation 1.000 · key facts 1.000 · visit list 1.000 |
 | Answers on new wording | A fresh set of 195 unseen questions (written by an independent agent, scored before any change) gave refusal 0.92, citation 0.65, key facts 0.70. The 211-question set we tuned on gives 1.00. See [evaluation notes](FULL_CODE/docs/eval_results.md). |
 | Footprint | 0 MB model. Laptop median 10.6 ms, p95 16.2 ms, peak RAM 85.9 MB (i3-1005G1). APK about 4.9 MB, microphone and internet permissions. Device measurements are in [footprint.md](FULL_CODE/docs/footprint.md); the latest build has not been measured on a phone yet. |
 | Offline | Ask and Book work from first launch. After signing in, you can reopen your own saved register offline. |

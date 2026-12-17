@@ -2,7 +2,7 @@ import { tokenize } from './text.js';
 import { idf, STOP } from './retrieve.js';
 
 // Markdown marks off, words untouched: "- **14 and 26 weeks**" -> "14 and 26 weeks"; table pipes -> " · ".
-const plain = s => s
+export const plain = s => s
   .replace(/^\s*(?:[-*+]|\d+\.)\s+/, '').replace(/^\s*>\s*/, '').replace(/^#+\s*/, '')
   .replace(/[*`]/g, '').replace(/\s*\|\s*/g, ' · ').replace(/^ · | · $/g, '').trim();
 

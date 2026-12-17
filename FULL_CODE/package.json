@@ -1,6 +1,6 @@
 {
   "name": "hc05-asha-saathi",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "private": true,
   "type": "module",
   "description": "HC-05 offline frontline health-worker companion (Zenith 2K26)",

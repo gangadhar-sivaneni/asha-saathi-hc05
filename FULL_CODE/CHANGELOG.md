@@ -2,6 +2,11 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com). Versions are the Android `versionName`.
 
+## [1.9.0] - 2026-12-17
+### Changed
+- Redesigned interface: white header, mint hero, emergency and protocol topic tiles, date-block visit cards, solid red referral card, Lucide icons. Launcher icon, splash and logo recoloured.
+- Question CSV and protocol book testing moved from Ask to About.
+
 ## [1.7.0] - 2026-12-16
 ### Added
 - Optional **cloud sync**: Supabase email sign-in and a manual *Sync now* button (plain `fetch`, no SDK). Off unless the build includes a git-ignored `sync.config.json`. Records carry a phone-generated UUID, so retries never duplicate. Setup SQL with row-level security in `docs/supabase_setup.sql`.

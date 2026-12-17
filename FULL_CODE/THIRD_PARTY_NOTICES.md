@@ -6,6 +6,7 @@ ASHA Saathi's own code is MIT licensed (see `../LICENSE`). The app has **no runt
 |---|---|---|
 | Capacitor (`@capacitor/core`, `@capacitor/android`) | MIT | WebView app shell |
 | `@capacitor/share` | MIT | Android share sheet for the send-later queue |
+| Lucide icons (selected SVG paths in `app/www/index.html`), © Lucide Contributors, portions © Cole Bemis (Feather, MIT) | ISC | Interface icons |
 | AndroidX (AppCompat, CoordinatorLayout, Core SplashScreen) | Apache-2.0 | Android UI support libraries |
 
 Dev-only tools (not shipped): `@capacitor/cli` (MIT).

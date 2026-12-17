@@ -43,6 +43,15 @@ Update this at the end of every session (see `AGENTS.md`). Newest handoff at the
 
 ## Handoff log
 
+### 2026-12-17 · UI redesign · 1.9.0 (Claude)
+
+Rebuilt the interface to the two healthcare reference designs the user supplied. `app/www/styles.css` was rewritten from scratch (490 → about 280 lines), `index.html` now has a white header, mint hero, emergency tiles (danger signs, 108, 102), protocol topic tiles and a Lucide icon sprite (ISC, inlined, no network), and `app.js` renders the red referral card, cited-answer card, date-block visit cards and About stat tiles. Quoted table rows show on separate lines (display only; `plain` is now exported from `core/answer.js`). The question CSV / protocol book tester moved from Ask to About. Launcher icon, splash and logo use the new green. No rule, retrieval or visit logic changed.
+
+Before and after: npm test 44/44, official dev 1.0000 gate PASS, score:blind 1.000 / 1.000 / 1.000, all 200 test answers and 346 visit rows reproduce `submission/`. Checked in the browser at 320, 390 and 1100 px, all five languages, no horizontal overflow. **Not checked on a phone.**
+
+**Open compliance point:** the brief asks for the visit list offline, but since 1.8.0 Visits needs a Supabase sign-in, so a first-time user with no signal cannot open it. Needs a decision.
+
+
 ### 2026-12-16 · Profile access and automatic visit sync · 1.8.0
 
 Ask and Book remain open to guests. Visits requires a Supabase identity and explicit CSV selection. The APK includes column names only. Account-scoped device storage, sync on reconnect and resume, periodic foreground sync, progress restoration, undo, PKCE browser return, recovery and sign-out are implemented. No automatic question upload. Mobile build verified against previous signing identity. No household data or project credentials added to Git.
