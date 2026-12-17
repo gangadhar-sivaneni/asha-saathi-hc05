@@ -20,17 +20,21 @@
     </button>
   </div></header>
   <dialog id="profile" aria-labelledby="profileTitle">
-    <div class="profileHead"><h2 id="profileTitle" data-t="profile"></h2><button id="closeProfile">×</button></div>
+    <div class="profileHead"><h2 id="profileTitle" data-t="profile"></h2><button id="closeProfile" type="button" autofocus aria-label="Close">&times;</button></div>
     <div id="syncBox" class="sync">
       <p id="noService" data-t="noService" hidden></p>
+      <p id="syncMsg" role="status" aria-live="polite"></p>
       <form id="syncForm">
         <p class="meta" data-t="guestInfo"></p>
-        <button type="button" class="btn ghost" id="google" data-t="google"></button>
+        <button type="button" class="btn" id="google" data-t="google"></button>
+        <details class="emailOptions" id="emailOptions">
+          <summary data-t="emailOption"></summary>
         <label class="field"><span data-t="sync_email"></span><input id="syEmail" type="email" autocomplete="username" required></label>
         <label class="field"><span data-t="sync_pass"></span><input id="syPass" type="password" autocomplete="current-password" minlength="6" required></label>
         <button type="button" class="textBtn" id="forgot" data-t="forgot"></button>
         <button type="submit" class="btn" id="syIn" data-t="sync_in"></button>
         <button type="button" class="btn ghost" id="syUp" data-t="sync_up"></button>
+        </details>
         <p class="meta" data-t="sync_hint"></p>
       </form>
       <form id="resetForm" hidden>
@@ -47,7 +51,6 @@
           <button class="btn ghost" id="syOut" data-t="sync_out"></button>
         </div>
       </div>
-      <p id="syncMsg" role="status"></p>
     </div>
   </dialog>
 
@@ -111,6 +114,7 @@
       </svg>
     </div>
     <section id="ask" role="tabpanel">
+      <div class="askPrimary">
       <form id="askForm">
         <label class="sr" for="q" data-t="q_label"></label>
         <textarea id="q" required inputmode="text" enterkeyhint="send" autocomplete="off" rows="3" data-t-ph="q_placeholder"></textarea>
@@ -125,6 +129,20 @@
       </form>
       <div id="result" tabindex="-1" aria-live="polite"></div>
       <p id="edition" class="meta" hidden data-t="edition"></p>
+      </div>
+      <div class="askSecondary">
+      <div class="examples">
+        <strong data-t="examples"></strong>
+        <button type="button"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 15l3 3 5-5"/></svg></i><span data-t="eg1"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+        <button type="button"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></i><span data-t="eg2"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+        <button type="button"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19a5 5 0 0 1 0-7l7-7a5 5 0 1 1 7 7l-7 7a5 5 0 0 1-7 0M8.5 8.5l7 7"/></svg></i><span data-t="eg3"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+      </div>
+      <div class="shortcuts">
+        <button id="dangerBook"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 9v5m0 2v2"/></svg><span data-t="ESC"></span></button>
+        <button id="allBook"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg><span data-t="bookTitle"></span></button>
+      </div>
+      <p class="note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v5q0 6 8 10 8-4 8-10V6zM8 12l3 3 5-6"/></svg><span><b data-t="demo"></b><span data-t="note"></span></span></p>
+      </div>
       <details class="inputs">
         <summary data-t="files"></summary>
         <p class="meta" data-t="fileHelp"></p>
@@ -150,17 +168,6 @@
           <div id="batchList"></div>
         </div>
       </details>
-      <div class="examples">
-        <strong data-t="examples"></strong>
-        <button type="button"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 15l3 3 5-5"/></svg></i><span data-t="eg1"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
-        <button type="button"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></i><span data-t="eg2"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
-        <button type="button"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19a5 5 0 0 1 0-7l7-7a5 5 0 1 1 7 7l-7 7a5 5 0 0 1-7 0M8.5 8.5l7 7"/></svg></i><span data-t="eg3"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
-      </div>
-      <div class="shortcuts">
-        <button id="dangerBook"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 9v5m0 2v2"/></svg><span data-t="ESC"></span></button>
-        <button id="allBook"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg><span data-t="bookTitle"></span></button>
-      </div>
-      <p class="note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v5q0 6 8 10 8-4 8-10V6zM8 12l3 3 5-6"/></svg><span><b data-t="demo"></b><span data-t="note"></span></span></p>
     </section>
 
     <section id="visits" role="tabpanel" hidden>
@@ -172,6 +179,7 @@
       <div id="workspace" hidden>
       <button id="who" aria-haspopup="dialog"></button>
       <p id="regSource"></p>
+      <p id="regMsg" class="meta" role="status"></p>
       <div id="filters" hidden>
       <div class="row">
         <label><span data-t="date"></span> <input type="date" id="day"></label>
@@ -191,7 +199,7 @@
         <input type="file" id="regFile" accept=".csv,text/csv,text/plain" hidden>
       </div>
       <details><summary data-t="format"></summary><p class="meta" id="columns"></p></details>
-      <p id="regMsg" class="meta" role="status"></p></details>
+      </details>
       <details class="queue">
         <summary><span data-t="q_title"></span> <small id="queueText"></small></summary>
         <p id="onlineQueue" role="status" data-t="onlineQueue" hidden></p>

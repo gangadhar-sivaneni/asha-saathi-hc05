@@ -101,12 +101,13 @@ function stopListening() {
   attempt++;
   if (!listening) return;
   micState(false);
-  voice.cancel().catch(() => {});
+  voice?.cancel?.().catch(() => {});
 }
 $('voice').addEventListener('click', async () => {
   if (listening) { stopListening(); return; }
   $('q').blur();
   const id = ++attempt;
+  micState(true);
   $('voiceStatus').textContent = '';
   const language = { en: 'en-IN', hi: 'hi-IN', te: 'te-IN', hinglish: 'hi-IN', tenglish: 'te-IN' }[lang];
   try {
@@ -115,7 +116,6 @@ $('voice').addEventListener('click', async () => {
       return;
     }
     if (id !== attempt) return;
-    micState(true);
     const result = await voice.listen({ language });
     if (id !== attempt) return;
     if (!result.text?.trim()) throw Error('silent');
@@ -132,7 +132,7 @@ $('voice').addEventListener('click', async () => {
 });
 document.addEventListener('click', e => {
   if (e.isTrusted && e.target.matches('textarea,input:is([type=search],[type=email],[type=password])')) {
-    e.target.focus();
+    if (document.activeElement !== e.target) e.target.focus();
     voice?.keyboard?.().catch(() => {});
   }
 });
@@ -559,7 +559,7 @@ function renderSync() {
       syncMsg === 'sync_err' || syncMsg === 'sync_err_net' ? t(syncMsg) :
       pending ? t('q_count',{n:pending}) : lastTime ? t('lastSync',{time:new Date(lastTime).toLocaleString()}) : t('q_empty');
     $('syncAs').textContent = t('sync_as',{email:session.email});
-    $('who').textContent = session.email+' · '+status;
+    $('who').replaceChildren(h('span', {class: 'whoInfo'}, h('strong', {}, session.email), h('small', {}, status)));
     $('syncState').textContent = status;
     $('autoSync').checked = store.get('auto',true);
     $('syNow').disabled = syncing || !navigator.onLine;
@@ -567,6 +567,8 @@ function renderSync() {
   for (const id of ['syIn','syUp','forgot','google']) $(id).disabled = working;
   $('resetForm').querySelector('button').disabled = working;
   $('syncMsg').textContent = syncMsg ? t(syncMsg) : '';
+  $('syncMsg').classList.toggle('error', /err|Error|googleOff/.test(syncMsg));
+  $('syncForm').setAttribute('aria-busy', String(working));
 }
 function switchUser(next) {
   if (next && (!next.uid || !next.access || !next.refresh || !next.email)) throw Error('session');
@@ -588,6 +590,7 @@ function switchUser(next) {
   clearFilters();
   stopListening();
   $('syncForm').reset();
+  $('emailOptions').open = false;
   $('resetForm').reset();
   $('day').value = defaultDay();
   $('lookup').value = $('topic').value = '';
@@ -870,6 +873,8 @@ function applyLang() {
   $('lang').value = lang;
   $('lang').ariaLabel = t('language');
   $('search').ariaLabel = t('search');
+  $('lookup').ariaLabel = t('bookSearch');
+  $('topic').ariaLabel = t('bookTitle');
   pageTitle();
   bookLabels();
   if (!$('book').hidden || $('chapters').childElementCount) renderBook();

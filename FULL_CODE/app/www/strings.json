@@ -151,7 +151,8 @@
     "accountError": "Could not finish. Check your connection and try again.",
     "noService": "Account services are not configured for this build.",
     "reopen": "Open saved register",
-    "removeConfirm": "Remove the saved CSV from this device? Visit progress is kept separately."
+    "removeConfirm": "Remove the saved CSV from this device? Visit progress is kept separately.",
+    "emailOption": "Sign in with email"
   },
   "hi": {
     "app_sub": "प्रोटोकॉल साथी · बिना इंटरनेट चलता है",
@@ -305,7 +306,8 @@
     "accountError": "कनेक्शन जाँचकर फिर कोशिश करें।",
     "noService": "इस ऐप में खाता सेवा चालू नहीं है।",
     "reopen": "सहेजा रजिस्टर खोलें",
-    "removeConfirm": "फ़ोन से CSV हटाएँ? प्रगति अलग रहेगी।"
+    "removeConfirm": "फ़ोन से CSV हटाएँ? प्रगति अलग रहेगी।",
+    "emailOption": "ईमेल से साइन इन"
   },
   "te": {
     "app_sub": "ప్రోటోకాల్ సహాయకుడు · ఇంటర్నెట్ లేకుండా పనిచేస్తుంది",
@@ -459,7 +461,8 @@
     "accountError": "కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి.",
     "noService": "ఖాతా సేవలు ప్రారంభించలేదు.",
     "reopen": "సేవ్ చేసిన రిజిస్టర్ తెరవండి",
-    "removeConfirm": "ఫోన్ నుంచి CSV తొలగించాలా? పురోగతి విడిగా ఉంటుంది."
+    "removeConfirm": "ఫోన్ నుంచి CSV తొలగించాలా? పురోగతి విడిగా ఉంటుంది.",
+    "emailOption": "ఈమెయిల్‌తో సైన్ ఇన్"
   },
   "hinglish": {
     "app_sub": "protocol companion · bina internet chalta hai",
@@ -613,7 +616,8 @@
     "accountError": "Connection check karke phir try karein.",
     "noService": "Account service set nahi hai.",
     "reopen": "Saved register kholein",
-    "removeConfirm": "Phone se CSV hataayein? Progress alag rahegi."
+    "removeConfirm": "Phone se CSV hataayein? Progress alag rahegi.",
+    "emailOption": "Email se sign in"
   },
   "tenglish": {
     "app_sub": "protocol sahayakudu · internet lekunda panichestundi",
@@ -767,6 +771,7 @@
     "accountError": "Connection choosi malli try cheyandi.",
     "noService": "Account service setup ledu.",
     "reopen": "Saved register teravandi",
-    "removeConfirm": "Phone nunchi CSV theeseyaala? Progress veruga untundi."
+    "removeConfirm": "Phone nunchi CSV theeseyaala? Progress veruga untundi.",
+    "emailOption": "Email tho sign in"
   }
 }
