@@ -2,6 +2,30 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com). Versions are the Android `versionName`.
 
+## [1.11.0] - 2026-12-17
+### Added
+- Add, replace, delete and restore protocol documents in the Book tab, with a review of every danger limit, danger sign and visit rule that changes.
+- Danger limits, new danger signs and visit rules follow the loaded protocol text.
+- New topics are answered in all supported languages.
+- End-to-end test (`npm run e2e`).
+### Changed
+- Better section choice and danger detection on unseen questions.
+### Fixed
+- A normal blood pressure in pregnancy no longer raises an alarm.
+- Footprint reports the real size of the trained weights.
+
+## [1.10.0] - 2026-12-17
+### Added
+- Visits works offline without an account; the saved register reopens by itself.
+- Second danger check for wording the fixed rules do not know. Example questions help find the right section.
+- Bottom-sheet language, calendar and filter pickers; full-screen sign-in; Android back button support.
+- Dictation shows words live and finishes after a short pause or a second tap.
+### Changed
+- Compact header, tab bar, icons and spacing.
+### Fixed
+- Extra Android title bar above the app header.
+- General questions about danger signs are answered instead of escalated.
+
 ## [1.9.0] - 2026-12-17
 ### Changed
 - Redesigned interface: white header, mint hero, emergency and protocol topic tiles, date-block visit cards, solid red referral card, Lucide icons. Launcher icon, splash and logo recoloured.

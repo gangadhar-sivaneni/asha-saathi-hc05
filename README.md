@@ -25,7 +25,7 @@
 
 > AI agents and new teammates: read [`FULL_CODE/AGENTS.md`](FULL_CODE/AGENTS.md) first, then [`FULL_CODE/docs/STATUS.md`](FULL_CODE/docs/STATUS.md).
 
-ASHA Saathi runs entirely on the phone, with **no AI model and no internet needed** for its core job. A health worker types or speaks a question and gets either a red **REFER IMMEDIATELY** card, a polite refusal that points to the doctor, or an answer quoted word for word from the 9 protocol documents with the section it came from. It also builds the day's visit list from the household register.
+ASHA Saathi runs entirely on the phone, with **no generative AI and no internet needed** for its core job. A health worker types or speaks a question and gets either a red **REFER IMMEDIATELY** card, a polite refusal that points to the doctor, or an answer quoted word for word from the 9 protocol documents with the section it came from. It also builds the day's visit list from the household register.
 
 It assists the health worker. It never replaces a doctor. All data is the organisers' synthetic data.
 
@@ -38,19 +38,19 @@ It assists the health worker. It never replaces a doctor. All data is the organi
 
 **Requirements:** Android 8 or newer. Offline voice input needs Android 12+ with an on-device speech recognizer. Check the file's SHA-256 on the [release page](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest).
 
-**Mobile input in 1.7.1.** Tap the question box to type. Press Enter or tap Check protocol to submit. Shift+Enter adds a line. For offline dictation, tap Speak offline, grant microphone access and review the transcript before submitting. If your phone lacks an offline recognizer or a language pack, the app explains how to continue. The web version supports typed input. The Visits screen keeps the navigation bar separate from the scrolling list.
+**Mobile input in 1.7.1.** Tap the question box to type. Press Enter or tap Check protocol to submit. Shift+Enter adds a line. For offline dictation, tap Speak, grant microphone access, and tap again when done (or pause). Review the transcript before submitting. If your phone lacks an offline recognizer or a language pack, the app explains how to continue. The web version supports typed input. The Visits screen keeps the navigation bar separate from the scrolling list.
 
 ## What it does
 
-1. **Danger signs first:** 64 fixed rules, built from the protocol's danger-sign document, run before anything else. Pure code, no model. Red card with the protocol section and **Call 108 / Call 102** buttons.
+1. **Danger signs first:** 64 fixed rules, built from the protocol's danger-sign document, run before anything else. If none fires, a small trained scorer compares the wording with known danger reports; it can only add a referral. No generative AI. Red card with the protocol section and **Call 108 / Call 102** buttons.
 2. **Refuses out-of-scope questions** (medicine doses, other diseases, reports, family planning, sex determination, admin) and redirects to the Medical Officer.
 3. **Answers only from the 9 protocol documents**, quoting the protocol's own sentences and **citing the leaf section** (for example `ANC-1.2`).
 4. **Daily visit list** from the household register (who is due for what, priority 1 to 3), following the VIS document exactly. Filters by date, village, ASHA and name.
 5. **Five app languages:** English, हिन्दी, తెలుగు, Hinglish, Tenglish. Questions can be typed in Hindi, Hinglish or English.
-6. **Searchable protocol book** of all 107 sections, offline.
+6. **Protocol book you can change.** All 107 sections are searchable offline. Add, replace, delete or restore documents (.md or .txt) in the Book tab. A review shows every danger limit, danger sign and visit rule that would change. Danger limits and visit rules follow the loaded text. Deleting text never switches off a built-in danger check.
 7. **Your own register:** import a CSV (validated strictly, never uploaded).
-8. **Account and progress.** Sign in to open Visits. Mark visits offline and sync completion or undo events when connected. Sharing queued alerts is a separate manual action.
-9. **Test new questions and protocols:** in the About tab, load a question CSV or an updated protocol book and review the outcomes on the phone.
+8. **Offline visits, optional account.** Load the register, tick visits and reopen them without signing in. Sign in only to sync completion or undo events when connected. Sharing queued alerts is a separate manual action.
+9. **Test a question file:** in the About tab, load a question CSV and review the outcomes on the phone.
 
 <details>
 <summary>More screenshots</summary>
@@ -68,9 +68,11 @@ flowchart LR
     Q[Question] --> N[Normalise<br/>Hinglish, Devanagari,<br/>SMS spellings, Indian digits]
     N --> D{1. Danger-sign rules<br/>pure code, run first}
     D -- match --> R[REFER IMMEDIATELY<br/>+ ESC section]
-    D -- no match --> F{2. Refusal rules<br/>or no evidence}
+    D -- no match --> W{Second check:<br/>wording like known<br/>danger reports?}
+    W -- yes --> R
+    W -- no --> F{2. Refusal rules<br/>or no evidence}
     F -- refuse --> M[Outside my protocol book,<br/>ask the Medical Officer]
-    F -- in scope --> B[3. BM25 over 107 sections]
+    F -- in scope --> B[3. BM25 over 107 sections<br/>+ similar example questions]
     B --> A[Quoted protocol sentences<br/>+ top 2 sections cited]
 ```
 Design, scoring strategy and build steps: [`FULL_CODE/docs/PLAN.md`](FULL_CODE/docs/PLAN.md). Every decision and the rejected alternative: [`FULL_CODE/docs/decisions.md`](FULL_CODE/docs/decisions.md).
@@ -82,20 +84,21 @@ Design, scoring strategy and build steps: [`FULL_CODE/docs/PLAN.md`](FULL_CODE/d
 | Microphone | Optional on-device voice input (no network fallback) |
 | Internet | Supabase sign-in, recovery and visit progress sync in configured builds. Questions, book searches and visit calculations run locally |
 
-Guest mode opens immediately. Visits requires a configured account. The Android bundle contains the protocol book and register column names only. No household rows are preloaded.
+Everything except sync works without an account. The Android bundle contains the protocol book and register column names only. No household rows are preloaded.
 
 ## Results (measured)
 | Measure | Value |
 |---|---|
 | Official `evaluate.py`, dev set | **1.0000**, escalation gate **PASS** (organisers' baseline: 0.3068). Dev has 40 questions and was used for tuning, so treat it as a regression check, not a forecast. |
 | Components on dev | escalation recall 1.000 · false escalation 0.000 · refusal 1.000 · citation 1.000 · key facts 1.000 · visit list 1.000 |
-| Answers on new wording | A fresh set of 195 unseen questions (written by an independent agent, scored before any change) gave refusal 0.92, citation 0.65, key facts 0.70. The 211-question set we tuned on gives 1.00. See [evaluation notes](FULL_CODE/docs/eval_results.md). |
-| Footprint | 0 MB model. Laptop median 10.6 ms, p95 16.2 ms, peak RAM 85.9 MB (i3-1005G1). APK about 4.9 MB, microphone and internet permissions. Device measurements are in [footprint.md](FULL_CODE/docs/footprint.md); the latest build has not been measured on a phone yet. |
-| Offline | Ask and Book work from first launch. After signing in, you can reopen your own saved register offline. |
+| **Unseen questions, 2026-12-17** | New hidden set of 240 questions by an independent writer: danger recall **0.943** (v1.9.0: 0.714), false escalation 0.106, refusal 0.929, citation 0.752, key facts 0.692. `npm run score:holdout`. |
+| Earlier unseen set | A fresh set of 195 unseen questions (written by an independent agent, scored before any change) gave refusal 0.92, citation 0.65, key facts 0.70. The 211-question set we tuned on gives 1.00. See [evaluation notes](FULL_CODE/docs/eval_results.md). |
+| Footprint | 0.96 MB of trained word weights, no neural model. Laptop median about 10 to 14 ms, peak RAM about 110 MB (i3-1005G1). APK about 3.8 MB, microphone and internet permissions. Device measurements are in [footprint.md](FULL_CODE/docs/footprint.md); the latest build has not been measured on a phone yet. |
+| Offline | Ask, Book and Visits work from first launch in airplane mode, without an account. |
 
 ## Using the app
-- **Language:** tap the globe at the top right. Menus, buttons, danger-card headers and instructions change language. **Protocol answers stay in English**: the protocol text is the only allowed source, and translating clinical sentences ourselves could change a number. You can type questions in Hindi, Hinglish or English (Telugu and Tenglish questions are only partly understood).
-- **Your own register.** Sign in under Visits and choose *Load my register (CSV)*. Include unique member_id and dob fields. Use only synthetic files. Open a saved register explicitly after restarting. Removing a CSV leaves progress records intact.
+- **Language:** tap the language name at the top right. Menus, buttons, danger-card headers and instructions change language. **Protocol answers stay in English**: the protocol text is the only allowed source, and translating clinical sentences ourselves could change a number. You can type questions in Hindi, Hinglish or English (Telugu and Tenglish questions are only partly understood).
+- **Your own register.** Under Visits choose *Load my register (CSV)*. Include unique member_id and dob fields. Use only synthetic files. The saved register reopens by itself. Removing a CSV leaves progress records intact.
 - **Records to send later.** Signed-in alerts can include typed questions. Review the local queue before sharing a CSV. Automatic sync excludes question text, names, villages and raw register files. Manual delivery confirmation only clears the shared queue.
 
 ## Safety and responsibility
@@ -105,7 +108,7 @@ Guest mode opens immediately. Visits requires a configured account. The Android 
 
 ## Known limits
 - Tested on an Android emulator, not yet on a real low-end phone. The release APK is signed with the Android debug key (sideload build).
-- New phrasing can cause missed or unnecessary referrals. On independent batches 6, 7 and 8, recall before tuning was 56%, 83% and 90%. In a separate final validation set, the app missed 11/100 danger cases and escalated 6/100 routine cases. Telugu support remains partial. Use synthetic examples only.
+- New phrasing can cause missed or unnecessary referrals. On independent batches 6, 7 and 8, recall before tuning was 56%, 83% and 90%. On the newest hidden set the app missed 4 of 70 danger cases and wrongly escalated about 11% of routine questions. Telugu support remains partial. Use synthetic examples only.
 - Common English and Roman Hindi readings are supported. Unusual number words and mixed units may still fail.
 - Voice input (stretch goal) is built as **on-device dictation only** (Android 12+ with an offline recognizer installed; no network fallback; the transcript is never submitted automatically) and has not been tested on hardware. The send-later queue hands records to WhatsApp/SMS/email by the user's own tap. Supabase visit sync runs when signed in and has been tested against a mock server and the sign-in error path of a real project, not yet with a confirmed account on a phone.
 - Translations of the app's own wording (Hindi, Telugu, Hinglish, Tenglish) were written by an AI and should be checked by a native speaker, especially the red danger-card lines.
@@ -132,7 +135,7 @@ The organisers' data pack is **not** in this repository (see Setup).
 ## Setup
 1. **Node.js 22 or newer** (free). The engine, tests and laptop demo need nothing else: **no npm packages at runtime**.
 2. **Data:** unzip the organisers' HC-05 pack at the project root, unchanged. The folder may be called `H5_Frontline_Health_Worker_Companion/` (as it unzips) or `pack/`; the scripts find either. It must contain `data/protocols/`, `data/questions_*.csv`, `data/household_register.csv` and `evaluate.py`. It is git-ignored.
-3. **Models:** none to download. The assistant uses fixed rules, keyword search (BM25) and quoted protocol sentences.
+3. **Models:** none to download. Two small weight files are in `rules/` (`npm run train` rebuilds them). The rest is fixed rules, keyword search (BM25) and quoted protocol sentences.
 4. Optional, to run the official scorer: **uv** (free), which installs pandas + numpy into a throwaway environment.
 5. Optional, to build the APK: **Android Studio** (free) for the Android SDK and its bundled Java (`jbr`).
 
@@ -155,6 +158,10 @@ npm run submit:dev; npm run score:dev
 Line-by-line dev report, and the blind answer set:
 ```powershell
 npm run report; npm run score:blind; npm run score:danger
+```
+Test the whole app like a user, in headless Edge or Chrome:
+```powershell
+npm run build:app; npm run e2e
 ```
 Laptop demo of the app (then open http://127.0.0.1:8080):
 ```powershell
@@ -191,7 +198,7 @@ To configure an Android or browser build for a Supabase project, follow these st
 4. For Google, create a Web OAuth client in Google Cloud. Add the callback shown by the Supabase Google provider as an authorized redirect URI. Enter the client ID and secret only in the Supabase dashboard and enable Google. Use the external browser on Android. See [Google setup](https://supabase.com/docs/guides/auth/social-login/auth-google).
 5. Run `npm run build:app`, copy the assets with `npx cap copy android` and rebuild. Without configuration, guest features remain available. Confirm the email address when prompted before signing in.
 
-**How progress works.** Each profile uses the Supabase project and authenticated user ID. The app starts empty and opens a CSV only on request. The same parsed file produces a stable account-specific register ID. Use the same file on another device to recover visit progress. Earlier unscoped local records remain separate and never upload automatically. Reimport the CSV to start using a profile.
+**How progress works.** Each profile uses the Supabase project and authenticated user ID. The same parsed file produces a stable account-specific register ID. Use the same file on another device to recover visit progress. Earlier unscoped local records remain separate and never upload automatically. Reimport the CSV to start using a profile.
 
 Signed-in changes queue locally and sync after a brief delay, on reconnect, on resume, and every two minutes while the app is active. A closed app waits for the next launch. Use the account menu to pause automatic sync, check the last sync, sync manually or sign out. Visit events contain member ID, task, due date, completion or undo, timestamp, event ID and register ID. The latest device timestamp wins for a visit. Keep device clocks accurate.
 

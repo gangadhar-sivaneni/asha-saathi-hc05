@@ -52,6 +52,22 @@ Apply aliases only during retrieval, after danger and refusal decisions. Rerank 
 
 Use Capacitor's native inset handling with adjustResize. Configure edge-to-edge before bridge creation so the plugin can handle cutouts, system bars and the keyboard. Reserve a separate layout row for tabs instead of guessing their height. Keep native offline speech opt-in and display a recovery message for unsupported devices. Typed edits cancel outstanding transcripts.
 
+## 2026-12-17 · Changeable protocol library
+
+- **Users can add, replace, delete and restore protocol documents on the phone** (`core/library.js`, Book tab). Saved in local storage, shared by all accounts on the phone. Every change shows a review first. .md and .txt only: PDF and Word would need a parser larger than the app.
+- **Fixed rules follow the loaded text** (`core/edition.js`). Numbers in ESC sections are aligned with the original by the words around them, and the same number moves in the rule. `rules/baseline.json` holds the original numbers and hashes, not protocol text. Visit rules are read from the VIS tables (`visRules`); an unreadable table keeps its earlier rules.
+- **New danger signs** become rules made of the sign's own words, matched across languages through `rules/lexicon.json`.
+- **Safety floor:** deleting text never switches off a built-in danger check. Rejected: letting a deletion disable checks, because one wrong tap could hide an emergency.
+- **Trained section chooser** (`core/chooser.js`): tuning-set citation 0.77 to 0.82. A version built on the phone from the loaded book gave no gain. It is skipped when an added document covers the question.
+
+## 2026-12-17 · Second danger check, example questions, offline Visits
+
+- **Second danger check** (`core/net.js`, `rules/net.json`, trained by `npm run train`): a logistic regression over words and word pairs that runs only when no fixed rule fired and can only add a referral. ESC-1.2 says to treat an uncertain sign as present. Rejected: more hand-written phrases (each new blind batch still found new wording) and a neural model (size, latency). Threshold 0.35 was chosen on dev and the tuning half. Refusal matches need 0.5 and a counted breathing rate that passed the fixed cut-offs needs 0.6.
+- **Information questions** about a sign ("kitne se upar maante hain") are answered, not escalated, unless the text mentions a real person or reading (`asksAbout` in `core/rules.js`). It hides 0 of 1,295 known danger cases.
+- **Example questions** (`rules/examples.json`) help choose the section. Answer text still comes only from the protocol. Dev and test questions are not in it.
+- **Visits works without an account.** The brief requires an offline core path. Guest data stays on the phone under its own key and is never copied into an account. Supersedes the 2026-12-16 sign-in gate.
+- **App wording:** the user asked to remove the training and fictional-data notices from the app. README keeps the synthetic-data statement because the brief requires it.
+
 ## 2026-12-17 · Interface icons and styling
 
 Inline a small set of Lucide icons (ISC) as an SVG sprite in `index.html`. Rejected an icon font or npm icon package: both add weight or a runtime dependency. Keep the system font so Hindi and Telugu render without bundling fonts. Rewrote the stylesheet instead of adding another override layer.

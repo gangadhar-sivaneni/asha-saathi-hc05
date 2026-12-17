@@ -2,6 +2,10 @@
   "today": "2026-10-26",
   "min_score": 3,
   "fuzzy_min_len": 8,
+  "net_threshold": 0.3,
+  "net_threshold_strict": 0.5,
+  "net_threshold_bp": 0.8,
+  "net_threshold_reading": 0.8,
   "negatable": ["FEVER", "FOUL", "FITS", "HEADACHE", "BREATH", "JAUNDICE", "PALE_WORD", "CHEST_FEEL", "HYPO_SIGNS", "BLEED", "BLOOD_WORD", "VOMIT_WORD", "SWELL", "UNCON", "LETHARGIC", "CONFUSED", "NAVEL_BAD", "SUNKEN", "PINCH", "STIFFNECK", "VISION", "FACE_SWELL", "CRY", "PALLOR_SEVERE", "PALM_PALLOR"],
   "esc_not_a_sign": {
     "ESC-1.1": "the referral instruction itself (what to do), not a sign",

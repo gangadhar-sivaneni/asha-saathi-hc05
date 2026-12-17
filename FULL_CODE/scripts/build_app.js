@@ -11,13 +11,15 @@ const { pack, data, ...bundle } = load();
 // Fail the build on incomplete HC-05 inputs instead of shipping a partial book.
 const { sections, escalation, refusal, register } = bundle;
 const ids = new Set(sections.map(s => s.id));
-if (new Set(sections.map(s => s.doc)).size !== 9 || sections.length !== 107 ||
-    ids.size !== sections.length || sections.some(s => !s.id || !s.title || !s.text.trim()) ||
+if (!sections.length || ids.size !== sections.length || sections.some(s => !s.id || !s.title || !s.text.trim()) ||
     !escalation.length || !refusal.length || !register.length) {
   throw new Error('Incomplete HC-05 pack or rules. Check protocols, register and rules before packaging.');
 }
+const missing = bundle.baseline.ids.filter(id => !ids.has(id)), extra = [...ids].filter(id => !bundle.baseline.ids.includes(id));
+if (missing.length || extra.length) console.warn(`NOTE: protocols differ from the original book. Missing: ${missing.join(', ') || '-'}. New: ${extra.join(', ') || '-'}`);
 bundle.registerColumns = Object.keys(register[0]);
 delete bundle.register;
+bundle.vis = JSON.parse(readFileSync(join(CODE, 'rules', 'vis_rules.json'), 'utf8')); // original values; the app re-reads the tables itself
 writeFileSync(join(www, 'bundle.json'), JSON.stringify({ built_at: new Date().toISOString(), ...bundle }));
 console.log(`app/www ready: ${bundle.sections.length} sections, ${bundle.escalation.length} danger rules, no household rows`);
 

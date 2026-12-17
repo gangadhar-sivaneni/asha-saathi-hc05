@@ -37,48 +37,51 @@
     <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
     <symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
     <symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
   </svg>
   <template id="icon"><svg aria-hidden="true"><use/></svg></template>
 
   <header><div class="bar">
-    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0a6b54"/><path d="M22 13v22M11 24h22" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/><circle cx="36" cy="12" r="4.5" fill="#f2a654"/></svg><h1>ASHA Saathi <small data-t="ready"></small></h1></div>
+    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0a6b54"/><path d="M22 13v22M11 24h22" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/><circle cx="36" cy="12" r="4.5" fill="#f2a654"/></svg><h1>ASHA Saathi</h1></div>
     <select id="lang" aria-label="Language"></select>
     <button id="account" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-user"/></svg></button>
   </div></header>
   <dialog id="profile" aria-labelledby="profileTitle">
-    <div class="profileHead"><h2 id="profileTitle" data-t="profile"></h2><button id="closeProfile" type="button" autofocus aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
-    <div id="syncBox" class="sync">
+    <div class="profileHead"><button id="closeProfile" type="button" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button><h2 id="profileTitle" data-t="profile"></h2></div>
+    <div id="syncBox">
+      <div class="welcome" id="welcome"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0a6b54"/><path d="M22 13v22M11 24h22" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/><circle cx="36" cy="12" r="4.5" fill="#f2a654"/></svg><h2 data-t="welcome"></h2><p data-t="loginLead"></p></div>
       <p id="noService" data-t="noService" hidden></p>
       <p id="syncMsg" role="status" aria-live="polite"></p>
       <form id="syncForm">
-        <p class="meta" data-t="guestInfo"></p>
-        <button type="button" class="btn ghost" id="google" data-t="google"></button>
-        <details class="emailOptions" id="emailOptions">
-          <summary data-t="emailOption"></summary>
-        <label class="field"><span data-t="sync_email"></span><input id="syEmail" type="email" autocomplete="username" required></label>
-        <label class="field"><span data-t="sync_pass"></span><input id="syPass" type="password" autocomplete="current-password" minlength="6" required></label>
+        <label class="field"><span data-t="sync_email"></span><span class="input"><svg aria-hidden="true"><use href="#i-mail"/></svg><input id="syEmail" type="email" autocomplete="username" required></span></label>
+        <label class="field"><span data-t="sync_pass"></span><span class="input"><svg aria-hidden="true"><use href="#i-lock"/></svg><input id="syPass" type="password" autocomplete="current-password" minlength="6" required><button type="button" id="showPass" aria-pressed="false"><svg aria-hidden="true"><use href="#i-eye"/></svg></button></span></label>
         <button type="button" class="textBtn" id="forgot" data-t="forgot"></button>
         <button type="submit" class="btn" id="syIn" data-t="sync_in"></button>
-        <button type="button" class="btn ghost" id="syUp" data-t="sync_up"></button>
-        </details>
-        <p class="meta" data-t="sync_hint"></p>
+        <button type="button" class="btn soft" id="syUp" data-t="sync_up"></button>
+        <p class="or"><span data-t="or"></span></p>
+        <button type="button" class="btn ghost" id="google"><svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-t="google"></span></button>
+        <button type="button" class="textBtn center" id="guest" data-t="guest"></button>
       </form>
       <form id="resetForm" hidden>
-        <label class="field"><span data-t="newPass"></span><input id="newPass" type="password" minlength="6" autocomplete="new-password" required></label>
+        <label class="field"><span data-t="newPass"></span><span class="input"><svg aria-hidden="true"><use href="#i-lock"/></svg><input id="newPass" type="password" minlength="6" autocomplete="new-password" required></span></label>
         <button class="btn" data-t="changePass"></button>
       </form>
       <div id="syncUser" hidden>
         <p id="syncAs"></p>
-        <label class="toggle"><input type="checkbox" id="autoSync"><span data-t="automatic"></span></label>
-        <p class="meta" data-t="sync_hint"></p>
+        <label class="toggle"><span data-t="automatic"></span><input type="checkbox" id="autoSync"></label>
         <p id="syncState"></p>
         <div class="actions">
           <button class="btn" id="syNow" data-t="sync_now"></button>
           <button class="btn ghost" id="syOut" data-t="sync_out"></button>
         </div>
+        <p class="meta" data-t="sync_hint"></p>
       </div>
     </div>
   </dialog>
+  <dialog id="sheet" aria-labelledby="sheetTitle"><h2 id="sheetTitle"></h2><div id="sheetBody"></div></dialog>
 
   <nav role="tablist">
     <button role="tab" data-tab="ask" aria-selected="true"><svg aria-hidden="true"><use href="#i-ask"/></svg><span data-t="tab_ask"></span></button>
@@ -89,7 +92,7 @@
 
   <main>
     <div class="scene">
-      <div><p class="eyebrow" data-t="guide"></p><h2 id="pageTitle" tabindex="-1" data-t="q_label"></h2><p class="sub" data-t="app_sub"></p></div>
+      <div><h2 id="pageTitle" tabindex="-1" data-t="q_label"></h2><p class="sub" data-t="app_sub"></p></div>
       <svg class="worker" viewBox="78 4 106 136" fill="none" aria-hidden="true">
         <g transform="translate(74 0)">
           <path fill="#133942" d="M28 84Q20 72 31 50C25 17 55 7 70 21Q98 20 91 62L102 97Z"/>
@@ -154,18 +157,12 @@
           <button type="button" data-topic="NCD"><i><svg aria-hidden="true"><use href="#i-heart-pulse"/></svg></i><span data-t="NCD"></span></button>
           <button type="button" data-topic="CHD"><i><svg aria-hidden="true"><use href="#i-thermometer"/></svg></i><span data-t="CHD"></span></button>
         </div>
-        <p class="note"><svg aria-hidden="true"><use href="#i-shield-check"/></svg><span><b data-t="demo"></b><span data-t="note"></span></span></p>
+        <p class="note"><svg aria-hidden="true"><use href="#i-shield-check"/></svg><span><span data-t="note"></span></span></p>
       </div>
     </section>
 
     <section id="visits" role="tabpanel" hidden>
-      <div id="visitGate" class="panel">
-        <i><svg aria-hidden="true"><use href="#i-lock"/></svg></i>
-        <h3 data-t="privateVisits"></h3>
-        <p data-t="guestInfo"></p>
-        <button class="btn" id="visitLogin" data-t="sync_in"></button>
-      </div>
-      <div id="workspace" hidden>
+      <div id="workspace">
       <button id="who" aria-haspopup="dialog"></button>
       <p id="regSource"></p>
       <p id="regMsg" class="meta" role="status"></p>
@@ -180,9 +177,7 @@
       </div>
       <div class="tools">
       <details class="data"><summary><svg aria-hidden="true"><use href="#i-folder-open"/></svg><span data-t="data"></span></summary>
-      <p class="meta" data-t="demo"></p>
       <div class="actions">
-        <button type="button" class="btn" id="reopen" data-t="reopen" hidden></button>
         <button type="button" class="btn" id="regLoad" data-t="reg_load"></button>
         <button type="button" class="btn ghost" id="regReset" data-t="reg_reset" hidden></button>
         <input type="file" id="regFile" accept=".csv,text/csv,text/plain" hidden>
@@ -217,24 +212,25 @@
       <label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="lookup" data-t-ph="bookSearch" autocomplete="off"></label>
       <div class="lineHead"><select id="topic"></select><strong id="matches" role="status"></strong></div>
       <button class="reset" id="bookReset" data-t="reset" hidden></button>
+      <p id="bookMsg" class="meta" role="status" hidden></p>
       <p id="noSections" data-t="bookEmpty" hidden></p>
       <div id="chapters"></div>
-      <p class="meta" data-t="ab_note"></p>
+      <input hidden id="bookFile" type="file" multiple accept=".md,.txt,.markdown,text/plain,text/markdown">
+      <button type="button" class="btn soft wide" id="addDoc"><svg aria-hidden="true"><use href="#i-upload"/></svg><span data-t="addDoc"></span></button>
+      <p class="meta" data-t="docHelp"></p>
+      <button type="button" class="btn ghost wide" id="bookDefault" hidden data-t="bookDefault"></button>
     </section>
 
     <section id="about" role="tabpanel" hidden>
       <div id="stats" class="stats"></div>
-      <p class="note"><svg aria-hidden="true"><use href="#i-shield-check"/></svg><span><b data-t="demo"></b><span data-t="note"></span></span></p>
+      <p class="note"><svg aria-hidden="true"><use href="#i-shield-check"/></svg><span><span data-t="note"></span></span></p>
       <dl id="facts" class="panel"></dl>
       <details class="inputs">
         <summary><svg aria-hidden="true"><use href="#i-clipboard-list"/></svg><span data-t="files"></span></summary>
         <p class="meta" data-t="fileHelp"></p>
-        <input hidden id="bookFile" type="file" multiple accept=".md,.txt">
         <input hidden id="batchFile" type="file" accept=".csv">
         <div class="fileActions">
-          <button id="bookLoad" data-t="bookLoad"></button>
           <button id="batchLoad" data-t="batchLoad"></button>
-          <button id="bookDefault" hidden data-t="bookDefault"></button>
         </div>
         <p id="fileState" role="status"></p>
         <div id="batchPanel" hidden>

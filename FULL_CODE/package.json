@@ -1,12 +1,15 @@
 {
   "name": "hc05-asha-saathi",
-  "version": "1.9.0",
+  "version": "1.11.0",
   "private": true,
   "type": "module",
   "description": "HC-05 offline frontline health-worker companion (Zenith 2K26)",
   "scripts": {
     "test": "node --test tests/*.test.js",
     "rules": "node rules/escalation.src.mjs",
+    "train": "node scripts/train_net.js && node scripts/train_chooser.js",
+    "baseline": "node scripts/make_baseline.js",
+    "score:holdout": "node scripts/score_cases.js --file tests/holdout.json",
     "report": "node scripts/dev_report.js",
     "score:danger": "node scripts/score_danger.js",
     "score:blind": "node scripts/score_cases.js --file tests/answer_cases.json",
@@ -15,6 +18,7 @@
     "score:dev": "node scripts/score_dev.js",
     "build:app": "node scripts/build_app.js",
     "serve": "node scripts/serve.js",
+    "e2e": "node tests/e2e/run.mjs",
     "zip": "node scripts/make_zip.js"
   },
   "devDependencies": {

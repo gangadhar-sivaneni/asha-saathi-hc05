@@ -15,6 +15,17 @@ const SPELL = {
 // Emphasis words carry no meaning for matching; dropping them lets "hil hi nahi raha" match "hil nahi raha".
 const DROP = new Set(['hi', 'bhi', 'toh', 'to']); // not 'ekdum'/'bilkul': "ekdum safed" must stay stronger than "safed"
 
+// rules/lexicon.json turned round: local word -> English words. An English key also means itself.
+export function meaningsOf(lexicon) {
+  const m = new Map();
+  const put = (w, en) => m.set(w, [...new Set([...(m.get(w) ?? []), ...en])]);
+  for (const [key, local] of Object.entries(lexicon)) if (!key.startsWith('_')) {
+    for (const w of tokenize(local)) put(w, key.split(' '));
+    if (!key.includes(' ')) put(key, [key]);
+  }
+  return m;
+}
+
 export function clean(s) {
   return String(s ?? '')
     .normalize('NFKC')
@@ -58,13 +69,14 @@ function numericText(raw) {
   });
 }
 
+const variants = new WeakMap(); // tokenised synonyms, so thousands of calls do not re-tokenise them
 export function normalize(text, synonyms = {}) {
+  if (!variants.has(synonyms)) variants.set(synonyms, Object.entries(synonyms).map(([v, c]) => [tokenize(v), tokenize(c)]));
   const tokens = tokenize(text);
   const own = [...tokens];
-  for (const [variant, canonical] of Object.entries(synonyms)) {
-    const v = tokenize(variant);
+  for (const [v, canonical] of variants.get(synonyms)) {
     for (let i = 0; v.length && i + v.length <= own.length; i++) {
-      if (v.every((w, j) => own[i + j] === w) && !negatedAt(own, i + v.length)) { tokens.push(...tokenize(canonical)); break; }
+      if (v.every((w, j) => own[i + j] === w) && !negatedAt(own, i + v.length)) { tokens.push(...canonical); break; }
     }
   }
   return { raw: clean(text), numeric: numericText(clean(text)), tokens, joined: ` ${tokens.join(' ')} ` };

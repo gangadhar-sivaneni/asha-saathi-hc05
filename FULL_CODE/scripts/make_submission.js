@@ -15,6 +15,7 @@ const out = resolve(opt('out', join(ROOT, 'submission')));
 const t0 = performance.now();
 const ctx = load();
 const ask = makeAssistant(ctx);
+ask.warm(); // include the search data in start-up time, not in the first question
 const startup_ms = performance.now() - t0;
 
 const questions = readCSV(join(ctx.data, `questions_${split}.csv`));
@@ -35,8 +36,8 @@ const dirMB = d => readdirSync(d).reduce((a, f) => a + statSync(join(d, f)).size
 const sorted = [...lat].sort((a, b) => a - b);
 const pct = p => +(sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))] ?? 0).toFixed(3);
 const footprint = {
-  model_names: ['none: BM25 keyword retrieval + hard-coded danger-sign/refusal rules (no neural model)'],
-  model_size_mb: 0,
+  model_names: ['danger scorer (logistic regression, runs after the hard-coded danger rules)', 'section chooser (softmax regression)', 'no neural or generative model; answers are quoted from the protocol with BM25 search'],
+  model_size_mb: +(['net.json', 'chooser.json'].reduce((a, f) => a + statSync(join(CODE, 'rules', f)).size, 0) / 1048576).toFixed(2),
   data_size_mb: +(dirMB(join(ctx.data, 'protocols')) + dirMB(join(CODE, 'rules'))).toFixed(3),
   peak_ram_mb: +(process.resourceUsage().maxRSS / 1024).toFixed(1),
   median_latency_ms_cpu: pct(0.5),

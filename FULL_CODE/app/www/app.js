@@ -1,7 +1,8 @@
-import { checkedEdition, questionRows } from './core/imports.js';
+import { questionRows } from './core/imports.js';
+import { EMPTY, checkedState, codeOf, effects, planAdd, remove, restore, sectionsOf } from './core/library.js';
 import { makeAssistant } from './core/pipeline.js';
 import { plain } from './core/answer.js';
-import { visitList, parseDate } from './core/visits.js';
+import { visitList, visRules, parseDate } from './core/visits.js';
 import { parseRegister, exportCSV, remainingRecords } from './core/csv.js';
 import { syncEnabled, signIn, signUp, upload, refresh, SyncError, beginAuth, completeAuth, logout, updatePassword, digest, progressKey, mergeProgress, downloadProgress } from './core/sync.js';
 
@@ -46,6 +47,11 @@ const data = await fetch('bundle.json').then(r => r.json()).catch(error => {
 // Optional cloud sync: only active when the build ships a valid sync-config.json (see docs/supabase_setup.sql).
 const syncCfg = await fetch('sync-config.json').then(r => r.ok ? r.json() : null).catch(() => null);
 const t0 = performance.now();
+// The user's protocol changes belong to this phone, not to an account.
+const original = data.sections, visOriginal = data.vis;
+let library = checkedState(local.get('hc18:library', EMPTY));
+data.sections = sectionsOf(original, library);
+data.vis = visRules(data.sections, visOriginal).vis;
 let ask = makeAssistant(data);
 const startupMs = performance.now() - t0;
 const times = [];
@@ -66,10 +72,11 @@ const sessionKey = 'hc18:'+project+':session', flowKey = sessionKey+':flow';
 let session = project ? local.get(sessionKey,null) : null;
 if (!session?.uid || !session.access || !session.refresh || !session.email) session=null;
 const guestIcon = $('account').firstElementChild;
-const scoped = k => 'hc18:'+project+':'+session.uid+':'+k;
+// Without an account, data belongs to this phone ('guest') and is never copied into a later account.
+const scoped = k => 'hc18:'+project+':'+(session?.uid ?? 'guest')+':'+k;
 const store = {
-  get: (k,d) => session ? local.get(scoped(k),d) : d,
-  set: (k,v) => !!session && local.set(scoped(k),v)
+  get: (k,d) => local.get(scoped(k),d),
+  set: (k,v) => local.set(scoped(k),v)
 };
 let progress = store.get('progress',{});
 let custom=null, importID='';
@@ -101,8 +108,17 @@ let listening = false, attempt = 0;
 function micState(active) {
   listening = active;
   $('voice').setAttribute('aria-pressed',String(active));
-  $('voiceLabel').textContent = t(active ? 'listening' : 'speak');
+  // "Please wait" until the phone is really listening, so first words are not lost.
+  $('voiceLabel').textContent = t(active ? 'sync_wait' : 'speak');
 }
+let micReady = false, draft = '';
+const withDraft = text => [draft, text.trim()].filter(Boolean).join(' ');
+voice?.addListener?.('ready', () => {
+  if (!listening) return;
+  micReady = true;
+  $('voiceLabel').textContent = t('listening');
+});
+voice?.addListener?.('partial', ({ text }) => { if (listening) $('q').value = withDraft(text); });
 function stopListening() {
   attempt++;
   if (!listening) return;
@@ -110,8 +126,17 @@ function stopListening() {
   voice?.cancel?.().catch(() => {});
 }
 $('voice').addEventListener('click', async () => {
-  if (listening) { stopListening(); return; }
+  if (listening) {
+    // A second tap means "done": keep the words and finish now.
+    if (micReady && voice.stop) voice.stop().catch(() => {});
+    else stopListening();
+    return;
+  }
   $('q').blur();
+  micReady = false;
+  draft = $('q').value.trim();
+  last = null;
+  renderResult();
   const id = ++attempt;
   micState(true);
   $('voiceStatus').textContent = '';
@@ -125,9 +150,7 @@ $('voice').addEventListener('click', async () => {
     const result = await voice.listen({ language });
     if (id !== attempt) return;
     if (!result.text?.trim()) throw Error('silent');
-    $('q').value = [$('q').value.trim(), result.text.trim()].filter(Boolean).join(' ');
-    last = null;
-    renderResult();
+    $('q').value = withDraft(result.text);
     $('voiceStatus').textContent = t('review');
   } catch (err) {
     const key = {permission:'micDenied', language:'micLanguage', silent:'micSilent', unavailable:'micUnavailable'}[err.message];
@@ -182,11 +205,80 @@ tabs.forEach((b, i) => {
     tabs.forEach(x => { x.tabIndex = x === b ? 0 : -1; });
     if (b.dataset.tab === 'book' && !$('chapters').childElementCount) renderBook();
     if (b.dataset.tab === 'about') renderAbout();
-    if (b.dataset.tab === 'visits' && !cachedList) renderVisits();
+    if (b.dataset.tab === 'visits') { openSaved(); if (!cachedList) renderVisits(); }
     pageTitle();
     document.querySelector('main').scrollTop = 0;
   });
 });
+
+// ---- Bottom sheets replace the phone's own list, calendar and confirm pop-ups.
+// The select or date input stays the source of truth; a button over it opens the sheet.
+function openSheet(title, ...body) {
+  stopListening();
+  $('sheetTitle').textContent = title;
+  $('sheetBody').replaceChildren(...body);
+  if (!$('sheet').open) $('sheet').showModal();
+  $('sheetBody').querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest' });
+}
+for (const d of [$('sheet'), $('profile')]) d.addEventListener('click', e => { if (e.target === d) d.close(); });
+const fieldName = el => el.closest('label')?.querySelector('span')?.textContent || el.ariaLabel;
+function choose(el, value) {
+  $('sheet').close();
+  if (el.value === value) return;
+  el.value = value;
+  el.dispatchEvent(new Event('change', { bubbles: true }));
+}
+function openOptions(el) {
+  openSheet(fieldName(el), h('div', { class: 'options' }, [...el.options].map(o => {
+    const b = h('button', { type: 'button', onclick: () => choose(el, o.value) }, h('span', {}, o.textContent), o.selected && icon('check'));
+    b.setAttribute('aria-current', String(o.selected));
+    return b;
+  })));
+}
+function openCalendar(el, month = el.value.slice(0, 7)) {
+  const [y, m] = month.split('-').map(Number);
+  const iso = (dy, dm, dd) => new Date(Date.UTC(dy, dm - 1, dd)).toISOString().slice(0, 10);
+  const first = new Date(iso(y, m, 1)), count = new Date(Date.UTC(y, m, 0)).getUTCDate(), today = defaultDay();
+  const step = (n, name) => h('button', { type: 'button', class: name, ariaLabel: dateText(new Date(iso(y, m + n, 1)), { month: 'long', year: 'numeric' }),
+    onclick: () => openCalendar(el, iso(y, m + n, 1).slice(0, 7)) }, icon('chevron-right'));
+  openSheet(fieldName(el),
+    h('div', { class: 'month' }, step(-1, 'prev'), h('strong', {}, dateText(first, { month: 'long', year: 'numeric' })), step(1, 'next')),
+    h('div', { class: 'days' },
+      // 1 Feb 2026 is a Sunday.
+      [...Array(7)].map((_, i) => h('small', {}, dateText(new Date(iso(2026, 2, 1 + i)), { weekday: 'narrow' }))),
+      [...Array(first.getUTCDay())].map(() => h('span')),
+      [...Array(count)].map((_, i) => {
+        const day = iso(y, m, i + 1);
+        const b = h('button', { type: 'button', class: day === today ? 'today' : '', ariaLabel: dateText(new Date(day), { dateStyle: 'long' }),
+          onclick: () => choose(el, day) }, String(i + 1));
+        b.setAttribute('aria-current', String(day === el.value));
+        return b;
+      })));
+}
+const confirmSheet = (text, action, danger = false, detail = null) => new Promise(resolve => {
+  openSheet(text, ...[detail].filter(Boolean), h('div', { class: 'actions' },
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => $('sheet').close() }, t('closeAccount')),
+    h('button', { type: 'button', class: danger ? 'btn danger' : 'btn', onclick: () => { resolve(true); $('sheet').close(); } }, action)));
+  $('sheet').addEventListener('close', () => resolve(false), { once: true });
+});
+const pickers = ['lang', 'topic', 'village', 'worker', 'day', 'batchFilter'].map(id => {
+  const el = $(id), b = h('button', { type: 'button', onclick: () => el.type === 'date' ? openCalendar(el) : openOptions(el) });
+  const wrap = h('span', { class: 'pick' });
+  el.replaceWith(wrap);
+  wrap.append(el, b);
+  // Tapping the label text would open Android's own picker; send it to the sheet too.
+  wrap.closest('label')?.addEventListener('click', e => { if (!b.contains(e.target)) { e.preventDefault(); b.click(); } });
+  el.tabIndex = -1;
+  return [el, b];
+});
+// Android back button (see MainActivity): true means the app handled it.
+window.onBack = () => {
+  const open = [...document.querySelectorAll('dialog[open]')].pop();
+  if (open) open.close();
+  else if (document.body.dataset.page !== 'ask') $('tab-ask').click();
+  else return false;
+  return true;
+};
 
 // ---- Ask
 let last = null;
@@ -214,7 +306,7 @@ function renderResult() {
     : r.type === 'REFUSED'
       ? [h('p', { class: 'text' }, t('lead_REFUSED')), r.reason && h('p', { class: 'meta' }, r.reason)]
       : [h('p', { class: 'text', lang: 'en' }, withRows(r))];
-  const meta = r.type === 'ESCALATE' ? `${t('meta_ESCALATE')} ${r.rule_ids[0]}` : t(`meta_${r.type}`);
+  const meta = r.type === 'ESCALATE' ? (r.rule_ids[0] === 'SIMILAR' ? t('meta_ESCALATE') : `${t('meta_ESCALATE')} ${r.rule_ids[0]}`) : t(`meta_${r.type}`);
   $('result').replaceChildren(h('div', { class: `card ${r.type.toLowerCase()}` },
     h('div', { class: 'cardHead' }, h('i', {}, icon({ ESCALATE: 'triangle-alert', REFUSED: 'stethoscope', ANSWER: 'shield-check' }[r.type])),
       h('h2', {}, t('head_' + r.type))),
@@ -222,6 +314,7 @@ function renderResult() {
     r.escalate && h('div', { class: 'calls' }, [108, 102].map(n =>
       h('a', { href: 'tel:' + n }, icon('phone'), t('call', { n })))),
     r.sources.map(s => h('details', {}, h('summary', { lang: 'en' }, h('b', {}, s.id), h('span', {}, s.title)), sourceBody(s.text))),
+    r.escalate && !r.sources.length && h('p', { class: 'meta' }, t('builtInRule')),
     h('p', { class: 'meta' }, `${meta} · ${r.latency_ms.toFixed(1)} ${t('ms_phone')}`)));
 }
 $('askForm').addEventListener('submit', e => {
@@ -237,12 +330,14 @@ $('askForm').addEventListener('submit', e => {
   $('q').blur();
   $('result').focus({ preventScroll: true });
   requestAnimationFrame(() => $('result').scrollIntoView({ block: 'start' }));
-  if (session && last.escalate) saveQueue([...queue(), { time: new Date().toISOString(), source:sourceName(), kind: 'danger_alert', member_id: '', item: last.rule_ids[0], village: '', detail: `${q} | ${last.cited.join(' ')}` }]);
+  if (last.escalate) saveQueue([...queue(), { time: new Date().toISOString(), source:sourceName(), kind: 'danger_alert', member_id: '', item: last.rule_ids[0], village: '', detail: `${q} | ${last.cited.join(' ')}` }]);
 });
 
 // ---- Offline book. Render supplied text with DOM nodes, never as HTML.
 const chapter = section => section.id.split('-')[0];
-const topics = [...new Set(data.sections.map(chapter))];
+let topics = [...new Set(data.sections.map(chapter))];
+// Built-in topics have translated names; a document the user added has its own title.
+const topicName = code => (Object.hasOwn(STR.en, code) ? t(code) : library.docs[code]?.title ?? code);
 const TOPIC_ICON = { ANC: 'stethoscope', IMM: 'syringe', ESC: 'triangle-alert', HBNC: 'baby', NUT: 'ruler',
   NCD: 'heart-pulse', CHD: 'thermometer', SCP: 'signpost', VIS: 'calendar-days' };
 function sourceBody(text) {
@@ -275,9 +370,10 @@ function bookLabels() {
   $('topic').ariaLabel = t('topic');
   $('lookup').ariaLabel = t('bookSearch');
   $('topic').replaceChildren(h('option',{value:''},t('all')),
-    ...topics.map(id => h('option',{value:id},t(id))));
-  $('topic').value = current;
+    ...topics.map(id => h('option',{value:id},topicName(id))));
+  $('topic').value = topics.includes(current) ? current : '';
 }
+const isOriginal = code => original.some(s => codeOf(s) === code);
 function renderBook() {
   const query = $('lookup').value.trim().toLowerCase();
   const topic = $('topic').value;
@@ -286,17 +382,19 @@ function renderBook() {
     if (/^[a-z]+-\d+\.\d+$/i.test(query)) return (!topic || chapter(s) === topic) && s.id.toLowerCase() === query;
     const code = chapter(s);
     if (topic && code !== topic) return false;
-    const index = [s.id, t(code), s.title, s.group, data.keywords[s.id], s.text].join(' ').toLowerCase();
+    const index = [s.id, topicName(code), s.title, s.group, data.keywords[s.id], s.text].join(' ').toLowerCase();
     return terms.every(w => index.includes(w) || (Object.hasOwn(data.synonyms,w) && index.includes(data.synonyms[w])));
   });
   $('matches').textContent = t('sections',{n:matches.length});
   $('bookReset').hidden = !topic && !query;
   $('noSections').hidden = !!matches.length;
+  $('noSections').textContent = t(data.sections.length ? 'bookEmpty' : 'noBook');
   $('chapters').replaceChildren(...topics.flatMap(code => {
     const items = matches.filter(s => chapter(s) === code);
     if (!items.length) return [];
     const group = h('details',{class:'chapter '+code,open:!!(topic || query)},
-      h('summary',{},h('i',{},icon(TOPIC_ICON[code] ?? 'book-open')),h('span',{},t(code),h('small',{},`${code} · ${t('sections',{n:items.length})}`))));
+      h('summary',{},h('i',{},icon(TOPIC_ICON[code] ?? 'book-open')),h('span',{},topicName(code),h('small',{},[code, t('sections',{n:items.length}),
+        library.docs[code] && t(isOriginal(code) ? 'changedByYou' : 'addedByYou')].filter(Boolean).join(' · ')))));
     for (const s of items) {
       const leaf = h('details',{class:'leaf'},h('summary',{lang:'en'},h('b',{},s.id),s.title));
       leaf.addEventListener('toggle', () => {
@@ -304,6 +402,9 @@ function renderBook() {
       });
       group.append(leaf);
     }
+    group.append(h('div',{class:'docActions'},
+      library.docs[code] && isOriginal(code) && h('button',{type:'button',onclick:() => restoreDoc(code)},t('restoreDoc')),
+      h('button',{type:'button',class:'danger',onclick:() => deleteDoc(code)},icon('trash-2'),t('delDoc'))));
     return [group];
   }));
 }
@@ -328,9 +429,11 @@ const visited = key => progress[key]?.kind === 'visit_done';
 let cachedList = null;
 const STATUS = { overdue: 'st_overdue', due_today: 'st_due_today', due_this_week: 'st_due_this_week' };
 
+const dateText = (date, opts) =>
+  new Intl.DateTimeFormat({ hi: 'hi-IN', te: 'te-IN' }[lang] ?? 'en-IN', { timeZone: 'UTC', ...opts }).format(date);
 // "2026-10-26" -> weekday / day / month block. Dates are calendar days, so format in UTC.
 function dateBlock(iso) {
-  const part = opts => new Intl.DateTimeFormat({ hi: 'hi-IN', te: 'te-IN' }[lang] ?? 'en-IN', { timeZone: 'UTC', ...opts }).format(new Date(iso));
+  const part = opts => dateText(new Date(iso), opts);
   return h('time', { dateTime: iso }, h('span', {}, part({ weekday: 'short' })), h('b', {}, part({ day: 'numeric' })), h('span', {}, part({ month: 'short' })));
 }
 
@@ -362,7 +465,6 @@ for (const button of $('completion').children) button.onclick = () => {
 function renderVisits() {
   $('filters').hidden = $('visitResults').hidden = !custom;
   $('workspace').classList.toggle('empty',!custom);
-  $('reopen').hidden = !!custom || !store.get('hasRegister',false);
   if (!custom) document.querySelector('.data').open = true;
   cachedList ??= visitList(register(), data.vis, $('day').value || defaultDay());
   const term = $('search').value.trim().toLowerCase();
@@ -397,7 +499,7 @@ function renderVisits() {
       const box = h('input', { type: 'checkbox', checked: visited(key),
         ariaLabel: [t('visited'), v.name || v.member_id, v.due_item].join(' ') });
       box.addEventListener('change', () => {
-        if (!session || !custom || !box.isConnected) return;
+        if (!custom || !box.isConnected) return;
         const updated = queue().filter(r => r.visitKey !== key);
         const row = {id:crypto.randomUUID(),time:new Date(Math.max(Date.now(),
           (Date.parse(progress[key]?.time)||0)+1)).toISOString(),source:sourceName(),
@@ -435,15 +537,14 @@ $('regLoad').addEventListener('click', () => $('regFile').click());
 $('regFile').addEventListener('change', async () => {
   const file = $('regFile').files[0];
   $('regFile').value = '';
-  if (!file || !session) return;
+  if (!file) return;
   const owner=epoch;
   $('regLoad').disabled = $('regReset').disabled = true;
   try {
     const next = parseRegister(await file.text(), parseDate, data.vis);
     if (owner!==epoch) return;
-    const id='csv-'+await digest(JSON.stringify([session.uid,next]));
+    const id='csv-'+await digest(JSON.stringify([session?.uid ?? 'guest',next]));
     if (owner!==epoch || !store.set('register',{id,rows:next})) return;
-    store.set('hasRegister',true);
     importID=id;
     custom = next;
     cachedList = null;
@@ -458,16 +559,17 @@ $('regFile').addEventListener('change', async () => {
     $('regLoad').disabled = $('regReset').disabled = false;
   }
 });
-$('reopen').onclick=()=>{
+function openSaved() {
   const saved=store.get('register',null);
-  if(!saved?.rows?.length)return;
+  if(custom || !saved?.rows?.length)return;
   custom=saved.rows; importID=saved.id; cachedList=null;
   clearFilters(); fillVillages(); renderVisits(); document.querySelector('.data').open=false; schedule(0);
-};
-$('regReset').addEventListener('click', () => {
-  if (!window.confirm(t('removeConfirm'))) return;
+}
+$('regReset').addEventListener('click', async () => {
+  const owner = epoch;
+  if (!await confirmSheet(t('removeConfirm'), t('reg_reset')) || owner !== epoch) return;
   if (!store.set('register', null)) return;
-  store.set('hasRegister',null); importID='';
+  importID='';
   custom = cachedList = null;
   clearFilters();
   $('day').value = defaultDay(); $('regMsg').textContent = '';
@@ -533,10 +635,13 @@ $('qShare').onclick = async () => {
     renderQueue();
   }
 };
-$('qSent').onclick = () => {
+$('qSent').onclick = async () => {
   const current = queue(), remaining = remainingRecords(current,shared);
   const n = current.length - remaining.length;
-  if (!sharing && n && window.confirm(t('confirm',{n})) && saveQueue(remaining)) {
+  const owner = epoch;
+  if (sharing || !n || !await confirmSheet(t('confirm',{n}), t('q_sent')) || owner !== epoch) return;
+  // Recompute: a visit may have been ticked or synced while the sheet was open.
+  if (saveQueue(remainingRecords(queue(), shared))) {
     shared = [];
     renderQueue();
   }
@@ -562,10 +667,14 @@ function renderSync() {
   $('noService').hidden = on;
   $('syncForm').hidden = !on || !!session || !!recovery;
   $('resetForm').hidden = !recovery;
+  $('welcome').hidden = !!session;
+  $('profileTitle').hidden = !session;
   $('syncUser').hidden = !session;
-  $('visitGate').hidden = !!session;
-  $('workspace').hidden = !session;
-  if (!session) $('syncAs').textContent = $('syncState').textContent = $('who').textContent = '';
+  if (!session) {
+    $('syncAs').textContent = $('syncState').textContent = '';
+    $('who').hidden = !on;
+    $('who').replaceChildren(h('span', {class: 'whoInfo'}, h('strong', {}, t('sync_in')), h('small', {}, t('loginLead'))));
+  }
   $('account').ariaLabel = t('profile');
   $('closeProfile').ariaLabel = t('closeAccount');
   $('account').classList.toggle('active',!!session);
@@ -577,6 +686,7 @@ function renderSync() {
       syncMsg === 'sync_err' || syncMsg === 'sync_err_net' ? t(syncMsg) :
       pending ? t('q_count',{n:pending}) : lastTime ? t('lastSync',{time:new Date(lastTime).toLocaleString()}) : t('q_empty');
     $('syncAs').textContent = t('sync_as',{email:session.email});
+    $('who').hidden = false;
     $('who').replaceChildren(h('span', {class: 'whoInfo'}, h('strong', {}, session.email), h('small', {}, status)));
     $('syncState').textContent = status;
     $('autoSync').checked = store.get('auto',true);
@@ -608,7 +718,6 @@ function switchUser(next) {
   clearFilters();
   stopListening();
   $('syncForm').reset();
-  $('emailOptions').open = false;
   $('resetForm').reset();
   $('day').value = defaultDay();
   $('lookup').value = $('topic').value = '';
@@ -616,7 +725,7 @@ function switchUser(next) {
   $('regFile').value = '';
   $('onlineQueue').hidden = true;
   for (const el of document.querySelectorAll('#workspace details')) el.open=false;
-  switchEdition(bundled);
+  clearBatch();
   fillVillages(); renderVisits(); renderQueue(); renderAbout();
   setSyncMsg('');
   $('profile').close();
@@ -688,9 +797,15 @@ $('resetForm').onsubmit = async e => {
   } catch(e) { fail(e); }
   finally { working=false; renderSync(); }
 };
-$('account').onclick = $('visitLogin').onclick = $('who').onclick = openProfile;
-$('closeProfile').onclick = () => $('profile').close();
+$('account').onclick = $('who').onclick = openProfile;
+const showPassword = on => {
+  $('syPass').type = on ? 'text' : 'password';
+  $('showPass').setAttribute('aria-pressed', String(on));
+};
+$('showPass').onclick = () => showPassword($('syPass').type === 'password');
+$('closeProfile').onclick = $('guest').onclick = () => $('profile').close();
 $('profile').onclose = () => {
+  showPassword(false);
   $('syPass').value=$('newPass').value='';
   if (!working && recovery) { recovery=null; setSyncMsg(''); }
 };
@@ -780,19 +895,18 @@ function renderAbout() {
   const mid = Math.floor(sorted.length / 2);
   const med = sorted.length ? ((sorted[mid] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2).toFixed(1) : '-';
   const facts = [
-    ['version', '1.9.0'],
+    ['version', '1.11.0'],
     ['ab_net', t('ab_net_v')], ['ab_model', t('ab_model_v')],
     ['ab_refusal', data.refusal.length],
     ['ab_register', register().length], ['ab_start', `${startupMs.toFixed(1)} ms`],
     ['ab_last', times.map(x => x.toFixed(1)).join(', ') || '-'], ['ab_median', `${med} ms`], ['ab_built', data.built_at],
   ];
-  $('stats').replaceChildren(...[['ab_docs', topics.length], ['ab_sections', data.sections.length], ['ab_rules', data.escalation.length]]
+  $('stats').replaceChildren(...[['ab_docs', topics.length], ['ab_sections', data.sections.length], ['ab_rules', data.escalation.length + ask.edition.signs.length]]
     .map(([k, v]) => h('p', {}, h('strong', {}, String(v)), t(k))));
   $('facts').replaceChildren(...facts.map(([k, v]) => h('div', {}, h('dt', {}, t(k)), h('dd', {}, String(v)))));
 }
 
-// Temporary judge files stay in memory. Never enqueue batch questions.
-const bundled = data.sections;
+// A question file is checked in memory only. Its questions are never queued or saved.
 let results = [], busy = false, state = '';
 function fileStatus(key) {
   state = key;
@@ -823,17 +937,71 @@ function clearBatch() {
   renderResult();
   fileStatus('');
 }
-function switchEdition(sections) {
-  const next = makeAssistant({...data,sections});
+// ---- Protocol library: add, replace, delete, restore. Saved first, then used, so a restart never shows another book.
+function applyLibrary(next) {
+  const sections = sectionsOf(original, next), changed = next.removed.length || Object.keys(next.docs).length;
+  const ready = makeAssistant({ ...data, sections }); // throws before anything is changed
+  if (!local.set('hc18:library', changed ? next : null)) return false;
+  library = next;
   stopListening();
   data.sections = sections;
-  ask = next;
+  data.vis = visRules(sections, visOriginal).vis;
+  ask = ready;
+  setTimeout(() => ready.warm(), 400);
+  topics = [...new Set(sections.map(chapter))];
+  cachedList = null;
   clearBatch();
-  $('edition').hidden = $('bookDefault').hidden = sections === bundled;
-  renderBook();
-  fileStatus(sections === bundled ? 'bookDefault' : 'edition');
+  libraryState();
+  renderVisits();
+  renderAbout();
+  return true;
 }
-$('bookDefault').onclick = () => switchEdition(bundled);
+function libraryState() {
+  $('edition').hidden = $('bookDefault').hidden = !library.removed.length && !Object.keys(library.docs).length;
+  for (const b of document.querySelectorAll('[data-topic]')) b.hidden = !topics.includes(b.dataset.topic);
+  $('bookCount').textContent = t('sections', { n: data.sections.length });
+  bookLabels();
+  renderBook();
+}
+let bookState = '';
+function bookStatus(key) {
+  bookState = key;
+  $('bookMsg').hidden = !key;
+  $('bookMsg').textContent = key ? t(key) : '';
+  $('bookMsg').classList.toggle('error', key === 'bookInvalid');
+}
+const use = next => { if (applyLibrary(next)) bookStatus('bookUpdated'); };
+async function deleteDoc(code) {
+  const text = t('deleteAsk', { name: topicName(code) }) + (code === 'ESC' ? ' ' + t('deleteSafe') : '');
+  if (await confirmSheet(text, t('delDoc'), true)) use(remove(original, library, code));
+}
+async function restoreDoc(code) {
+  if (await confirmSheet(`${t('restoreDoc')}: ${topicName(code)}`, t('restoreDoc'))) use(restore(library, code));
+}
+$('bookDefault').onclick = async () => { if (await confirmSheet(t('restoreAllConfirm'), t('bookDefault'))) use(EMPTY); };
+$('addDoc').onclick = () => $('bookFile').click();
+$('bookFile').onchange = async () => {
+  const files = [...$('bookFile').files];
+  $('bookFile').value = '';
+  if (!files.length || busy) return;
+  bookStatus('processing');
+  try {
+    if (files.length > 30 || files.reduce((n, f) => n + f.size, 0) > 2_000_000) throw Error('size');
+    const { next, changes } = planAdd(original, library, await Promise.all(files.map(async f => ({ name: f.name, text: await f.text() }))));
+    const e = effects({ ...data, visOriginal }, data.sections, sectionsOf(original, next));
+    bookStatus('');
+    const kind = { new: 'addNew', replace: 'addReplace', update: 'addUpdate' };
+    const line = (text, cls) => h('li', { class: cls ?? '' }, text);
+    // The worker sees every safety effect before the new text is used.
+    const ok = await confirmSheet(t('reviewAdd'), t('useDocs'), false, h('ul', { class: 'review' },
+      changes.map(c => line(t(kind[c.kind], { n: c.n, name: Object.hasOwn(STR.en, c.code) ? t(c.code) : c.title }))),
+      e.limits.map(x => line(t('limitLine', { a: x.from, b: x.to, id: x.section }), 'alert')),
+      e.signs.slice(0, 20).map(x => line(t('signLine', { sign: x.sign, id: x.section }), 'alert')),
+      e.warnings.map(x => line(t('warnLine', { id: x.section }), 'alert')),
+      e.visits && line(t('visLine')), e.visitProblems.map(name => line(t('visWarn', { name }), 'alert'))));
+    if (ok) use(next);
+  } catch { bookStatus('bookInvalid'); }
+};
 $('batchFilter').onchange = showBatch;
 $('clearBatch').onclick = clearBatch;
 $('saveBatch').onclick = async () => {
@@ -844,63 +1012,55 @@ $('saveBatch').onclick = async () => {
   try { await sendCSV(lines.join('\n')+'\n','H5_answers.jsonl','application/x-ndjson'); }
   catch (err) { if (err.name !== 'AbortError') notify('shareError'); }
 };
-for (const type of ['book','batch']) {
-  const input = $(type+'File');
-  $(type+'Load').onclick = () => input.click();
-  input.onchange = async () => {
-    const files = Array.from(input.files);
-    input.value = '';
-    if (busy || !files.length) return;
-    const lock = value => {
-      busy = value;
-      for (const b of document.querySelectorAll('.fileActions button')) b.disabled = value;
-    };
-    lock(true);
-    fileStatus('processing');
-    try {
-      if (files.length > 9 || files.reduce((n,f)=>n+f.size,0) > 2000000) throw Error('size');
-      const owner=epoch;
-      const texts = await Promise.all(files.map(f=>f.text()));
-      if(owner!==epoch)return;
-      if (type === 'book') {
-        switchEdition(checkedEdition(texts,bundled));
-      } else {
-        const questions = questionRows(texts[0]), next = [];
-        for (const q of questions) {
-          if(owner!==epoch)return;
-          next.push({q,r:ask(q.question_text)});
-          if (next.length % 5 === 0) {
-            $('fileState').textContent = next.length+' / '+questions.length;
-            await new Promise(resolve => setTimeout(resolve,0));
-          }
-        }
-        if(owner!==epoch)return;
-        clearBatch();
-        results = next;
-        showBatch();
-      }
-    } catch { fileStatus(type+'Invalid'); }
-    finally { lock(false); }
+$('batchLoad').onclick = () => $('batchFile').click();
+$('batchFile').onchange = async () => {
+  const file = $('batchFile').files[0], owner = epoch;
+  $('batchFile').value = '';
+  if (busy || !file) return;
+  const lock = value => {
+    busy = value;
+    for (const b of document.querySelectorAll('.fileActions button')) b.disabled = value;
   };
-}
+  lock(true);
+  fileStatus('processing');
+  try {
+    if (file.size > 2_000_000) throw Error('size');
+    const questions = questionRows(await file.text()), next = [];
+    for (const q of questions) {
+      if (owner !== epoch) return;
+      next.push({ q, r: ask(q.question_text) });
+      if (next.length % 5 === 0) {
+        $('fileState').textContent = next.length + ' / ' + questions.length;
+        await new Promise(resolve => setTimeout(resolve, 0));
+      }
+    }
+    if (owner !== epoch) return;
+    clearBatch();
+    results = next;
+    showBatch();
+  } catch { fileStatus('batchInvalid'); }
+  finally { lock(false); }
+};
 
 // ---- Apply the language to everything on screen
 function applyLang() {
   stopListening();
   $('voiceStatus').textContent = '';
+  document.documentElement.dataset.lang = lang;
   document.documentElement.lang = { hi: 'hi', te: 'te' }[lang] ?? 'en';
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
   document.querySelectorAll('[data-t-ph]').forEach(e => { e.placeholder = t(e.dataset.tPh); });
   document.querySelectorAll('[data-call]').forEach(e => { e.textContent = t('call', { n: e.dataset.call }); });
-  $('bookCount').textContent = t('sections', { n: data.sections.length });
+  bookStatus(bookState);
+  libraryState();
   $('lang').value = lang;
   $('lang').ariaLabel = t('language');
   $('search').ariaLabel = t('search');
   $('lookup').ariaLabel = t('bookSearch');
-  $('topic').ariaLabel = t('bookTitle');
+  $('showPass').ariaLabel = t('showPass');
   pageTitle();
   bookLabels();
-  if (!$('book').hidden || $('chapters').childElementCount) renderBook();
+  for (const [el, b] of pickers) b.ariaLabel = fieldName(el);
   fillVillages();
   renderVisits();
   renderQueue(); renderSync(); renderResult(); renderAbout(); showBatch(); if (!busy) fileStatus(state);
@@ -910,6 +1070,7 @@ $('lang').addEventListener('change', () => { lang = $('lang').value;
   applyLang(); });
 $('day').value = defaultDay();
 applyLang();
+setTimeout(() => ask.warm(), 400);
 
 if (browser) browser.addListener('callback',({url})=>callback(url));
 else if (new URL(location.href).searchParams.has('code') || new URL(location.href).searchParams.has('error')) {

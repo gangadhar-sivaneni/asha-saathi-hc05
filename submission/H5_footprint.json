@@ -1,16 +1,18 @@
 {
   "model_names": [
-    "none: BM25 keyword retrieval + hard-coded danger-sign/refusal rules (no neural model)"
+    "danger scorer (logistic regression, runs after the hard-coded danger rules)",
+    "section chooser (softmax regression)",
+    "no neural or generative model; answers are quoted from the protocol with BM25 search"
   ],
-  "model_size_mb": 0,
-  "data_size_mb": 0.241,
-  "peak_ram_mb": 85.9,
-  "median_latency_ms_cpu": 10.62,
-  "p95_latency_ms_cpu": 16.214,
-  "startup_ms": 51.6,
+  "model_size_mb": 0.96,
+  "data_size_mb": 1.531,
+  "peak_ram_mb": 109.6,
+  "median_latency_ms_cpu": 15.557,
+  "p95_latency_ms_cpu": 27.975,
+  "startup_ms": 378.7,
   "offline": true,
   "measured_on": "Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz (4 threads), 15.8 GB RAM, win32, node v26.14.0",
   "questions": 200,
   "split": "test",
-  "measured_at": "2026-12-15T18:51:46.705Z"
+  "measured_at": "2026-12-17T17:13:27.992Z"
 }

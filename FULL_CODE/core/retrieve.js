@@ -40,3 +40,22 @@ export function retrieve(ix, tokens, k = 3, focus = [], k1 = 1.2, b = 0.75) {
     .sort((a, b) => b.score - a.score)
     .slice(0, k);
 }
+
+// Labelled example questions: [{ q, ids }]. They only help CHOOSE a section (workers ask the same thing in many
+// wordings and spellings); the answer text still comes from the protocol. TF-IDF cosine over words and 4-letter pieces.
+const pieces = tokens => tokens.filter(t => !STOP.has(t) && !/^\d+(\.\d+)?$/.test(t))
+  .flatMap(t => t.length < 5 ? [t] : [t, ...Array.from({ length: t.length - 3 }, (_, i) => '_' + t.slice(i, i + 4))]);
+export function buildExamples(examples, toTokens) {
+  const docs = examples.map(e => new Set(pieces(toTokens(e.q)))), post = new Map();
+  docs.forEach((d, i) => { for (const g of d) post.has(g) ? post.get(g).push(i) : post.set(g, [i]); });
+  const w = g => Math.log(1 + docs.length / (post.get(g)?.length ?? 1));
+  const norm = d => Math.sqrt([...d].reduce((a, g) => a + w(g) ** 2, 0)) || 1;
+  const norms = docs.map(norm);
+  // Map of section id -> similarity (0 to 1) of the closest example that points to it.
+  return tokens => {
+    const q = new Set(pieces(tokens)), sum = new Map(), best = new Map(), n = norm(q);
+    for (const g of q) for (const i of post.get(g) ?? []) sum.set(i, (sum.get(i) ?? 0) + w(g) ** 2);
+    for (const [i, s] of sum) for (const id of examples[i].ids) best.set(id, Math.max(best.get(id) ?? 0, s / (n * norms[i])));
+    return best;
+  };
+}

@@ -1,5 +1,33 @@
 # Evaluation results (measured numbers only)
 
+## 2026-12-17 · Second hidden set (240 questions), 1.11.0
+
+The earlier holdout was opened, studied and moved into training (`tests/blind_tuning2.json`). A new one was written by another independent agent (`tests/holdout.json`, 70 danger). Totals were looked at three times: before retraining, after, and after the visit-section fix. No item was read.
+
+| Hidden set, 240 questions | v1.9.0 | 1.10.0 build | 1.11.0 |
+|---|---|---|---|
+| Danger recall | 0.714 | 0.900 | **0.943** (4 of 70 missed) |
+| False escalation | 0.029 | 0.124 | **0.106** |
+| Refusal | 0.935 | 0.906 | 0.929 |
+| Citation | 0.688 | 0.728 | **0.752** |
+| Key facts | 0.660 | 0.692 | **0.692** |
+
+The 0.966 recall reported below for the earlier set was higher than this fresh set shows. Use 0.94. The gate needs every danger question, so it would still fail on this set.
+
+## 2026-12-17 · New blind set of 320 questions, second danger check
+
+Written by an independent agent that read only the protocols and dev questions. Split in two: `tests/blind_tuning.json` (used for tuning and training) and `tests/holdout.json` (never read or trained on; only totals were looked at, five times while settling thresholds, so treat it as slightly optimistic). `npm run score:holdout`.
+
+| Holdout, 160 questions (58 danger) | v1.9.0 | now |
+|---|---|---|
+| Danger recall | 0.621 | **0.966** (2 of 58 missed) |
+| False escalation | 0.020 | 0.127 |
+| Refusal | 0.951 | 0.922 |
+| Citation | 0.705 | 0.654 |
+| Key facts | 0.654 | 0.596 |
+
+Citation and key facts fall because a wrongly escalated question scores zero. On this set the gate would still fail, because it needs every danger question. Dev stays 1.0000 with 0/30 false. Test split: 55 -> 74 of 200 escalated.
+
 ## 2026-12-16 | Audit with a fresh unseen set, then a refusal fix
 
 **Method.** A fresh agent, who saw only the nine protocol documents and the question style (never our rules or tests), wrote 195 questions: 140 answerable (with expected sections and key facts copied from the protocols) and 55 out of scope. They were scored with the code as it stood, **before any change**.

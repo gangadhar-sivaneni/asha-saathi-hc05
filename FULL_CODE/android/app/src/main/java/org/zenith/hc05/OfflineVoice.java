@@ -26,7 +26,11 @@ public class OfflineVoice extends Plugin {
     private SpeechRecognizer recognizer;
     private PluginCall pending;
     private volatile PluginCall requesting;
-    private final Runnable timeout = () -> finish(null);
+    private String heard = "";
+    private static final int PAUSE_MS = 1500, FINAL_MS = 600;
+    private final Runnable timeout = () -> finish(heard);
+    // The words stopped changing: the speaker has paused, so ask for the final text now.
+    private final Runnable paused = this::endSpeech;
 
     // Called only on a direct tap in an editable field.
     @PluginMethod
@@ -81,16 +85,29 @@ public class OfflineVoice extends Plugin {
             call.reject("unavailable"); return;
         }
         pending = call;
+        heard = "";
         try {
-            recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(getContext());
+            // Reused between taps, so only the first tap pays for connecting to the speech service.
+            if (recognizer == null) recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(getContext());
             recognizer.setRecognitionListener(new RecognitionListener() {
-                public void onReadyForSpeech(Bundle params) {}
+                public void onReadyForSpeech(Bundle params) {
+                    if (pending == call) notifyListeners("ready", new JSObject());
+                }
                 public void onBeginningOfSpeech() {}
                 public void onRmsChanged(float rms) {}
                 public void onBufferReceived(byte[] data) {}
                 public void onEndOfSpeech() {}
-                public void onPartialResults(Bundle partial) {}
                 public void onEvent(int type, Bundle data) {}
+                public void onPartialResults(Bundle partial) {
+                    String text = first(partial);
+                    if (pending != call || text.isEmpty() || text.equals(heard)) return;
+                    heard = text;
+                    JSObject data = new JSObject();
+                    data.put("text", text);
+                    notifyListeners("partial", data);
+                    ui.removeCallbacks(paused);
+                    ui.postDelayed(paused, PAUSE_MS);
+                }
                 public void onError(int code) {
                     if (pending != call) return;
                     String reason = switch (code) {
@@ -101,21 +118,44 @@ public class OfflineVoice extends Plugin {
                              SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "silent";
                         default -> "recognizer";
                     };
-                    finish(null, reason);
+                    if (!"silent".equals(reason)) release();
+                    finish(heard, reason);
                 }
                 public void onResults(Bundle data) {
                     if (pending != call) return;
-                    ArrayList<String> words = data.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
-                    finish(words == null || words.isEmpty() ? null : words.get(0));
+                    String text = first(data);
+                    finish(text.isEmpty() ? heard : text);
                 }
             });
             Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
             intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, call.getString("language", "hi-IN"));
             intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
             intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
+            intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
+            intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, (long) PAUSE_MS);
+            intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, (long) PAUSE_MS);
             ui.postDelayed(timeout, 20000);
             recognizer.startListening(intent);
-        } catch (RuntimeException e) { finish(null, "recognizer"); }
+        } catch (RuntimeException e) { release(); finish(null, "recognizer"); }
+    }
+
+    private static String first(Bundle data) {
+        ArrayList<String> words = data == null ? null : data.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+        return words == null || words.isEmpty() || words.get(0) == null ? "" : words.get(0).trim();
+    }
+
+    // Final text normally follows at once. If the service is slow, use what was already heard.
+    private void endSpeech() {
+        if (pending == null || recognizer == null) return;
+        recognizer.stopListening();
+        ui.removeCallbacks(timeout);
+        ui.postDelayed(timeout, heard.isEmpty() ? 1500 : FINAL_MS);
+    }
+
+    private void release() {
+        if (recognizer == null) return;
+        recognizer.destroy();
+        recognizer = null;
     }
 
     private void finish(String text) { finish(text, "silent"); }
@@ -124,16 +164,18 @@ public class OfflineVoice extends Plugin {
         PluginCall call = pending;
         pending = null;
         ui.removeCallbacks(timeout);
-        if (recognizer != null) {
-            SpeechRecognizer current = recognizer;
-            recognizer = null;
-            current.destroy();
-        }
+        ui.removeCallbacks(paused);
+        if (call != null && recognizer != null) recognizer.cancel();
         if (call == null) return;
         if (text == null || text.trim().isEmpty()) { call.reject(reason); return; }
         JSObject result = new JSObject();
         result.put("text", text);
         call.resolve(result);
+    }
+
+    @PluginMethod
+    public void stop(PluginCall call) {
+        ui.post(() -> { endSpeech(); call.resolve(); });
     }
 
     @PluginMethod
@@ -143,5 +185,5 @@ public class OfflineVoice extends Plugin {
     }
 
     @Override protected void handleOnPause() { finish(null); }
-    @Override protected void handleOnDestroy() { finish(null); }
+    @Override protected void handleOnDestroy() { finish(null); release(); }
 }

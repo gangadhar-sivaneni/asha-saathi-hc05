@@ -1,5 +1,6 @@
 // Daily visit list, following the VIS protocol document section by section. All numbers (windows, ages, gaps,
-// grace, thresholds) are in rules/vis_rules.json, copied from VIS; this file holds only the logic VIS describes.
+// grace, thresholds) are read from the tables in the loaded VIS text (visRules below). rules/vis_rules.json holds the
+// original values, used only when the VIS document or one of its tables is missing.
 const DAY = 86400000;
 
 export function parseDate(s = '') {
@@ -120,4 +121,62 @@ export function visitList(register, vis, todayISO) {
     }
   }
   return out.sort((a, b) => a.priority - b.priority || a.due_date.localeCompare(b.due_date) || a.village.localeCompare(b.village));
+}
+
+// The VIS document's own tables -> the rules visitList needs. Returns { vis, changed: [names], problems: [names] }.
+// Every table is checked as a whole: one unreadable value keeps that table's previous rules.
+export function visRules(sections, fallback) {
+  const text = sections.filter(s => s.id.startsWith('VIS-')).map(s => s.text).join('\n\n');
+  const vis = structuredClone(fallback), problems = [];
+  if (!text) return { vis, changed: [], problems };
+  const tables = [];
+  let t = null;
+  for (const line of text.split('\n').map(l => l.trim())) {
+    if (!line.startsWith('|')) { t = null; continue; }
+    if (/^[|\s:-]+$/.test(line)) continue;
+    if (!t) tables.push(t = []);
+    t.push(line.replace(/^\||\|$/g, '').split('|').map(c => c.replace(/[*`]/g, '').trim()));
+  }
+  const find = (...heads) => tables.find(x => heads.every(h => x[0].some(c => c.toLowerCase().includes(h))));
+  const whole = v => (/^\d+(?:\.\d+)?$/.test(v) ? +v : NaN), blank = v => /^[-–—]?$/.test(v);
+  const read = (name, table, build) => {
+    if (!table) { problems.push(name); return; }
+    try { build(table.slice(1)); } catch { problems.push(name); }
+  };
+  const need = v => { if (Number.isNaN(v)) throw Error('number'); return v; };
+  const pairs = (rows, target, names) => {
+    const got = Object.fromEntries(rows.map(r => [r[0], r[1]]));
+    const next = names.map(([key, name]) => [key, need(whole(got[name] ?? ''))]);
+    for (const [key, v] of next) target[key] = v;
+  };
+  read('Counting', find('parameter', 'value'), rows => {
+    pairs(rows, vis, [['horizon_days', 'upcoming_horizon_days'], ...['grace_days', 'followup_interval_days', 'td2_gap_days', 'vaccine_list_age_to_days', 'hbnc_age_to_days', 'muac_age_from_days', 'muac_age_to_days'].map(k => [k, k])]);
+    vis.muac_consider_from_days = vis.muac_age_from_days - vis.horizon_days;
+  });
+  read('High-risk limits', find('threshold', 'value'), rows => pairs(rows, vis.high_risk, Object.keys(fallback.high_risk).map(k => [k, k])));
+  read('ANC', find('item', 'opens', 'closes'), rows => {
+    const anc = rows.map(r => ({ item: r[0], open: need(whole(r[1])), close: need(whole(r[2])) }));
+    if (!anc.length || anc.some(a => a.open > a.close)) throw Error('order');
+    vis.anc = anc;
+  });
+  read('Vaccines', find('item', 'due from', 'not after'), rows => {
+    const seen = new Set();
+    const vaccines = rows.map(r => {
+      const v = { item: r[0], due: need(whole(r[1])), not_after: blank(r[2]) ? vis.vaccine_list_age_to_days : need(whole(r[2])) };
+      if (!blank(r[3] ?? '')) { if (!seen.has(r[3])) throw Error('previous dose'); v.prev = r[3]; }
+      if (!blank(r[4] ?? '')) v.gap = need(whole(r[4]));
+      if (!v.item || seen.has(v.item)) throw Error('item');
+      seen.add(v.item);
+      return v;
+    });
+    if (!vaccines.length) throw Error('empty');
+    vis.vaccines = vaccines;
+  });
+  read('HBNC days', find('place of delivery', 'visit days'), rows => {
+    const days = Object.fromEntries(rows.map(r => [r[0].toLowerCase(), r[1].split(/[,\s]+/).filter(Boolean).map(d => need(whole(d))).sort((a, b) => a - b)]));
+    if (!days.institution?.length || !days.home?.length) throw Error('rows');
+    vis.hbnc_days = { institution: days.institution, home: days.home };
+  });
+  const same = k => JSON.stringify(vis[k]) === JSON.stringify(fallback[k]);
+  return { vis, changed: Object.keys(fallback).filter(k => !k.startsWith('_') && k !== 'muac_consider_from_days' && !same(k)), problems };
 }

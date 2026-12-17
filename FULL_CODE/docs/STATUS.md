@@ -43,13 +43,23 @@ Update this at the end of every session (see `AGENTS.md`). Newest handoff at the
 
 ## Handoff log
 
+### 2026-12-17 · Changeable protocols, end-to-end test · 1.11.0 (Claude)
+
+Added the protocol library (add, replace, delete, restore), rules that follow the loaded text, new danger signs and topics in several languages, visit rules read from the VIS tables, a section chooser and a retrained danger scorer. Fixed: a normal BP in pregnancy (for example 120/80) raised an alarm; footprint said 0 MB model although trained weights were in use since 1.10.0. `npm run e2e` drives the real app in headless Edge (34 checks). Numbers: `docs/eval_results.md`. Next: voice on hardware, native review of translations, PDF and Word import if wanted.
+
+
+### 2026-12-17 · Compact UI, offline Visits, second danger check · 1.10.0 (Claude)
+
+Phone feedback: a native title bar showed above the app (splash theme never replaced; fixed with `installSplashScreen`), spacing, nav height, login, native pickers, slow voice. Now: one 52 px header, 46 px tab bar, full-screen login, bottom sheets for language, calendar and filters, Android back handling, live partial dictation with a 1.5 s pause cut-off and tap-to-finish. Visits opens without an account and reopens the saved register. Training and fictional-data notices removed from the app at the user's request. Engine changes and numbers: `docs/eval_results.md`, `docs/decisions.md`. Tests 46/46, official dev 1.0000. `submission/` regenerated. Voice speed on hardware still to be confirmed by the user. Next: raise citation accuracy on unseen wording, native review of translations.
+
+
 ### 2026-12-17 · UI redesign · 1.9.0 (Claude)
 
 Rebuilt the interface to the two healthcare reference designs the user supplied. `app/www/styles.css` was rewritten from scratch (490 → about 280 lines), `index.html` now has a white header, mint hero, emergency tiles (danger signs, 108, 102), protocol topic tiles and a Lucide icon sprite (ISC, inlined, no network), and `app.js` renders the red referral card, cited-answer card, date-block visit cards and About stat tiles. Quoted table rows show on separate lines (display only; `plain` is now exported from `core/answer.js`). The question CSV / protocol book tester moved from Ask to About. Launcher icon, splash and logo use the new green. No rule, retrieval or visit logic changed.
 
 Before and after: npm test 44/44, official dev 1.0000 gate PASS, score:blind 1.000 / 1.000 / 1.000, all 200 test answers and 346 visit rows reproduce `submission/`. Checked in the browser at 320, 390 and 1100 px, all five languages, no horizontal overflow. **Not checked on a phone.**
 
-**Open compliance point:** the brief asks for the visit list offline, but since 1.8.0 Visits needs a Supabase sign-in, so a first-time user with no signal cannot open it. Needs a decision.
+Visits still needed a sign-in in this version (fixed in 1.10.0).
 
 
 ### 2026-12-16 · Profile access and automatic visit sync · 1.8.0
