@@ -13,7 +13,8 @@ export function buildIndex(sections, keywords = {}) {
 
 export const idf = (ix, t) => {
   const n = ix.df.get(t) ?? 0;
-  return Math.log(1 + (ix.N - n + 0.5) / (n + 0.5));
+  // min_score was set on a book of 107 sections. A user may start with one small file, where every word would look common.
+  return Math.log(1 + (Math.max(ix.N, 107) - n + 0.5) / (n + 0.5));
 };
 
 // Hinglish/English filler that says nothing about the topic. Query side only; the danger rules never use this list.

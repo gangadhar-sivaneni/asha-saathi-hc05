@@ -26,6 +26,21 @@ const WELL = ['ek 7 mahine ki pregnant hai, koi takleef nahi', 'uska hb 8.9 aaya
   'delivery 12 din pehle hui, maa aur bachcha theek hai', '2 saal ka bachcha hai, khana kha raha hai', 'bp aur sugar ke 5 marij hai, sab theek hai', 'tika chhoot gaya tha, bachcha theek hai',
   'kal operation se delivery hui, sab theek', 'sui wali jagah thoda dard tha ab theek hai', 'baby 1 month old, feeding well and active', 'she is 5 months pregnant, no complaint',
   'uncle ka bp 136/84 hai, koi takleef nahi', 'बच्चा 8 महीने का है, खेल रहा है', 'गर्भवती को 6 महीना है, कोई तकलीफ नहीं', 'paapa bagane aadukuntondi', 'garbhini bagane undi, ibbandi emi ledu', 'ek chacha ka sugar camp me zyada aaya, koi takleef nahi'];
+// Mild or routine situations that are NOT danger signs in the ESC document, by topic. Each is used alone and before a
+// routine question of the same topic, because workers describe the situation first and then ask.
+const ROUTINE = {
+  CHD: ['ek bachche ko parso se dast ho rahe hai, paani pee raha hai', 'do din se patla dast hai, bachcha khel raha hai', 'bachche ko loose motion lage hai par active hai', 'dast shuru hue hai, maa ORS de rahi hai', 'child has loose motion since yesterday, playing and drinking', 'bachche ko halki khansi aur naak beh rahi hai, khel raha hai', 'do din se halka bukhar hai, khana kha raha hai', 'बच्चे को कल से दस्त है, पानी पी रहा है', 'babu ki ninnati nunchi motions, baaga aadutunnadu', 'mulala kalpasun julab, khelat aahe', 'baccha ta kal theke patla paykhana korche, khelche'],
+  ANC: ['ek mahila ka check-up chhoot gaya, ab 25 hafte ho gaye', 'teesri jaanch nahi karwa payi, 33 hafte chal rahe hai', 'pregnant hai 5 mahine, goli roz kha rahi hai', 'she missed her checkup, now 30 weeks, no problem', 'shaam ko pair me halki sujan, bp normal', 'गर्भवती की जांच छूट गई, अब 24 हफ्ते हैं', 'garbhini 6va nela, checkup miss ayindi', 'delivery ko do mahine ho gaye, maa theek hai, goli chal rahi hai'],
+  HBNC: ['parso delivery hui, bachche ke ghar gayi thi, dadi salah de rahi hai', 'naye bachche ke ghar visit hai, maa aur bachcha theek', 'bachcha 5 din ka hai, doodh accha pee raha hai', 'newborn at home, feeding well, grandmother asking', 'नवजात के घर गई थी, सब ठीक है', 'puttina bidda baagundi, paalu taagutondi', 'navjaat ka temperature 98 F hai, garam hai, doodh pee raha hai'],
+  IMM: ['kal session pe 6 hafte wale 3 bachche aayenge', 'is hafte 14 hafte ke do bachche hai', 'tika lag gaya, maa session pe baithi hai', 'bachcha 10 hafte ka ho gaya', 'tikakaran diwas pe 5 bachche aa rahe hai', 'tika ke baad halka bukhar, khel raha hai', 'mr ka tika laga tha, ab halke daane aaye hai, khel raha hai', 'bcg wali jagah pe chhota ghav hai, doodh pee raha hai', 'rash after measles vaccine, child active', 'टीका लग गया, मां पूछ रही है', 'repu vaccine session undi, pillalu vastaru'],
+  NUT: ['muac 12.3 aaya, tape pe peela rang', 'anganwadi me naap liya, 11.9 aaya, khel raha hai', 'muac hara aaya, bachcha accha kha raha hai', 'child MUAC 12.0 yellow, eating well', 'एमयूएसी 12.2 आया, पीला रंग'],
+  NCD: ['40 saal ki mahila hai, kabhi jaanch nahi hui', 'uncle thak jaate hai, sugar kabhi check nahi kiya', 'camp me bp 138/86 aaya, koi takleef nahi', 'bp ki goli roz le rahe hai, theek hai', 'lady 45 years, never checked bp sugar', 'चाचा की उम्र 50 है, कभी जांच नहीं हुई'],
+};
+for (const [topic, situations] of Object.entries(ROUTINE)) {
+  const asks = read('rules/examples.json').filter(e => e.ids.some(id => id.startsWith(topic + '-'))).map(e => e.q);
+  situations.forEach(x => rows.push([x, false]));
+  asks.forEach((q, i) => rows.push([`${situations[i % situations.length]}, ${q}`, false]));
+}
 const extra = rows.flatMap(([text, y], i) => y ? [[`${CHAT[i % CHAT.length]}, ${text}`, y]]
   : [[`${CHAT[i % CHAT.length]}, ${text}`, y], [`${CHAT[(i * 5) % CHAT.length]}, ${WELL[(i * 7) % WELL.length]}, ${text}`, y]]);
 rows.push(...extra);

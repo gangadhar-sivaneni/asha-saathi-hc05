@@ -52,6 +52,14 @@ Apply aliases only during retrieval, after danger and refusal decisions. Rerank 
 
 Use Capacitor's native inset handling with adjustResize. Configure edge-to-edge before bridge creation so the plugin can handle cutouts, system bars and the keyboard. Reserve a separate layout row for tabs instead of guessing their height. Keep native offline speech opt-in and display a recovery message for unsupported devices. Typed edits cancel outstanding transcripts.
 
+## 2026-12-17 · The app starts empty
+
+- **No protocol text ships in the app** (user decision). A new user adds the protocol files; the app stores them on the phone. Alternative, recommended and declined: keep the official book built in, so that the app can answer on first launch.
+- **The danger rules stay in the code.** The brief asks for a hard-coded escalation layer, so they work before any file is added, without a section to cite.
+- **Default visit rules stay in the code** and are used, with a notice, until a VIS document is added.
+- **An id counts as the official section only when its title matches too** (`titles` in `rules/baseline.json`). Another hospital may use ANC-1.2 for something else; our hints, examples and trained weights then do not apply to it.
+- The submission files are still made from the organisers' pack by the command line. Adding the nine files in the app gives the same 200 answers (`npm run e2e`).
+
 ## 2026-12-17 · Changeable protocol library
 
 - **Users can add, replace, delete and restore protocol documents on the phone** (`core/library.js`, Book tab). Saved in local storage, shared by all accounts on the phone. Every change shows a review first. .md and .txt only: PDF and Word would need a parser larger than the app.

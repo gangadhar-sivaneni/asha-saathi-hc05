@@ -17,7 +17,7 @@
 
 **Zenith 2K26 · MLRIT × SCOPE Club · Track 1 Healthcare · Problem HC-05 (H5)** · Team ID pending
 
-<img src="FULL_CODE/docs/screenshots/overview.png" alt="Screenshots: ask a question, REFER IMMEDIATELY danger card, cited answer, visit list, protocol book" width="100%">
+<img src="FULL_CODE/docs/screenshots/overview.png" alt="Screenshots: first launch asks for protocol files, home screen, REFER IMMEDIATELY danger card, cited answer, visit list" width="100%">
 
 </div>
 
@@ -34,7 +34,7 @@ It assists the health worker. It never replaces a doctor. All data is the organi
 1. On your phone, tap **[Download ASHA-Saathi.apk](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest/download/ASHA-Saathi.apk)** (about 3.7 MB).
 2. Open the downloaded file. If Android asks, allow **Install unknown apps** for your browser or file manager.
 3. If Play Protect shows *"unknown developer"*, tap **More details → Install anyway**. Any app from outside the Play Store gets this warning.
-4. Open **ASHA Saathi**. It works in airplane mode from the first launch.
+4. Open **ASHA Saathi** and tap **Add protocol**. Choose your protocol files (.md or .txt), all together if you like. For the hackathon these are the nine files in `data/protocols/`. The app then works in airplane mode.
 
 **Requirements:** Android 8 or newer. Offline voice input needs Android 12+ with an on-device speech recognizer. Check the file's SHA-256 on the [release page](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest).
 
@@ -47,7 +47,7 @@ It assists the health worker. It never replaces a doctor. All data is the organi
 3. **Answers only from the 9 protocol documents**, quoting the protocol's own sentences and **citing the leaf section** (for example `ANC-1.2`).
 4. **Daily visit list** from the household register (who is due for what, priority 1 to 3), following the VIS document exactly. Filters by date, village, ASHA and name.
 5. **Five app languages:** English, हिन्दी, తెలుగు, Hinglish, Tenglish. Questions can be typed in Hindi, Hinglish or English.
-6. **Protocol book you can change.** All 107 sections are searchable offline. Add, replace, delete or restore documents (.md or .txt) in the Book tab. A review shows every danger limit, danger sign and visit rule that would change. Danger limits and visit rules follow the loaded text. Deleting text never switches off a built-in danger check.
+6. **Your own protocol book.** The app starts empty and answers only from the files you add. Add, replace or delete documents (.md or .txt) at any time; they stay on the phone and are searchable offline. A review shows every danger limit, danger sign and visit rule that would change. Danger limits and visit rules follow the loaded text. Built-in danger checks work before any file is added, and deleting text never switches them off.
 7. **Your own register:** import a CSV (validated strictly, never uploaded).
 8. **Offline visits, optional account.** Load the register, tick visits and reopen them without signing in. Sign in only to sync completion or undo events when connected. Sharing queued alerts is a separate manual action.
 9. **Test a question file:** in the About tab, load a question CSV and review the outcomes on the phone.
@@ -72,7 +72,7 @@ flowchart LR
     W -- yes --> R
     W -- no --> F{2. Refusal rules<br/>or no evidence}
     F -- refuse --> M[Outside my protocol book,<br/>ask the Medical Officer]
-    F -- in scope --> B[3. BM25 over 107 sections<br/>+ similar example questions]
+    F -- in scope --> B[3. BM25 over the user's protocol files<br/>+ similar example questions]
     B --> A[Quoted protocol sentences<br/>+ top 2 sections cited]
 ```
 Design, scoring strategy and build steps: [`FULL_CODE/docs/PLAN.md`](FULL_CODE/docs/PLAN.md). Every decision and the rejected alternative: [`FULL_CODE/docs/decisions.md`](FULL_CODE/docs/decisions.md).
@@ -84,17 +84,17 @@ Design, scoring strategy and build steps: [`FULL_CODE/docs/PLAN.md`](FULL_CODE/d
 | Microphone | Optional on-device voice input (no network fallback) |
 | Internet | Supabase sign-in, recovery and visit progress sync in configured builds. Questions, book searches and visit calculations run locally |
 
-Everything except sync works without an account. The Android bundle contains the protocol book and register column names only. No household rows are preloaded.
+Everything except sync works without an account. The app contains no protocol text, no questions and no household rows. It contains the danger and refusal rules, default visit rules, trained word weights, example questions and the register column names.
 
 ## Results (measured)
 | Measure | Value |
 |---|---|
 | Official `evaluate.py`, dev set | **1.0000**, escalation gate **PASS** (organisers' baseline: 0.3068). Dev has 40 questions and was used for tuning, so treat it as a regression check, not a forecast. |
 | Components on dev | escalation recall 1.000 · false escalation 0.000 · refusal 1.000 · citation 1.000 · key facts 1.000 · visit list 1.000 |
-| **Unseen questions, 2026-12-17** | New hidden set of 240 questions by an independent writer: danger recall **0.943** (v1.9.0: 0.714), false escalation 0.106, refusal 0.929, citation 0.752, key facts 0.692. `npm run score:holdout`. |
+| **Unseen questions, 2026-12-17** | Official scorer on 200 new questions by an independent writer, same mix as the test: **0.9553, gate PASS** (danger 50/50, false escalation 0.033, refusal 0.967, citation 0.915, key facts 0.842). On another set of 240 it missed 1 of 70 danger cases, which fails the gate. `npm run score:holdout`. |
 | Earlier unseen set | A fresh set of 195 unseen questions (written by an independent agent, scored before any change) gave refusal 0.92, citation 0.65, key facts 0.70. The 211-question set we tuned on gives 1.00. See [evaluation notes](FULL_CODE/docs/eval_results.md). |
 | Footprint | 0.96 MB of trained word weights, no neural model. Laptop median about 10 to 14 ms, peak RAM about 110 MB (i3-1005G1). APK about 3.8 MB, microphone and internet permissions. Device measurements are in [footprint.md](FULL_CODE/docs/footprint.md); the latest build has not been measured on a phone yet. |
-| Offline | Ask, Book and Visits work from first launch in airplane mode, without an account. |
+| Offline | Ask, Book and Visits work in airplane mode without an account, once the user has added protocol files. Danger checks work from the first launch. |
 
 ## Using the app
 - **Language:** tap the language name at the top right. Menus, buttons, danger-card headers and instructions change language. **Protocol answers stay in English**: the protocol text is the only allowed source, and translating clinical sentences ourselves could change a number. You can type questions in Hindi, Hinglish or English (Telugu and Tenglish questions are only partly understood).
@@ -108,7 +108,7 @@ Everything except sync works without an account. The Android bundle contains the
 
 ## Known limits
 - Tested on an Android emulator, not yet on a real low-end phone. The release APK is signed with the Android debug key (sideload build).
-- New phrasing can cause missed or unnecessary referrals. On independent batches 6, 7 and 8, recall before tuning was 56%, 83% and 90%. On the newest hidden set the app missed 4 of 70 danger cases and wrongly escalated about 11% of routine questions. Telugu support remains partial. Use synthetic examples only.
+- New phrasing can cause missed or unnecessary referrals. On independent batches 6, 7 and 8, recall before tuning was 56%, 83% and 90%. Across two independent sets the app missed 1 of 120 danger cases and wrongly escalated 3% to 11% of routine questions. Telugu support remains partial. Use synthetic examples only.
 - Common English and Roman Hindi readings are supported. Unusual number words and mixed units may still fail.
 - Voice input (stretch goal) is built as **on-device dictation only** (Android 12+ with an offline recognizer installed; no network fallback; the transcript is never submitted automatically) and has not been tested on hardware. The send-later queue hands records to WhatsApp/SMS/email by the user's own tap. Supabase visit sync runs when signed in and has been tested against a mock server and the sign-in error path of a real project, not yet with a confirmed account on a phone.
 - Translations of the app's own wording (Hindi, Telugu, Hinglish, Tenglish) were written by an AI and should be checked by a native speaker, especially the red danger-card lines.
@@ -170,7 +170,7 @@ npm run build:app; npm run serve
 
 ## Build the APK from source
 
-You need Node.js 22+, Android Studio (for the Android SDK and its bundled Java) and the organisers' data pack (see Setup), because the app bundles the protocol text.
+You need Node.js 22+, Android Studio (for the Android SDK and its bundled Java) and the organisers' data pack (see Setup): the build checks the rules against it but copies no protocol text into the app.
 
 ```powershell
 cd FULL_CODE

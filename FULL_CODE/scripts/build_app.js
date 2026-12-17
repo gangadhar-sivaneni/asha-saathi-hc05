@@ -8,7 +8,7 @@ mkdirSync(join(www, 'core'), { recursive: true });
 for (const f of readdirSync(join(CODE, 'core'))) copyFileSync(join(CODE, 'core', f), join(www, 'core', f));
 
 const { pack, data, ...bundle } = load();
-// Fail the build on incomplete HC-05 inputs instead of shipping a partial book.
+// The pack is used only to check that the rules still fit it. No protocol text, question or household leaves this script.
 const { sections, escalation, refusal, register } = bundle;
 const ids = new Set(sections.map(s => s.id));
 if (!sections.length || ids.size !== sections.length || sections.some(s => !s.id || !s.title || !s.text.trim()) ||
@@ -19,9 +19,10 @@ const missing = bundle.baseline.ids.filter(id => !ids.has(id)), extra = [...ids]
 if (missing.length || extra.length) console.warn(`NOTE: protocols differ from the original book. Missing: ${missing.join(', ') || '-'}. New: ${extra.join(', ') || '-'}`);
 bundle.registerColumns = Object.keys(register[0]);
 delete bundle.register;
-bundle.vis = JSON.parse(readFileSync(join(CODE, 'rules', 'vis_rules.json'), 'utf8')); // original values; the app re-reads the tables itself
+bundle.sections = [];
+bundle.vis = JSON.parse(readFileSync(join(CODE, 'rules', 'vis_rules.json'), 'utf8')); // built-in defaults; the app reads the tables of the user's own VIS document
 writeFileSync(join(www, 'bundle.json'), JSON.stringify({ built_at: new Date().toISOString(), ...bundle }));
-console.log(`app/www ready: ${bundle.sections.length} sections, ${bundle.escalation.length} danger rules, no household rows`);
+console.log(`app/www ready: no protocol text, no household rows, ${bundle.escalation.length} built-in danger rules`);
 
 // Optional cloud sync: ship the user's own Supabase URL + anon key if they created sync.config.json (git-ignored).
 const cfg = join(CODE, 'sync.config.json'), target = join(www, 'sync-config.json');

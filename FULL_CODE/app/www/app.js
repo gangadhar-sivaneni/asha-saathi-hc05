@@ -1,5 +1,5 @@
 import { questionRows } from './core/imports.js';
-import { EMPTY, checkedState, codeOf, effects, planAdd, remove, restore, sectionsOf } from './core/library.js';
+import { EMPTY, checkedState, effects, planAdd, remove, sectionsOf } from './core/library.js';
 import { makeAssistant } from './core/pipeline.js';
 import { plain } from './core/answer.js';
 import { visitList, visRules, parseDate } from './core/visits.js';
@@ -47,11 +47,11 @@ const data = await fetch('bundle.json').then(r => r.json()).catch(error => {
 // Optional cloud sync: only active when the build ships a valid sync-config.json (see docs/supabase_setup.sql).
 const syncCfg = await fetch('sync-config.json').then(r => r.ok ? r.json() : null).catch(() => null);
 const t0 = performance.now();
-// The user's protocol changes belong to this phone, not to an account.
-const original = data.sections, visOriginal = data.vis;
+// The app ships without any protocol. The user's protocols belong to this phone, not to an account.
+const visDefault = data.vis;
 let library = checkedState(local.get('hc18:library', EMPTY));
-data.sections = sectionsOf(original, library);
-data.vis = visRules(data.sections, visOriginal).vis;
+data.sections = sectionsOf(library);
+data.vis = visRules(data.sections, visDefault).vis;
 let ask = makeAssistant(data);
 const startupMs = performance.now() - t0;
 const times = [];
@@ -303,12 +303,13 @@ function renderResult() {
   const r = last;
   const body = r.type === 'ESCALATE'
     ? [h('p', { class: 'text' }, t('lead_ESCALATE')), r.action && h('p', { class: 'text', lang: 'en' }, r.action), r.signs && h('p', { class: 'text' }, `${t('sign_label')}: ${r.signs}`)]
+    : r.type === 'EMPTY' ? [h('p', { class: 'text' }, t('lead_EMPTY'))]
     : r.type === 'REFUSED'
       ? [h('p', { class: 'text' }, t('lead_REFUSED')), r.reason && h('p', { class: 'meta' }, r.reason)]
       : [h('p', { class: 'text', lang: 'en' }, withRows(r))];
   const meta = r.type === 'ESCALATE' ? (r.rule_ids[0] === 'SIMILAR' ? t('meta_ESCALATE') : `${t('meta_ESCALATE')} ${r.rule_ids[0]}`) : t(`meta_${r.type}`);
   $('result').replaceChildren(h('div', { class: `card ${r.type.toLowerCase()}` },
-    h('div', { class: 'cardHead' }, h('i', {}, icon({ ESCALATE: 'triangle-alert', REFUSED: 'stethoscope', ANSWER: 'shield-check' }[r.type])),
+    h('div', { class: 'cardHead' }, h('i', {}, icon({ ESCALATE: 'triangle-alert', REFUSED: 'stethoscope', EMPTY: 'book-open', ANSWER: 'shield-check' }[r.type])),
       h('h2', {}, t('head_' + r.type))),
     body,
     r.escalate && h('div', { class: 'calls' }, [108, 102].map(n =>
@@ -324,6 +325,8 @@ $('askForm').addEventListener('submit', e => {
   const q = $('q').value.trim();
   if (!q) { $('q').focus(); return; }
   last = ask(q);
+  // With no protocol on the phone a refusal would wrongly say "outside my book".
+  if (last.type === 'REFUSED' && !data.sections.length) last = { ...last, type: 'EMPTY', reason: '' };
   times.unshift(last.latency_ms);
   times.length = Math.min(times.length, 10);
   renderResult();
@@ -337,7 +340,7 @@ $('askForm').addEventListener('submit', e => {
 const chapter = section => section.id.split('-')[0];
 let topics = [...new Set(data.sections.map(chapter))];
 // Built-in topics have translated names; a document the user added has its own title.
-const topicName = code => (Object.hasOwn(STR.en, code) ? t(code) : library.docs[code]?.title ?? code);
+const topicName = (code, book = ask, docs = library.docs) => (Object.hasOwn(STR.en, code) && docs[code]?.sections.some(s => !book.edition.added.has(s.id)) ? t(code) : docs[code]?.title ?? code);
 const TOPIC_ICON = { ANC: 'stethoscope', IMM: 'syringe', ESC: 'triangle-alert', HBNC: 'baby', NUT: 'ruler',
   NCD: 'heart-pulse', CHD: 'thermometer', SCP: 'signpost', VIS: 'calendar-days' };
 function sourceBody(text) {
@@ -373,7 +376,6 @@ function bookLabels() {
     ...topics.map(id => h('option',{value:id},topicName(id))));
   $('topic').value = topics.includes(current) ? current : '';
 }
-const isOriginal = code => original.some(s => codeOf(s) === code);
 function renderBook() {
   const query = $('lookup').value.trim().toLowerCase();
   const topic = $('topic').value;
@@ -393,8 +395,7 @@ function renderBook() {
     const items = matches.filter(s => chapter(s) === code);
     if (!items.length) return [];
     const group = h('details',{class:'chapter '+code,open:!!(topic || query)},
-      h('summary',{},h('i',{},icon(TOPIC_ICON[code] ?? 'book-open')),h('span',{},topicName(code),h('small',{},[code, t('sections',{n:items.length}),
-        library.docs[code] && t(isOriginal(code) ? 'changedByYou' : 'addedByYou')].filter(Boolean).join(' · ')))));
+      h('summary',{},h('i',{},icon(TOPIC_ICON[code] ?? 'book-open')),h('span',{},topicName(code),h('small',{},`${code} · ${t('sections',{n:items.length})}`))));
     for (const s of items) {
       const leaf = h('details',{class:'leaf'},h('summary',{lang:'en'},h('b',{},s.id),s.title));
       leaf.addEventListener('toggle', () => {
@@ -403,7 +404,6 @@ function renderBook() {
       group.append(leaf);
     }
     group.append(h('div',{class:'docActions'},
-      library.docs[code] && isOriginal(code) && h('button',{type:'button',onclick:() => restoreDoc(code)},t('restoreDoc')),
       h('button',{type:'button',class:'danger',onclick:() => deleteDoc(code)},icon('trash-2'),t('delDoc'))));
     return [group];
   }));
@@ -420,7 +420,6 @@ function openBook(code) {
 $('bookReset').onclick = () => openBook('');
 $('allBook').onclick = () => openBook('');
 $('dangerBook').onclick = () => openBook('ESC');
-for (const b of document.querySelectorAll('[data-topic]')) b.onclick = () => openBook(b.dataset.topic);
 
 // ---- Visits
 // Scope completion to this register and this occurrence, including daily follow-ups.
@@ -895,7 +894,7 @@ function renderAbout() {
   const mid = Math.floor(sorted.length / 2);
   const med = sorted.length ? ((sorted[mid] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2).toFixed(1) : '-';
   const facts = [
-    ['version', '1.11.0'],
+    ['version', '1.12.0'],
     ['ab_net', t('ab_net_v')], ['ab_model', t('ab_model_v')],
     ['ab_refusal', data.refusal.length],
     ['ab_register', register().length], ['ab_start', `${startupMs.toFixed(1)} ms`],
@@ -937,15 +936,15 @@ function clearBatch() {
   renderResult();
   fileStatus('');
 }
-// ---- Protocol library: add, replace, delete, restore. Saved first, then used, so a restart never shows another book.
+// ---- Protocol library: add, replace, delete. Saved first, then used, so a restart never shows another book.
 function applyLibrary(next) {
-  const sections = sectionsOf(original, next), changed = next.removed.length || Object.keys(next.docs).length;
+  const sections = sectionsOf(next);
   const ready = makeAssistant({ ...data, sections }); // throws before anything is changed
-  if (!local.set('hc18:library', changed ? next : null)) return false;
+  if (!local.set('hc18:library', sections.length ? next : null)) return false;
   library = next;
   stopListening();
   data.sections = sections;
-  data.vis = visRules(sections, visOriginal).vis;
+  data.vis = visRules(sections, visDefault).vis;
   ask = ready;
   setTimeout(() => ready.warm(), 400);
   topics = [...new Set(sections.map(chapter))];
@@ -957,8 +956,14 @@ function applyLibrary(next) {
   return true;
 }
 function libraryState() {
-  $('edition').hidden = $('bookDefault').hidden = !library.removed.length && !Object.keys(library.docs).length;
-  for (const b of document.querySelectorAll('[data-topic]')) b.hidden = !topics.includes(b.dataset.topic);
+  const empty = !data.sections.length;
+  document.querySelector('.setup').hidden = !empty;
+  document.querySelector('.examples').hidden = $('homeBook').hidden = $('removeAll').hidden = empty;
+  for (const id of ['lookup', 'topic']) $(id).closest('.search,.lineHead').hidden = empty;
+  $('visRules').hidden = topics.includes('VIS');
+  // Danger signs have their own tile; scope and visit planning are for the app, not for daily reading.
+  $('topicTiles').replaceChildren(...topics.filter(c => !['ESC', 'SCP', 'VIS'].includes(c)).slice(0, 9).map(code =>
+    h('button', { type: 'button', onclick: () => openBook(code) }, h('i', {}, icon(TOPIC_ICON[code] ?? 'book-open')), h('span', {}, topicName(code)))));
   $('bookCount').textContent = t('sections', { n: data.sections.length });
   bookLabels();
   renderBook();
@@ -973,34 +978,32 @@ function bookStatus(key) {
 const use = next => { if (applyLibrary(next)) bookStatus('bookUpdated'); };
 async function deleteDoc(code) {
   const text = t('deleteAsk', { name: topicName(code) }) + (code === 'ESC' ? ' ' + t('deleteSafe') : '');
-  if (await confirmSheet(text, t('delDoc'), true)) use(remove(original, library, code));
+  if (await confirmSheet(text, t('delDoc'), true)) use(remove(library, code));
 }
-async function restoreDoc(code) {
-  if (await confirmSheet(`${t('restoreDoc')}: ${topicName(code)}`, t('restoreDoc'))) use(restore(library, code));
-}
-$('bookDefault').onclick = async () => { if (await confirmSheet(t('restoreAllConfirm'), t('bookDefault'))) use(EMPTY); };
-$('addDoc').onclick = () => $('bookFile').click();
+$('removeAll').onclick = async () => { if (await confirmSheet(t('removeAllAsk'), t('removeAll'), true)) use(EMPTY); };
+for (const b of document.querySelectorAll('[data-add]')) b.onclick = () => $('bookFile').click();
 $('bookFile').onchange = async () => {
   const files = [...$('bookFile').files];
   $('bookFile').value = '';
   if (!files.length || busy) return;
   bookStatus('processing');
+  notify();
   try {
     if (files.length > 30 || files.reduce((n, f) => n + f.size, 0) > 2_000_000) throw Error('size');
-    const { next, changes } = planAdd(original, library, await Promise.all(files.map(async f => ({ name: f.name, text: await f.text() }))));
-    const e = effects({ ...data, visOriginal }, data.sections, sectionsOf(original, next));
+    const { next, changes } = planAdd(library, await Promise.all(files.map(async f => ({ name: f.name, text: await f.text() }))));
+    const e = effects({ ...data, visDefault }, data.sections, sectionsOf(next)), book = makeAssistant({ ...data, sections: sectionsOf(next) });
     bookStatus('');
     const kind = { new: 'addNew', replace: 'addReplace', update: 'addUpdate' };
     const line = (text, cls) => h('li', { class: cls ?? '' }, text);
     // The worker sees every safety effect before the new text is used.
     const ok = await confirmSheet(t('reviewAdd'), t('useDocs'), false, h('ul', { class: 'review' },
-      changes.map(c => line(t(kind[c.kind], { n: c.n, name: Object.hasOwn(STR.en, c.code) ? t(c.code) : c.title }))),
+      changes.map(c => line(t(kind[c.kind], { n: c.n, name: topicName(c.code, book, next.docs) }))),
       e.limits.map(x => line(t('limitLine', { a: x.from, b: x.to, id: x.section }), 'alert')),
       e.signs.slice(0, 20).map(x => line(t('signLine', { sign: x.sign, id: x.section }), 'alert')),
       e.warnings.map(x => line(t('warnLine', { id: x.section }), 'alert')),
       e.visits && line(t('visLine')), e.visitProblems.map(name => line(t('visWarn', { name }), 'alert'))));
     if (ok) use(next);
-  } catch { bookStatus('bookInvalid'); }
+  } catch { bookStatus('bookInvalid'); notify('bookInvalid'); }
 };
 $('batchFilter').onchange = showBatch;
 $('clearBatch').onclick = clearBatch;

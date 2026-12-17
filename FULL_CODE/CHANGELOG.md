@@ -2,6 +2,20 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com). Versions are the Android `versionName`.
 
+## [1.12.0] - 2026-12-17
+### Changed
+- The app starts empty. The user adds the protocol files, and the app answers only from them. Danger checks work from the first launch.
+- "Restore original" is gone; "Delete all protocols" is new.
+### Fixed
+- A book with only one or two short sections is now searched properly.
+- A document is no longer used to answer about a disease or medicine it never mentions.
+- File pickers show every file. Some phones label .md or .csv files differently and hid them.
+
+## [1.11.1] - 2026-12-17
+### Fixed
+- Routine questions about zinc, vaccines, check-up dates or feeding are no longer sent as danger when the worker mentions a mild illness.
+- Better section for high BP limits in pregnancy, the 9-month polio injection and ages given in weeks.
+
 ## [1.11.0] - 2026-12-17
 ### Added
 - Add, replace, delete and restore protocol documents in the Book tab, with a review of every danger limit, danger sign and visit rule that changes.

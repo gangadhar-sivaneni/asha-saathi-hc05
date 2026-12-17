@@ -43,6 +43,16 @@ Update this at the end of every session (see `AGENTS.md`). Newest handoff at the
 
 ## Handoff log
 
+### 2026-12-17 · Empty start · 1.12.0 (Claude)
+
+The app ships without protocol text. First screen asks for protocol files; danger checks work before that. Removed "restore original"; added "delete all". Fixed on the way: a very small book scored too low and was refused, "hot meal" read as fever, a malaria file answered about dengue. `npm run e2e` starts as a new user (40 checks). Tests 58/58, dev 1.0000, unseen set unchanged.
+
+
+### 2026-12-17 · Judge run and fewer false alarms · 1.11.1 (Claude)
+
+Scored with the organisers' own download from a fresh clone. Cut false alarms of the second danger check on routine questions, fixed wrong sections (BP limit in pregnancy, polio injection at 9 months, singular "week"). Numbers in `docs/eval_results.md`. `npm run e2e` (35 checks) now also proves the app gives the same 200 answers as `submission/`. Tests 55/55, dev 1.0000.
+
+
 ### 2026-12-17 · Changeable protocols, end-to-end test · 1.11.0 (Claude)
 
 Added the protocol library (add, replace, delete, restore), rules that follow the loaded text, new danger signs and topics in several languages, visit rules read from the VIS tables, a section chooser and a retrained danger scorer. Fixed: a normal BP in pregnancy (for example 120/80) raised an alarm; footprint said 0 MB model although trained weights were in use since 1.10.0. `npm run e2e` drives the real app in headless Edge (34 checks). Numbers: `docs/eval_results.md`. Next: voice on hardware, native review of translations, PDF and Word import if wanted.

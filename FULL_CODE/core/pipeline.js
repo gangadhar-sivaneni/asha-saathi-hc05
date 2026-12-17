@@ -10,6 +10,7 @@ const ASK = /(^|[^\p{L}])(kab|kitna|kitni|kitne|kya|kaise|kaun|kaunsa|kaunse|kon
 
 // Search only. These expansions never feed safety rules or change a measurement.
 const aliases = {
+  week:'weeks', month:'months', polio:'polio opv fipv', sui:'injection tika',
   bimari:'illness', mahwari:'menstrual', ginni:'count', ginna:'count',
   नाल:'umbilical cord', गर्भनाल:'umbilical cord', नाभि:'umbilical cord', तेल:'oil',
   naal:'umbilical cord', nabhi:'umbilical cord', బొడ్డు:'umbilical cord', బొడ్డుతాడు:'umbilical cord',
@@ -53,7 +54,7 @@ const aliases = {
 
 // Prefer the document addressing the requested task, even when surrounding
 // background contains a lot of vocabulary from a different protocol.
-function rerank(hits, words, vis, similar, chosen) {
+function rerank(hits, words, vis, similar, chosen, added) {
   const set = new Set(words);
   const any = (...xs) => xs.some(x => set.has(x));
   const q = words.join(' ');
@@ -62,7 +63,10 @@ function rerank(hits, words, vis, similar, chosen) {
   const list = any('list','planner','register','window','priority','overdue','columns','csv','सूची') || /due this week|due today/.test(q);
   const vaccine = any('vaccines','vaccine','tika','bcg','tikakaran','immunisation','immunization','pcv','opv','penta','rvv','fipv','dpt','mr');
   if (any('register','registration') && any('pregnancy','pregnant','antenatal','garbhavati','गर्भवती') &&
-      !any('list','planner','columns','csv','overdue','window')) prefer('ANC-1.1',58);
+      !any('list','planner','columns','csv','overdue','window','bp','pressure','hb','haemoglobin')) prefer('ANC-1.1',58);
+  // "pregnancy me BP kitna ho to high": the limit, not the follow-up list.
+  if (any('bp','pressure') && any('pregnancy','pregnant','anc','antenatal','garbhavati','garbhvati','garbhwati','गर्भवती') && /\b(?:high|badha|zyada|uchch|limit|kitn[aei]|what|maan\w*)\b/.test(q) && !any('dm','htn','overdue')) prefer('ANC-4.1',60);
+  if (any('polio','fipv') && any('injection','sui','tika','vaccine') && /\b9 (?:\S+ )?months?\b/.test(q)) prefer('IMM-2.3',70);
   // Month components of an older child's age do not indicate infant eligibility.
   if (vaccine && any('months','month') &&
       !any('years','year','yrs','yr','saal','साल','वर्ष','ఏళ్లు','సంవత్సరాలు','hpv','td','tt','booster','school','gap','interval','missed','delayed','between','late','restart') &&
@@ -155,7 +159,7 @@ function rerank(hits, words, vis, similar, chosen) {
     || /\b(?:pehle|first) (?:kis|kiske|kahan|whose|which house|visit)|kiske ghar|किसके घर|whom to visit|aaj kahan/.test(q);
   const aside = id => (!planning && id.startsWith('VIS-') ? VISIT_ASIDE : 0);
   // Only boost positive BM25 matches. The evidence and scope checks still apply.
-  const total = h => h.score - aside(h.section.id) + (weights.get(h.section.id) ?? 0) * HAND + (similar.get(h.section.id) ?? 0) * EXAMPLE_WEIGHT + (chosen.get(h.section.id) ?? 0) * CHOOSER_WEIGHT;
+  const total = h => h.score - aside(h.section.id) + (added.has(h.section.id) ? 0 : weights.get(h.section.id) ?? 0) * HAND + (similar.get(h.section.id) ?? 0) * EXAMPLE_WEIGHT + (chosen.get(h.section.id) ?? 0) * CHOOSER_WEIGHT;
   return hits.sort((a, b) => total(b) - total(a));
 }
 
@@ -169,6 +173,10 @@ const equivalents = {
   wapas: 'back', chhodne: 'drop',
   haemoglobin: 'hb', second: '2nd', third: '3rd', fourth: '4th'
 };
+// Diseases and treatments: if the question names one, an added document must mention it before it may answer.
+const NAMED = new Set('tuberculosis malaria dengue leprosy anaemia diabetes hypertension cancer asthma jaundice cataract paralysis medicine tablet dose treatment injection ointment contraception'.split(' '));
+// Everyday verbs and fillers that say nothing about the topic, so they cannot count for or against an added document.
+const SMALL_TALK = new Set('milta milti milte baje chalta chalti chalte chal karwana karwani karwane karani hoga hogi honge lena leni lene deta dete deti jata jati jate jaata aata aati aate samay time batana bataye bataiye batayein puchna poochna please sakta chahiye zaroori jaroori kaam pehle baad tak hota hoti hote lagta lagti rakhna rakhe rakhein karein karte karti kis kisko kiska kitne kitna kitni'.split(' '));
 const PEOPLE = new Set(['ANM', 'ASHA', 'AWW', 'PHC', 'CHC', 'MO', 'OK', 'SIR', 'HW']);
 // A counted breathing rate. The fixed rules already compared it with the age cut-off (ESC-4.2, ESC-5.2).
 const READING = /\b\d+ (?:times |breaths? |baar )?(?:per|a|ek|har) (?:min|minute)\b/;
@@ -235,19 +243,21 @@ export function makeAssistant({ sections, escalation: builtIn, baseline, lexicon
   ix.positions = new Map(sections.map((s, i) => [s.id, i]));
   // Built on first use: the app paints first, then calls ask.warm().
   const lazy = build => { let made; return () => (made ??= build()); };
-  const similarTo = lazy(() => buildExamples([...examples, ...ownExamples()], q => searchTerms(normalize(q, synonyms).tokens)));
+  // Examples and hints were written for the original sections. They never count for a different section with the same id.
+  const original = list => list.map(e => ({ q: e.q, ids: e.ids.filter(id => !added.has(id)) })).filter(e => e.ids.length);
+  const similarTo = lazy(() => buildExamples([...original(examples), ...ownExamples()], q => searchTerms(normalize(q, synonyms).tokens)));
   // A section the user added has no written examples, so its own title and sentences stand in for them.
   const ownExamples = () => sections.filter(s => added.has(s.id)).flatMap(s =>
     [s.title, s.group + ' ' + s.title, ...s.text.split(/\n+|(?<=[.!?।])\s+/)].filter(q => q.trim().length > 8).map(q => ({ q, ids: [s.id] })));
-  const signLike = lazy(() => buildExamples(dangerExamples, q => normalize(q, synonyms).tokens));
+  const signLike = lazy(() => buildExamples(original(dangerExamples), q => normalize(q, synonyms).tokens));
   const byId = new Map(sections.map(s => [s.id, s]));
   const opts = { fuzzyMin: config.fuzzy_min_len ?? 7, vocab, negatable: config.negatable ?? [] };
 
   // Sections the user added: every content word of the question counts through all its meanings. `covers` = the added
   // text speaks about most of what was asked, and no unknown name (a medicine, a disease) is left over.
   function addedHits(norm, focus, terms) {
-    if (!added.size) return { hits: [], covers: false };
-    const asked = [...new Set(norm.tokens)].filter(w => !STOP.has(w) && !generic.has(w) && !/^\d/.test(w)).map(w => [w, ...expand(w), stem(w)]);
+    if (!added.size) return { hits: [], covers: false, names: false };
+    const asked = [...new Set(norm.tokens)].filter(w => !STOP.has(w) && !generic.has(w) && !SMALL_TALK.has(w) && !/^\d/.test(w)).map(w => [w, ...expand(w), stem(w)]);
     const wide = [...new Set([...terms, ...asked.flat()])];
     const has = (id, w) => { const tf = ix.tf[ix.positions.get(id)]; return tf.has(w) || stems.get(id).has(stem(w)); };
     const hits = retrieve(ix, wide, ix.N, [...focus, ...focus.flatMap(expand)]).filter(h => added.has(h.section.id) && asked.some(ws => ws.some(w => !generic.has(w) && has(h.section.id, w))));
@@ -257,7 +267,9 @@ export function makeAssistant({ sections, escalation: builtIn, baseline, lexicon
     const old = asked.length ? Math.max(0, ...sections.filter(s => !added.has(s.id)).map(s => { const tf = ix.tf[ix.positions.get(s.id)]; return asked.filter(ws => ws.some(w => tf.has(w))).length; })) : 0;
     if (met > old) for (const h of hits) h.score += ADDED_FIRST;
     const unknown = asked.filter(([w, ...more]) => !more.length && w.length > 4 && !ix.df.has(w) && ![...added].some(id => has(id, w))).length;
-    return { hits, covers: met > 0 && met >= asked.length * 0.4 && !unknown };
+    // A named thing (dengue, tablet, treatment) that the added text never mentions is still outside the book.
+    const names = !!best && asked.filter(([w]) => (meanings.get(w) ?? []).some(en => NAMED.has(en))).every(ws => ws.some(w => has(best, w)));
+    return { hits, covers: met > 0 && met >= asked.length * 0.4 && !unknown, names };
   }
   const stems = new Map([...added].map(id => [id, new Set([...ix.tf[ix.positions.get(id)].keys()].map(stem))]));
 
@@ -272,10 +284,34 @@ export function makeAssistant({ sections, escalation: builtIn, baseline, lexicon
       const own = norm.tokens.map(w => new Set([w, ...expand(w)].map(stem)));
       for (const r of bookSigns) if (signHit(r, own, norm.tokens, norm.raw) && (!r.who || matchRules(norm, [{ when: [r.who] }], opts).length)) esc.push(r);
     }
+    // focus = the clause that asks: the last one with "?" or a question word, else the last clause.
+    const clauses = String(question).split(/(?<=[?])|[,;!\n।]+|(?<!\d)\.|\.(?!\d)/).map(x => x.trim()).filter(Boolean);
+    const asks = clauses.filter(c => c.includes('?') || ASK.test(c));
+    const focus = searchTerms(normalize((asks.length ? asks : clauses).pop() ?? '', synonyms).tokens);
+    const terms = searchTerms(norm.tokens);
+    // A short name in capitals (JE, HPV, JSSK) is what the question is about, wherever it stands in the sentence.
+    for (const name of String(question).match(/\b[A-Z]{2,5}\b/g) ?? []) if (!PEOPLE.has(name)) focus.push(...searchTerms([name.toLowerCase()]));
+    if (terms.includes('hb')) {
+      const followUp = terms.some(w => ['dobara','retest','repeat','goli','treatment','ilaj','ilaaj','karna','sudhar'].includes(w));
+      terms.push(followUp ? 'treatment' : 'haemoglobin');
+    }
+    const hints = [];
+    if (terms.includes('hospital')) hints.push('institutional');
+    else if (terms.includes('ghar')) hints.push('home');
+    const { hits: newHits, covers, names } = addedHits(norm, focus, terms);
+
     // Second check (core/net.js): no fixed rule fired, but the wording is like known danger reports. Escalate only.
     // A question that also matches a refusal rule ("which medicine ...") needs a stronger match.
     const ref = matchRules(norm, refusal, opts);
-    if (!esc.length && !about && net && dangerScore(net, norm.tokens, meanings) > (BP.test(norm.raw) ? config.net_threshold_bp : READING.test(norm.numeric) ? config.net_threshold_reading : ref.length ? config.net_threshold_strict : config.net_threshold)) {
+    // The bar is higher when something else already explains the question: a normal BP or counted breathing rate, a
+    // refusal rule, the user's own document, or a section chooser that is sure this is a routine topic (zinc days, vaccines due).
+    const chosen = chooser ? chooseSection(chooser, norm.tokens, meanings) : new Map();
+    // The topic of the question counts even when that section is not on this phone; only the ranking needs the section.
+    const [topic, sure] = [...chosen].reduce((a, b) => (b[1] > a[1] ? b : a), ['', 0]);
+    for (const id of chosen.keys()) if (added.has(id) || !byId.has(id)) chosen.delete(id);
+    const limit = BP.test(norm.raw) ? config.net_threshold_bp : READING.test(norm.numeric) ? config.net_threshold_reading : ref.length || (covers && names) ? config.net_threshold_strict
+      : sure >= config.chooser_sure && !topic.startsWith('ESC-') ? config.net_threshold_routine : config.net_threshold;
+    if (!esc.length && !about && net && dangerScore(net, norm.tokens, meanings) > limit) {
       const like = [...signLike()(norm.tokens)].sort((a, b) => b[1] - a[1]).map(([id]) => byId.get(id)).filter(Boolean).slice(0, 2);
       for (const s of like.length ? like : [byId.get('ESC-1.2') ?? { id: 'ESC-1.2', title: 'Possible danger sign' }]) {
         esc.push({ id: 'SIMILAR', section: s.id, sign: s.title, action: 'Possible danger sign: if not sure, treat it as present and refer.' });
@@ -283,7 +319,8 @@ export function makeAssistant({ sections, escalation: builtIn, baseline, lexicon
     }
     if (esc.length) {
       // A built-in check stays on when its document was deleted; it just has no section to cite.
-      const cited = [...new Set([...esc.map(x => x.section), ...(esc[0].also ?? [])])].filter(id => byId.has(id)).slice(0, 2);
+      const fromBook = new Set(bookSigns.map(x => x.section));
+      const cited = [...new Set([...esc.map(x => x.section), ...(esc[0].also ?? [])])].filter(id => byId.has(id) && (!added.has(id) || fromBook.has(id))).slice(0, 2);
       // Name the sign of the first matching rule per cited section (protocol wording: key facts live here).
       const signs = cited.length ? cited.map(id => esc.find(x => x.section === id)).filter(Boolean).map(x => `${x.sign} [${x.section}]`) : [esc[0].sign];
       const r = esc[0], sec = byId.get(r.section);
@@ -303,29 +340,14 @@ export function makeAssistant({ sections, escalation: builtIn, baseline, lexicon
       });
     }
 
-    // focus = the clause that asks: the last one with "?" or a question word, else the last clause.
-    const clauses = String(question).split(/(?<=[?])|[,;!\n।]+|(?<!\d)\.|\.(?!\d)/).map(x => x.trim()).filter(Boolean);
-    const asks = clauses.filter(c => c.includes('?') || ASK.test(c));
-    const focus = searchTerms(normalize((asks.length ? asks : clauses).pop() ?? '', synonyms).tokens);
-    const terms = searchTerms(norm.tokens);
-    // A short name in capitals (JE, HPV, JSSK) is what the question is about, wherever it stands in the sentence.
-    for (const name of String(question).match(/\b[A-Z]{2,5}\b/g) ?? []) if (!PEOPLE.has(name)) focus.push(...searchTerms([name.toLowerCase()]));
-    if (terms.includes('hb')) {
-      const followUp = terms.some(w => ['dobara','retest','repeat','goli','treatment','ilaj','ilaaj','karna','sudhar'].includes(w));
-      terms.push(followUp ? 'treatment' : 'haemoglobin');
-    }
-    const hints = [];
-    if (terms.includes('hospital')) hints.push('institutional');
-    else if (terms.includes('ghar')) hints.push('home');
-    const { hits: newHits, covers } = addedHits(norm, focus, terms);
     const hits = rerank([...applicableHits(retrieve(ix, terms, ix.N, focus), norm, terms, ix).filter(h => !added.has(h.section.id)), ...newHits]
-      .filter(h => h.score >= (config.min_score ?? 0)), terms, vis, similarTo()(terms), chooser && !covers ? chooseSection(chooser, norm.tokens, meanings) : new Map()).slice(0, 2);
+      .filter(h => h.score >= (config.min_score ?? 0)), terms, vis, similarTo()(terms), covers ? new Map() : chosen, added).slice(0, 2);
     terms.push(...hints);
     // Ordinal words help select a table row but should not promote unrelated schedules.
     const ordinal = { pehla: '1st', doosra: '2nd', dusra: '2nd', teesra: '3rd', chautha: '4th', पहला: '1st', पहली: '1st', दूसरा: '2nd', तीसरा: '3rd', चौथा: '4th' };
     for (const word of norm.tokens) if (Object.hasOwn(ordinal, word)) terms.push(ordinal[word]);
     // A topic the user added is no longer out of scope, unless the question names something the book does not.
-    const inBook = covers && added.has(hits[0]?.section.id);
+    const inBook = covers && names && added.has(hits[0]?.section.id);
     if ((ref.length && !inBook) || !hits.length || hits[0].score < (config.min_score ?? 0)) {
       return done({
         type: 'REFUSED', escalate: false, refused: true, rule_ids: ref.map(x => x.id), reason: ref[0]?.reason ?? '',

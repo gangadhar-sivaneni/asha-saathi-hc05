@@ -2,8 +2,8 @@
 //   limits: a number changed in a danger-sign section changes the limit in that section's rules
 //   signs:  a danger sign that is not in the original book becomes a rule built from its own words
 // Removing text never removes a danger check: the built-in rules are a safety floor.
-// rules/baseline.json (npm run baseline) remembers the original book: section ids, each limit with the words around it,
-// and a hash of every danger line. It holds no protocol text.
+// rules/baseline.json (npm run baseline) remembers the book the rules were written from: section ids with a hash of each
+// title, each limit with the words around it, and a hash of every danger line. It holds no protocol text.
 import { tokenize, negatedAt } from './text.js';
 
 const NUMBER = /^\d+(?:\.\d+)?$/;
@@ -43,6 +43,7 @@ export function changedNumbers(before, after) {
   return { changed, lost };
 }
 
+const titleKey = s => hash(words(s.title).join(' '));
 const BOUNDS = ['gte', 'gt', 'lte', 'lt'];
 // The same limit can also be stored in another unit: 1.8 kg = 1800 g, 14 days = 2 weeks.
 const withUnits = changed => {
@@ -115,16 +116,18 @@ export function signHit(rule, terms, tokens, raw) {
 // Everything the app needs to know about the loaded book compared with the original one.
 export function adapt({ sections, escalation, vocab = {}, baseline, expand }) {
   if (!baseline) return { escalation, signs: [], limits: [], warnings: [], added: new Set() };
-  const known = new Set(baseline.ids), lines = new Set(baseline.lines), limits = [], warnings = [], signs = [], maps = new Map();
+  // Another hospital may use the code ANC-1.2 for something else, so an id counts as known only with its own title.
+  const known = new Set(sections.filter(s => baseline.titles[s.id] === titleKey(s)).map(s => s.id)), lines = new Set(baseline.lines), limits = [], warnings = [], signs = [], maps = new Map();
   for (const s of sections) {
     const before = baseline.limits[s.id];
     if (before) {
       const { changed, lost } = changedNumbers(before, anchors(s.text));
-      if (changed.size) { maps.set(s.id, changed); for (const [a, b] of changed) limits.push({ section: s.id, from: a, to: b }); }
-      if (lost) warnings.push({ section: s.id, lost });
+      if (!known.has(s.id) && lost > before.length / 2) { warnings.push({ section: s.id, lost }); changed.clear(); }
+      else if (changed.size) { maps.set(s.id, changed); for (const [a, b] of changed) limits.push({ section: s.id, from: a, to: b }); }
+      if (lost && !warnings.some(w => w.section === s.id)) warnings.push({ section: s.id, lost });
     }
     // ESC-1.1 to 1.3 say what to do; they are not signs.
-    const danger = /^ESC-/.test(s.id) ? !/^ESC-1\.[123]$/.test(s.id) : !known.has(s.id) && DANGER_HEADING.test(s.title + ' ' + s.group);
+    const danger = known.has(s.id) ? /^ESC-/.test(s.id) && !/^ESC-1\.[123]$/.test(s.id) : /^ESC-/.test(s.id) || DANGER_HEADING.test(s.title + ' ' + s.group);
     if (danger) for (const l of dangerLines(s.text)) {
       if (lines.has(lineKey(l))) continue;
       const rule = signRule(l, s, expand);
@@ -140,6 +143,7 @@ export function adapt({ sections, escalation, vocab = {}, baseline, expand }) {
 }
 export const makeBaseline = sections => ({
   ids: sections.map(s => s.id),
+  titles: Object.fromEntries(sections.map(s => [s.id, titleKey(s)])),
   limits: Object.fromEntries(sections.filter(s => /^ESC-/.test(s.id)).map(s => [s.id, anchors(s.text)]).filter(([, a]) => a.length)),
   lines: [...new Set(sections.filter(s => /^ESC-/.test(s.id)).flatMap(s => dangerLines(s.text)).map(lineKey))],
 });
