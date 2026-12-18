@@ -2,6 +2,8 @@
 
 | Date | Decision | Rejected alternative | Reason |
 |---|---|---|---|
+| 2026-12-18 | Check reported cases separately from educational clauses. Require stronger secondary evidence for routine scheduling and admin topics without recognised symptoms. | Raise the global alert threshold | Preserve fixed rules and avoid weakening secondary checks globally. |
+| 2026-12-18 | Generate only the requested split and use separate default folders | Include development predictions in the test submission | The submission brief asks for one line per test question. |
 | 2026-12-18 | Reuse a compatible local Python for the original official scorer, falling back to uv; document official dev and synthetic holdout separately | Report the approximate JavaScript score as the hidden test score, or require uv to fetch dependencies every run | Supports offline reviewer reproduction and preserves the official metric definitions; test truth is unavailable |
 | 2026-12-13 | One JavaScript engine (`core/`) for both scoring (Node) and the phone app (WebView) | Python core + separate app code | Python cannot run inside the APK; one codebase means the phone runs exactly what we scored |
 | 2026-12-13 | No neural model in the core path: BM25 + hard-coded rules + extractive answers | Small LLM (e.g. Qwen2.5-0.5B GGUF) writing answers | Key facts are scored on protocol wording; extractive answers keep it and cannot invent facts. ~0 MB model, a few ms per answer, ~50 MB RAM. Can revisit only with a measured dev gap |

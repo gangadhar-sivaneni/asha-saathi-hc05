@@ -31,8 +31,8 @@
 | **Works offline** | Yes. Questions, danger checks, the protocol book and the visit list run on the phone, in airplane mode, from the first launch. No account needed. |
 | **AI model** | No generative model. Fixed danger rules run first, then a 1 MB pair of small trained scorers (logistic and softmax regression). Answers are protocol sentences, quoted, never written by a model. |
 | **Official score, dev** | **1.0000, gate PASS** with the organisers' unchanged `evaluate.py` (their baseline: 0.3068). |
-| **Official score, unseen questions** | **0.951, 0.893 and 0.954, gate PASS on all three** sets of independently written questions (200, 240 and 300; see [Results](#results-measured)). |
-| **Footprint** | 4.06 MB APK · 1.06 MB trained weights · 144 MB peak RAM · **12 ms median, 21 ms p95** per question on a laptop CPU. |
+| **Synthetic regression checks** | **0.9512 and 0.9052**, gate PASS on both sets with the organiser scorer and public visit truth. |
+| **Footprint** | 1.06 MB trained weights, 140.7 MB peak RAM, 15.9 ms median and 36.7 ms p95 on a laptop CPU. |
 | **Try it** | [Download the APK](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest/download/ASHA-Saathi.apk) · [Check the score in 3 commands](#check-the-score-yourself) · [Judge demo guide](FULL_CODE/docs/JUDGE_DEMO.md) |
 
 ## The problem
@@ -49,11 +49,11 @@ Three things make this hard, and they shaped every design choice:
 
 | Brief requirement | How ASHA Saathi does it | Evidence |
 |---|---|---|
-| Answer **only from the protocol documents**, citing the section | BM25 search over the 107 protocol sections, re-ranked by a small trained chooser; the answer quotes the protocol's own sentences and cites 1 or 2 leaf IDs (for example `ANC-1.2`). If no section fits, it says so instead of guessing. | Citation 1.000 on dev; 0.76 to 0.91 on unseen sets |
+| Answer **only from the protocol documents**, citing the section | BM25 search over the 107 protocol sections, re-ranked by a small trained chooser; the answer quotes the protocol's own sentences and cites 1 or 2 leaf IDs (for example `ANC-1.2`). If no section fits, it says so instead of guessing. | Citation 1.000 on dev; 0.785 to 0.909 on synthetic sets |
 | Work **offline** with a **measured footprint** | Plain JavaScript, zero runtime dependencies, all data inside the APK. | [`H5_footprint.json`](submission/H5_footprint.json), [footprint notes](FULL_CODE/docs/footprint.md) |
-| **Hard-coded danger-sign layer that fires first** | 65 rules written from the ESC document run before anything else, with numeric limits (BP, temperature, breathing rate by age, weeks of pregnancy, newborn age). A second trained check can only add a referral, never remove one. | Danger recall 1.000 on dev and on all three unseen sets |
+| **Hard-coded danger-sign layer that fires first** | 65 rules written from the ESC document run before anything else, with numeric limits (BP, temperature, breathing rate by age, weeks of pregnancy, newborn age). A second trained check can only add a referral, never remove one. | Danger recall 1.000 on dev and on both regression sets |
 | **Daily visit list** from the register, prioritised | Rules read from the VIS document's tables: who is due for what, priority 1 to 3, high-risk and overdue first. Covers the whole register (346 rows). | Visit F1 1.000, priority 1.000 on dev |
-| **Refuse out-of-scope** questions with a redirect | Rules from the scope document: medicine doses, other diseases, test reports, sex determination and similar. The answer sends the worker to the Medical Officer and cites `SCP`. | Refusal 1.000 on dev; 0.93 to 0.98 unseen |
+| **Refuse out-of-scope** questions with a redirect | Rules from the scope document: medicine doses, other diseases, test reports, sex determination and similar. The answer sends the worker to the Medical Officer and cites `SCP`. | Refusal 1.000 on dev; 0.935 to 0.960 on synthetic sets |
 | Stretch: **voice input** in an Indian language | On-device dictation in Hindi, Telugu or English (Android 12+), never sent to a server; the worker reviews the text before asking. | Built; not yet tested with real speech |
 | Stretch: **sync-when-connected queue** | Visit events queue on the phone and sync to a private Supabase table when online, after an optional sign-in. Danger alerts wait in a send-later queue that the worker shares by WhatsApp, SMS or email with one tap. | Unit-tested against a mock server |
 
@@ -84,26 +84,26 @@ Design, scoring strategy and phases: [`PLAN.md`](FULL_CODE/docs/PLAN.md). Every 
 
 ## Results (measured)
 
-All scores below come from the organisers' **unchanged `evaluate.py`**, measured 2026-12-18 on the current code (1.14.0).
+Measured on 18 December 2026 with the organisers’ unchanged `evaluate.py`. The updated source includes fixes since the v1.14.0 release.
 
 | Question set | Questions (danger) | Danger recall | False alarms | Refusal | Citation | Key facts | **Primary score** |
 |---|---|---|---|---|---|---|---|
 | Organisers' dev set | 40 (10) | 1.000 | 0.000 | 1.000 | 1.000 | 1.000 | **1.0000, gate PASS** |
-| Unseen set A, judge-style mix (`tests/holdout3.json`) | 200 (50) | 1.000 | 0.053 | 0.960 | 0.909 | 0.836 | **0.9505, gate PASS** |
-| Unseen set B, harder wording (`tests/holdout.json`) | 240 (70) | 1.000 | 0.188 | 0.929 | 0.759 | 0.721 | **0.8925, gate PASS** |
-| Unseen set C, hardest danger wording (kept outside the repo) | 300 (130) | 1.000 | 0.071 | 0.977 | 0.891 | 0.872 | **0.9538, gate PASS** |
+| Synthetic set A (`tests/holdout3.json`) | 200 (50) | 1.000 | 0.047 | 0.960 | 0.909 | 0.836 | **0.9512, gate PASS** |
+| Synthetic set B (`tests/holdout.json`) | 240 (70) | 1.000 | 0.147 | 0.935 | 0.785 | 0.746 | **0.9052, gate PASS** |
+| Historical v1.14.0 set C (outside repo, no rerun) | 300 (130) | 1.000 | 0.071 | 0.977 | 0.891 | 0.872 | **0.9538, gate PASS** |
 | Organisers' baseline on dev, for comparison | 40 (10) | | | | | | 0.3068, gate FAIL |
 
 **How to read this honestly:**
 - The dev set was used for tuning, so its 1.0000 shows the format and the pipeline work, not the hidden score.
-- Sets A, B and C were written by separate AI agents from the protocol documents, with the organisers' question mix, and were never used for training. They were used to check changes, and a few questions in sets B and C were read to find rule bugs, so they are not perfectly blind. The visit part of these scores uses the public dev visit truth.
+- The synthetic sets were written from the protocols. We reviewed errors while improving the engine, so these are regression tests. The visit component uses public dev truth.
 - The real test truth is hidden. Only the organisers can compute the final score. The automated score is 20% of the judging rubric.
 
-**Footprint**, from the committed [`H5_footprint.json`](submission/H5_footprint.json) (Intel i3-1005G1 laptop, 240 questions):
+**Footprint** from [H5_footprint.json](submission/H5_footprint.json) on an Intel i3-1005G1 laptop, 200 test questions.
 
 | Model size | Data size | Peak RAM | Median / p95 per question | Start-up | Offline |
 |---|---|---|---|---|---|
-| 1.06 MB | 1.69 MB | 144.4 MB | 12.2 / 21.1 ms | 439 ms | yes |
+| 1.06 MB | 1.69 MB | 140.7 MB | 15.9 / 36.7 ms | 597 ms | yes |
 
 On a phone: APK 4.06 MB. Memory right after launch was 95 MB PSS on a Lava LXX503 (Android 14) and 110 MB PSS while answering on an Android emulator (earlier builds, see [footprint notes](FULL_CODE/docs/footprint.md)).
 
@@ -122,11 +122,11 @@ npm run submit:dev; npm run score:dev
 ```
 The last line runs the organisers' `evaluate.py` unchanged and prints `ESCALATION GATE: PASS` and `PRIMARY SCORE 1.0000`.
 
-Or score our committed answers directly, with no command of ours, from inside the organisers' folder:
+After generating dev predictions, you can also run the Python scorer directly from the organiser folder. Replace the quoted path with your extracted project path.
 ```powershell
-python evaluate.py --submission ../submission --truth data/dev_truth.jsonl
+python evaluate.py --submission "<project>/submission_dev" --truth data/dev_truth.jsonl
 ```
-`submission/` answers the 200 test questions **and** the 40 dev questions. `evaluate.py` scores only the questions in the truth file it is given, so the same folder scores correctly against the hidden test truth and against the public dev truth.
+The 40 public development answers stay in `submission_dev/`. Only the 200 test answers belong in `submission/H5_answers.jsonl`.
 
 To rebuild the submission live from the test questions: `npm run submit`. A step-by-step demo with what to show and say: [`JUDGE_DEMO.md`](FULL_CODE/docs/JUDGE_DEMO.md). A full audit of the submission files: [`EVALUATOR_AUDIT.md`](FULL_CODE/docs/EVALUATOR_AUDIT.md).
 
@@ -161,7 +161,7 @@ Android 8 or newer. Offline voice input needs Android 12+ with an on-device spee
 
 - **Clinician-assisting, never replacing.** The app gives no diagnosis and no medicine dose beyond what a protocol states. Every danger card says to refer and offers the emergency numbers; every refusal names the Medical Officer. Every screen says it assists and does not replace a doctor.
 - **Human in the loop.** The worker decides and acts. Voice transcripts are never submitted automatically, and nothing is shared without the worker's own tap.
-- **Safety leans towards referral.** One missed danger sign is far worse than one extra referral, so the second danger check is set to refer when unsure. On our unseen sets that means 5% to 19% of routine questions get an extra referral, inside the 20% limit.
+- **Safety leans towards referral.** On the two synthetic checks, 4.67% and 14.71% of non-danger questions triggered an alert. New wording can still cause missed or unnecessary alerts.
 - **Danger rules cannot be switched off by data.** Uploaded protocols can change limits that their own text states, with a review first; deleting a document never removes a built-in danger rule.
 - **Privacy.** All data is the organisers' synthetic data. Questions and the register stay on the phone. The optional sync sends only visit events (member ID, task, date, done or undone) to the user's own account, protected by row-level security.
 
@@ -186,11 +186,11 @@ All commands run in `FULL_CODE/`:
 
 | Command | What it does |
 |---|---|
-| `npm run submit` | Writes `submission/` (200 test + 40 dev answers, whole-register visit list) and measures speed and memory |
+| `npm run submit` | Writes the 200 test answers, whole-register visit list and measured footprint to `submission/` |
 | `npm test` | Unit tests, every danger-rule case, offline scan |
 | `npm run submit:dev` then `npm run score:dev` | Dev answers, scored by the organisers' `evaluate.py` |
 | `npm run report` | Every wrong dev question and visit row, explained |
-| `npm run score:holdout` | Unseen set A (200 questions) |
+| `npm run score:holdout` | Synthetic set A (200 questions) |
 | `npm run build:app` then `npm run e2e` | The whole app tested like a user in headless Edge or Chrome (40 checks) |
 | `npm run build:app` then `npm run serve` | The app on http://127.0.0.1:8080 |
 | `npm run zip -- ZE26H37` | The hackathon zip, from the committed state |
@@ -213,7 +213,7 @@ FULL_CODE/         all code
   core/            the engine, about 1,500 lines (same files run in Node and on the phone)
   rules/           danger rules source + generated JSON, scope, vocabulary, visit rules, trained weights
   scripts/         submission, scoring, training, app build, zip
-  tests/           unit tests, 1,883 danger-rule cases, 211 answer cases, unseen sets A and B, end-to-end test
+  tests/           unit tests, 1,883 danger-rule cases, 211 answer cases, synthetic sets A and B, end-to-end test
   app/www/         the app (HTML, CSS, JavaScript)
   android/         Capacitor Android project
   docs/            plan, decisions, results, footprint, judge demo, evaluator audit
@@ -234,7 +234,7 @@ Without this file the app works fully as a guest. Signed-in changes queue on the
 
 ## AI tools used
 
-Claude (Anthropic) through Claude Code and OpenAI Codex helped write the code, rules, tests and documentation. Separate AI agents wrote the unseen test questions from the protocol documents. Every number in the rules is copied from the organisers' protocol documents, and every result above was measured by the scripts in this repository.
+Claude (Anthropic) through Claude Code and OpenAI Codex helped write the code, rules, tests and documentation. Separate AI agents wrote the synthetic test questions from the protocol documents. Every number in the rules is copied from the organisers' protocol documents, and every result above was measured by the scripts in this repository.
 
 ## Licence and data
 

@@ -95,6 +95,9 @@ const ABOUT = new RegExp([
   String.raw`\b(?:kitn[aei]|how many|how much|how high|how low|what)\b[^?.,]{0,45}\b(?:se|than|above|below|over|under|par|pe|baad|after)\b[^?.,]{0,40}\b(?:refer|danger|bhej|maan|high|bukhar|fever|serious|count)`,
 ].join('|'), 'i');
 const CASE = new RegExp([
+  // A report may share a sentence with a definition or a training question.
+  String.raw`\b(?:my|our|this|the|a|her|his)?\s*(?:baby|newborn|infant|child|toddler|mother|woman|lady|girl|boy|man|she|he)\s+(?:is|has|was|had|cannot|can't|isn't|won't|stopped|started|keeps|with)\b`,
+  String.raw`\b(?:my|our|this) (?:pregnant )?(?:baby|newborn|infant|child|mother|wife|daughter|son|patient)\b`,
   String.raw`\d{2,3} ?(?:/|by|bata) ?\d{2,3}`, String.raw`\b(?:uska|uski|usko|uske|iska|iski|isko|iske|meri|mere|mera|hamari|hamare|patient|abhi|aaj|kal|subah|raat|achanak|since|today|yesterday|now)\b`,
   String.raw`\b(?:ek|one) (?:aurat|mahila|bachch|bacch|didi|bahu|jachcha|pregnant|woman|lady|child|baby|aadmi|uncle|aunty|marij|mareej|mariz)`,
   String.raw`\b\d+ ?(?:din|hafte|week|weeks|mahine|month|months|saal|day|days|year|years) (?:ka|ki|ke|se|old|pregnant)\b`,

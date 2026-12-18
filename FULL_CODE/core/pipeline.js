@@ -182,6 +182,10 @@ const PEOPLE = new Set(['ANM', 'ASHA', 'AWW', 'PHC', 'CHC', 'MO', 'OK', 'SIR', '
 const READING = /\b\d+ (?:times |breaths? |baar )?(?:per|a|ek|har) (?:min|minute)\b/;
 // A written blood pressure ("134/86"): the fixed rules compared it with every limit, so a normal one is not a danger sign.
 const BP = /(?<![\d/])\d{2,3}\s*\/\s*\d{2,3}(?![\d/])/;
+// Routine tasks often mention ages and pregnancy. Require stronger evidence only
+// from the secondary classifier, keeping fixed danger checks independent.
+const ROUTINE_TOPIC = /\b(?:vaccines?|vaccination|immuni[sz]ation|booster|penta|opv|ipv|dpt|pcv|bcg|register|roster|visit list|schedule|beneficiary|jssk|jsy|portal|login|upload|password|reimbursement)\b/i;
+const SYMPTOM = /\b(?:bleed\w*|blood|khoon|breath\w*|saans|fever|bukhar|vomit\w*|ulti|pain|dard|swelling|sujan|fits?|jhatke|unconscious|behosh|rash|cry\w*|weak\w*|sudden\w*|achanak|collapse\w*|emergency|reaction)\b/i;
 const cardinals = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
 function searchTerms(words) {
   const terms = words.flatMap(w => Object.hasOwn(equivalents, w)
@@ -278,14 +282,17 @@ export function makeAssistant({ sections, escalation: builtIn, baseline, lexicon
     const norm = normalize(question, synonyms);
     const done = r => ({ ...r, sources: r.cited.map(id => byId.get(id)).filter(Boolean), latency_ms: performance.now() - t0 });
 
-    const about = asksAbout(norm);
-    const esc = about ? [] : matchRules(norm, escalation, opts);
+    // Preserve a report even if a separate clause asks for a definition.
+    const clauses = String(question).split(/(?<=[?])|[,;!\n।]+|(?<!\d)\.|\.(?!\d)/).map(x => x.trim()).filter(Boolean);
+    const educational = asksAbout(norm);
+    const reports = educational ? clauses.map(c => normalize(c, synonyms)).filter(c => !asksAbout(c)) : [norm];
+    const esc = reports.flatMap(c => matchRules(c, escalation, opts));
+    const about = educational && !esc.length;
     if (bookSigns.length && !about) {
       const own = norm.tokens.map(w => new Set([w, ...expand(w)].map(stem)));
       for (const r of bookSigns) if (signHit(r, own, norm.tokens, norm.raw) && (!r.who || matchRules(norm, [{ when: [r.who] }], opts).length)) esc.push(r);
     }
     // focus = the clause that asks: the last one with "?" or a question word, else the last clause.
-    const clauses = String(question).split(/(?<=[?])|[,;!\n।]+|(?<!\d)\.|\.(?!\d)/).map(x => x.trim()).filter(Boolean);
     const asks = clauses.filter(c => c.includes('?') || ASK.test(c));
     const focus = searchTerms(normalize((asks.length ? asks : clauses).pop() ?? '', synonyms).tokens);
     const terms = searchTerms(norm.tokens);
@@ -309,7 +316,8 @@ export function makeAssistant({ sections, escalation: builtIn, baseline, lexicon
     // The topic of the question counts even when that section is not on this phone; only the ranking needs the section.
     const [topic, sure] = [...chosen].reduce((a, b) => (b[1] > a[1] ? b : a), ['', 0]);
     for (const id of chosen.keys()) if (added.has(id) || !byId.has(id)) chosen.delete(id);
-    const limit = BP.test(norm.raw) ? config.net_threshold_bp : READING.test(norm.numeric) ? config.net_threshold_reading : ref.length || (covers && names) ? config.net_threshold_strict
+    const routine = ROUTINE_TOPIC.test(norm.raw) && !SYMPTOM.test(norm.joined) && !topic.startsWith('ESC-');
+    const limit = BP.test(norm.raw) ? config.net_threshold_bp : READING.test(norm.numeric) ? config.net_threshold_reading : ref.length || (covers && names) || routine ? config.net_threshold_strict
       : sure >= config.chooser_sure && !topic.startsWith('ESC-') ? config.net_threshold_routine : config.net_threshold;
     if (!esc.length && !about && net && dangerScore(net, norm.tokens, meanings) > limit) {
       const like = [...signLike()(norm.tokens)].sort((a, b) => b[1] - a[1]).map(([id]) => byId.get(id)).filter(Boolean).slice(0, 2);

@@ -8,6 +8,27 @@ import { makeAssistant } from '../core/pipeline.js';
 const skip = !existsSync(join(packDir(), 'data', 'protocols'));
 const ask = skip ? null : makeAssistant(load());
 
+test('case reports override general questions even without the trained check', {skip}, () => {
+  const fixed = makeAssistant({...load(), net: null});
+  for (const q of [
+    'Child is unconscious. What counts as a danger sign?',
+    'My baby is not breathing. What counts as a danger sign?',
+    'A pregnant woman has vaginal bleeding. Which danger signs require referral?',
+    'My newborn is not feeding. Which warning signs require referral?',
+    'Pregnant woman has heavy vaginal bleeding. What counts as a danger sign?',
+    'Which danger signs require referral? My baby is not breathing',
+    'My baby is not breathing what counts as a danger sign?',
+    'The vaccine is due. Child is unconscious. Which danger signs require referral?',
+  ]) {
+    for (const run of [fixed, ask]) {
+      const r = run(q);
+      assert.ok(r.escalate && !r.refused && r.cited.some(id => id.startsWith('ESC-')), q);
+    }
+  }
+  for (const q of ['What counts as a danger sign?', 'When is a DPT booster due?', 'How do I upload the register?'])
+    assert.equal(ask(q).escalate, false, q);
+});
+
 test('ESC-5.2 respects age bands, language and adjacent rates', {skip}, () => {
   for (const [age, limit] of [['nine months old',50], ['12 months old',40], ['two-year-old',40]]) {
     for (const n of [limit-1,limit,limit+1]) {

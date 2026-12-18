@@ -43,6 +43,20 @@ Update this at the end of every session (see `AGENTS.md`). Newest handoff at the
 
 ## Handoff log
 
+### 2026-12-18 — mixed-intent and submission fixes after 1a068e0
+
+Updated core/rules.js and core/pipeline.js for mixed reports and routine secondary checks, tests/safety.test.js for mixed questions with and without model assistance, scripts/make_submission.js for separate outputs, README and judge notes. All five previously missed reports now escalate. npm test passed 59/59, npm run report and the official dev scorer returned 1.0000, and the 211-question check stayed at 1.000 for refusal, citation and facts. Original Python scorer with synthetic questions and public visits yielded 0.951152 and 0.905204. Harder-set false alarms fell from 32 to 25 out of 170, with 70/70 danger cases detected. Both sets were used for regression checks. Regenerated submission files passed official loaders with 200 test IDs, zero dev IDs, 346 visits and a 200-question footprint. The 40 development answers remain in submission_dev.
+
+User confirmed Google sign-in works. Authentication unchanged. Gradle could not configure the Capacitor Share directory here. A separate ASHA-Saathi-fixed.apk uses the existing v1.14.0 Android shell with only the two JS modules replaced. Verified matching assets, archive integrity and original debug signing certificate. Phone installation and hidden test results remain unverified. No push or release.
+
+### 2026-12-18 - v1.14.0 post-release scan (Codex)
+
+Public GitHub main and local HEAD match `1a068e0`; public latest APK v1.14.0 (tag `adc77df`). Five commits since `08b5028`: multilingual/negation danger rules, trained check threshold and 900 examples, default protocol book restored, judge demo and README, team ID ZE26H37, combined test/dev answers. APK v1.14.0 code 18, 4,058,997 bytes, valid archive/debug signature and SHA-256 matches published `B6BD00F8D3E8AC51FBB8F12A9574364D15FADE6F1DCD6A227EF2D1CB88A1C6EC`; all core and app assets match current source (bundle timestamp only differs). 107 sections, 65 rules, no raw register packaged.
+
+Fresh measured results: 58/58 tests; dev report 1.000; original scorer on regenerated dev and committed submission both **1.000000 PASS**; 211 tuned answers unchanged; original scorer on synthetic holdout3 + public visits **0.950485 PASS** (50/50 danger, 8/150 false alarms, .960 refusal, .909091 citation, .836364 facts); harder holdout **0.892511 PASS** (70/70 danger, 32/170 false alarms, .929412 refusal, .758974 citation, .720513 facts). Third 300-case score in existing docs not independently rerun because the set is outside the repo. The hidden test score remains unavailable.
+
+Committed files pass official loaders: 240 unique answers (200 test + 40 dev), 346 visit rows; test decisions 109 answer/62 escalate/29 refuse. Regenerated all 240 answer semantics and visits identically. Archive top-level correct, but safer to keep only the 200 test rows in final submission/ per brief; use submission_dev separately. Judge demo still quotes outdated 0.955 instead of 0.9505, and older evaluator audit documents v1.12.0. **Critical**: the five prior mixed case/information probes still return ANSWER despite matched danger rules, due to `core/pipeline.js:281-282`. Account/real OAuth issues unchanged; no new physical-device or browser UI test. Only this handoff note edited; no functional changes or push.
+
 ### 2026-12-18 · Default book back, uploads kept · 1.14.0 (Claude)
 
 The nine official documents ship again as the default book; uploads, replacement, deletion and "Restore default protocols" stay. `npm run e2e` now starts from the default book (40 checks, 3 runs in a row). Tests 58/58, dev 1.0000; scoring unchanged.

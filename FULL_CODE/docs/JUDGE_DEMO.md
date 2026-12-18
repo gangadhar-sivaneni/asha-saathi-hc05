@@ -12,7 +12,7 @@ Two parts, about 10 minutes: the app on a phone (5 min), then the official score
 
 | Step | Do | Say |
 |---|---|---|
-| 1 | Turn on **airplane mode**. Settings → Apps → ASHA Saathi → Permissions: none. | "No internet, and the app asks for no permissions." |
+| 1 | Enable airplane mode. | "The protocol book and typed questions work offline. Voice input uses optional microphone permission." |
 | 2 | Open the app. Ask `32 hafte ki hai, BP 150 by 100 aaya` | "Danger rules run first: refer immediately, citing ESC-2.3, in milliseconds." Open the ESC-2.3 card. |
 | 3 | Ask `bachche ko jhatke aa rahe hai` | "Fits in a child: refer immediately, ESC-5.1." |
 | 4 | Ask `chautha ANC kitne hafte pe hota hai?` | "A routine question: the protocol's own sentence, ANC-1.2. Nothing is generated, so nothing is invented." |
@@ -20,7 +20,7 @@ Two parts, about 10 minutes: the app on a phone (5 min), then the official score
 | 6 | **Ask the judges for a question** and type it in, any language mix. | Let the answer speak. |
 | 7 | **Book** tab: the official book is loaded. Tap **Add protocol**, pick a file. | "Protocols can be added, replaced or deleted; a review shows every changed danger limit first. *Restore default protocols* brings the official book back." |
 | 8 | **Visits** tab → **Register data** → pick the register CSV, then a village. | "Today's visit list from the register: high-risk and overdue first, following the VIS rules." |
-| 9 | Language button → తెలుగు | "Hindi, Telugu, Hinglish and Tenglish." |
+| 9 | Open the language menu and select తెలుగు. | "The menus support five languages. Protocol quotes stay in English." |
 
 ## B · The official score on the laptop
 
@@ -39,28 +39,28 @@ npm run score:dev -- --pack "<pack>"
 ```
 Shows `ESCALATION GATE: PASS` and `PRIMARY SCORE 1.0000`. Say: "dev was used for tuning; this proves the format and the scorer, not the hidden score."
 
-**Or simply, with no command of ours,** in the organisers' folder, on the `submission/` folder from our zip:
+**Direct Python check** after generating the dev answers. Run this from the organiser folder and replace the quoted path with the actual path to the extracted project.
 ```
-python evaluate.py --submission <our zip>/submission --truth data/dev_truth.jsonl
+python evaluate.py --submission "<project>/submission_dev" --truth data/dev_truth.jsonl
 ```
-This also gives `PRIMARY SCORE 1.0000`: `submission/` holds the 200 test answers plus the 40 dev answers, and `evaluate.py` scores only the questions in the truth file it is given.
+Expect `PRIMARY SCORE 1.0000` for the 40 public questions. Keep this folder separate from the test submission.
 
 **3. Rebuild the real submission from the questions, live:**
 ```
 npm run submit -- --pack "<pack>"
 ```
-This rewrites `submission/` (200 test answers, then the 40 dev answers, and 346 visit rows) from the question files in their folder. The answers are the same as in the zip, so they can compare.
+This writes only the 200 test answers and the full register visit list (346 rows) to `submission/`, along with a freshly measured footprint. Timings vary between runs.
 
 **4. Only the organisers can score the test.** Their hidden answers file is not public. If they want, they run in their folder:
 ```
-python evaluate.py --submission <our zip>/submission --truth <hidden test truth>.jsonl
+python evaluate.py --submission "<project>/submission" --truth "<hidden test truth>.jsonl"
 ```
 
-**5. Unseen questions (honest number):**
+**5. Synthetic regression check**
 ```
 npm run score:holdout -- --pack "<pack>"
 ```
-200 questions written by an independent writer, never used for tuning. Shows danger caught 1.000, false alarms 0.053, refusal 0.960, citation 0.896, key facts 0.813. With the official scorer these gave **0.955, gate passed** (see `docs/eval_results.md`).
+The JavaScript check covers 200 synthetic questions. It reports recall 1.000, false alarms 0.047, refusal 0.960, citation 0.896 and key facts 0.813. The original Python scorer with public visit truth gives **0.9512, gate PASS** on the updated engine (previous v1.14.0 result 0.9505). The Python scorer includes danger citations and uses its own fact scoring. See [evaluation results](eval_results.md).
 
 ## If something goes wrong
 - `Could not start the official scorer`: Python lacks pandas. Run `pip install pandas numpy`, or install uv.
@@ -70,4 +70,4 @@ npm run score:holdout -- --pack "<pack>"
 ## Answers to likely questions
 - **Is there an AI model?** Two small trained scorers (1 MB in total), no neural or generative model. Every answer is a quoted protocol section with its ID.
 - **What if the protocols change?** Add the new files in the Book tab. Danger limits and visit rules follow the new text, and the review shows each change before it is used.
-- **Can it miss a danger sign?** Yes, new wording can be missed. It leans towards alerting. On a fresh unseen set it caught 128 of 130 danger cases. The two it missed revealed rule bugs, which are now fixed. On judge-style sets, 5 to 7% of routine questions get an extra alert.
+- **Can it miss a danger sign?** Yes. The two synthetic regression sets caught 50/50 and 70/70 required escalations. False alarms were 7/150 and 25/170. These checks use public visit truth and cannot establish the hidden score.

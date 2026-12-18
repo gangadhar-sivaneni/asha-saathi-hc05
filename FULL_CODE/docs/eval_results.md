@@ -1,5 +1,16 @@
 # Evaluation results (measured numbers only)
 
+## 2026-12-18 — mixed questions and routine alerts after v1.14.0
+
+The original Python scorer gave 1.000000 on the 40 public dev questions. All 39 public visit rows matched. The two synthetic sets were scored with the same evaluator and the public visit truth. They are regression checks because errors were reviewed during development.
+
+| Set | Before | Updated primary | Danger caught | False alarms | Gate |
+|---|---:|---:|---:|---:|---|
+| holdout3 | 0.950485 | 0.951152 | 50/50 | 7/150 | PASS |
+| holdout | 0.892511 | 0.905204 | 70/70 | 25/170 | PASS |
+
+The 300-question set was unavailable for a rerun. The final test score requires the organisers' hidden truth.
+
 ## 2026-12-18 - published v1.12.0 evaluator recheck
 
 Original organiser `evaluate.py` (Python 3.14, pandas 2.3.3, numpy 2.3.5), public dev truth: **1.000000, gate PASS**. All six components 1.0, 10/10 dangers, 0/30 false escalations, 39/39 visit rows. Reproduced from the published commit `9f0a175` extracted as a clean archive. The original scorer on existing synthetic `holdout3.json` converted to its schema, with public visit truth, measured **0.955303, gate PASS**: recall 1.000000, false escalation rate .033333, refusal .966667, citation .915152, key facts .842424, visits 1.000000. This does not reveal the hidden test score. [Full evaluator audit](EVALUATOR_AUDIT.md).
