@@ -502,40 +502,63 @@ function renderVisits() {
   $('regSource').textContent = custom ? t('reg_custom', { n: custom.length }) : t('reg_builtin');
   $('regReset').hidden = !custom;
   renderVisitCheck();
+  // Rows are built in small batches so a long list (hundreds of visits) never freezes a low-end phone.
+  const token = ++renderToken, pending = [];
   $('visitList').replaceChildren(...[1, 2, 3].map(p => {
     const rows = list.filter(v => v.priority === p);
-    return rows.length ? h('div', {}, h('h3', {}, `${t(`group_${p}`)} (${rows.length})`), rows.map(v => {
-      const key = doneKey(v);
-      const box = h('input', { type: 'checkbox', checked: visited(key),
-        ariaLabel: [t('visited'), v.name || v.member_id, v.due_item].join(' ') });
-      box.addEventListener('change', () => {
-        if (!custom || !box.isConnected) return;
-        const updated = queue().filter(r => r.visitKey !== key);
-        const row = {id:crypto.randomUUID(),time:new Date(Math.max(Date.now(),
-          (Date.parse(progress[key]?.time)||0)+1)).toISOString(),source:sourceName(),
-          kind:box.checked?'visit_done':'visit_undone',member_id:v.member_id,item:v.due_item,
-          detail:v.due_date,dirty:true};
-        if (box.checked) updated.push({...row,village:v.village,visitKey:key});
-        const next = {...progress,[key]:row};
-        if (!store.set('progress',next)) {box.checked=!box.checked;return;}
-        progress=next;
-        saveQueue(updated);
-        renderSync();
-        schedule();
-        if (mode !== 'all') {
-          const index = [...$('visitList').querySelectorAll('input')].indexOf(box);
-          renderVisits();
-          const left = $('visitList').querySelectorAll('input');
-          (left[Math.min(index,left.length-1)] || $('completion').querySelector('[aria-pressed=true]')).focus();
-        }
-      });
-      return h('label', { class: `visit p${v.priority}` }, dateBlock(v.due_date),
-        h('span', {}, h('b', {}, v.name || v.member_id),
-          h('span', { class: 'identity' }, [v.village, v.member_id].filter(Boolean).join(' · ')),
-          h('span', { class: 'item' }, v.due_item),
-          h('span', { class: 'pills' }, h('small', { class: v.status }, t(STATUS[v.status])), h('small', {}, `P${p}`))), box);
-    })) : null;
+    if (!rows.length) return null;
+    const group = h('div', {}, h('h3', {}, `${t(`group_${p}`)} (${rows.length})`));
+    for (const v of rows) pending.push([group, v, p]);
+    return group;
   }).filter(Boolean));
+  const fill = () => {
+    if (token !== renderToken) return;
+    for (const [group, v, p] of pending.splice(0, 40)) group.append(visitRow(v, p));
+    if (pending.length) setTimeout(fill, 0);
+  };
+  fill();
+}
+let renderToken = 0;
+// After a sync, update ticks in place. Rebuilding hundreds of rows after every sync made the app stall.
+function refreshTicks() {
+  let changed = false;
+  for (const box of $('visitList').querySelectorAll('input[type=checkbox]')) {
+    const now = visited(box.dataset.k);
+    if (box.checked !== now) { box.checked = now; changed = true; }
+  }
+  if (changed && mode !== 'all') renderVisits();
+}
+function visitRow(v, p) {
+  const key = doneKey(v);
+  const box = h('input', { type: 'checkbox', checked: visited(key),
+    ariaLabel: [t('visited'), v.name || v.member_id, v.due_item].join(' ') });
+  box.dataset.k = key;
+  box.addEventListener('change', () => {
+    if (!custom || !box.isConnected) return;
+    const updated = queue().filter(r => r.visitKey !== key);
+    const row = {id:crypto.randomUUID(),time:new Date(Math.max(Date.now(),
+      (Date.parse(progress[key]?.time)||0)+1)).toISOString(),source:sourceName(),
+      kind:box.checked?'visit_done':'visit_undone',member_id:v.member_id,item:v.due_item,
+      detail:v.due_date,dirty:true};
+    if (box.checked) updated.push({...row,village:v.village,visitKey:key});
+    const next = {...progress,[key]:row};
+    if (!store.set('progress',next)) {box.checked=!box.checked;return;}
+    progress=next;
+    saveQueue(updated);
+    renderSync();
+    schedule();
+    if (mode !== 'all') {
+      const index = [...$('visitList').querySelectorAll('input')].indexOf(box);
+      renderVisits();
+      const left = $('visitList').querySelectorAll('input');
+      (left[Math.min(index,left.length-1)] || $('completion').querySelector('[aria-pressed=true]')).focus();
+    }
+  });
+  return h('label', { class: `visit p${v.priority}` }, dateBlock(v.due_date),
+    h('span', {}, h('b', {}, v.name || v.member_id),
+      h('span', { class: 'identity' }, [v.village, v.member_id].filter(Boolean).join(' · ')),
+      h('span', { class: 'item' }, v.due_item),
+      h('span', { class: 'pills' }, h('small', { class: v.status }, t(STATUS[v.status])), h('small', {}, `P${p}`))), box);
 }
 $('worker').addEventListener('change', renderVisits);
 $('day').addEventListener('change', () => { if (!$('day').value) $('day').value = defaultDay(); cachedList = null; renderVisits(); });
@@ -604,10 +627,15 @@ function renderQueue() {
   $('review').hidden = !n;
 
   if (!n) $('onlineQueue').hidden = true;
-  $('pendingRows').replaceChildren(...current.map(row =>
+  if ($('review').open) renderPending();
+}
+// The list of waiting records is only built while it is open (ticking many visits used to rebuild it every time).
+function renderPending() {
+  $('pendingRows').replaceChildren(...queue().map(row =>
     h('p',{},h('strong',{},[row.source,row.member_id,row.item].filter(Boolean).join(' · ')),
       '\n' + [row.village,row.detail].filter(Boolean).join(' · '),h('br'),h('small',{},row.time))));
 }
+$('review').addEventListener('toggle', () => { if ($('review').open) renderPending(); });
 async function sendCSV(csv, name, type='text/csv') {
   const native = window.Capacitor?.Plugins?.Share;
   const file = new File([csv],name,{type});
@@ -878,7 +906,7 @@ async function syncNow(manual) {
     if (!store.set('progress',merged)) throw Error('storage');
     progress=merged;
     store.set('lastSync',Date.now());
-    if (source===importID && custom) renderVisits();
+    if (source===importID && custom) refreshTicks();
   } catch(e) {
     if (!same()) return;
     if (e.code==='auth' && (e.status===400 || e.status===401)) {
@@ -909,7 +937,7 @@ function renderAbout() {
   const mid = Math.floor(sorted.length / 2);
   const med = sorted.length ? ((sorted[mid] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2).toFixed(1) : '-';
   const facts = [
-    ['version', '1.15.0'],
+    ['version', '1.15.1'],
     ['ab_net', t('ab_net_v')], ['ab_model', t('ab_model_v')],
     ['ab_refusal', data.refusal.length],
     ['ab_register', register().length], ['ab_start', `${startupMs.toFixed(1)} ms`],
