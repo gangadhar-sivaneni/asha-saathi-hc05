@@ -463,6 +463,14 @@ for (const button of $('completion').children) button.onclick = () => {
   mode = button.dataset.mode;
   renderVisits();
 };
+// Test panel (About): check a visits CSV without leaving the tester. Loading and deleting reuse the register import above.
+function renderVisitCheck() {
+  $('visitCsvDelete').hidden = $('visitCsvOpen').hidden = !custom;
+  if (!custom) { $('visitCsvState').textContent = $('regMsg').textContent; return; }
+  const n = p => cachedList.filter(v => v.priority === p).length;
+  $('visitCsvState').textContent = t('visitCsvCheck', { n: custom.length, v: cachedList.length,
+    day: $('day').value || defaultDay(), p1: n(1), p2: n(2), p3: n(3) });
+}
 function renderVisits() {
   $('filters').hidden = $('visitResults').hidden = !custom;
   $('workspace').classList.toggle('empty',!custom);
@@ -493,6 +501,7 @@ function renderVisits() {
   $('visitSummary').textContent = t('visits_summary', { n: list.length });
   $('regSource').textContent = custom ? t('reg_custom', { n: custom.length }) : t('reg_builtin');
   $('regReset').hidden = !custom;
+  renderVisitCheck();
   $('visitList').replaceChildren(...[1, 2, 3].map(p => {
     const rows = list.filter(v => v.priority === p);
     return rows.length ? h('div', {}, h('h3', {}, `${t(`group_${p}`)} (${rows.length})`), rows.map(v => {
@@ -556,6 +565,7 @@ $('regFile').addEventListener('change', async () => {
   } catch (err) {
     if(owner!==epoch)return;
     $('regMsg').textContent = err.row ? t('badRow',err) : t('reg_err');
+    $('visitCsvState').textContent = $('regMsg').textContent;
   } finally {
     $('regLoad').disabled = $('regReset').disabled = false;
   }
@@ -566,6 +576,9 @@ function openSaved() {
   custom=saved.rows; importID=saved.id; cachedList=null;
   clearFilters(); fillVillages(); renderVisits(); document.querySelector('.data').open=false; schedule(0);
 }
+$('visitCsvLoad').onclick = () => $('regFile').click();
+$('visitCsvDelete').onclick = () => $('regReset').click();
+$('visitCsvOpen').onclick = () => document.querySelector('[data-tab=visits]').click();
 $('regReset').addEventListener('click', async () => {
   const owner = epoch;
   if (!await confirmSheet(t('removeConfirm'), t('reg_reset')) || owner !== epoch) return;
@@ -896,7 +909,7 @@ function renderAbout() {
   const mid = Math.floor(sorted.length / 2);
   const med = sorted.length ? ((sorted[mid] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2).toFixed(1) : '-';
   const facts = [
-    ['version', '1.14.0'],
+    ['version', '1.15.0'],
     ['ab_net', t('ab_net_v')], ['ab_model', t('ab_model_v')],
     ['ab_refusal', data.refusal.length],
     ['ab_register', register().length], ['ab_start', `${startupMs.toFixed(1)} ms`],

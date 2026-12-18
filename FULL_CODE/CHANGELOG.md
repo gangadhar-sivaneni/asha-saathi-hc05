@@ -2,7 +2,10 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com). Versions are the Android `versionName`.
 
-## [Unreleased]
+## [1.15.0] - 2026-12-18
+### Added
+- About → *Test question and visit files*: load a visits CSV, see a check summary (members, visits, priority counts), open the visit list, or delete the file. Bad files show a row-level error and change nothing.
+
 ### Changed
 - `submission/` also answers the 40 dev questions, so `evaluate.py` gives the right score with either the test or the dev truth file.
 

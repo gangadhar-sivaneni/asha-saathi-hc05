@@ -244,6 +244,7 @@ th {background:var(--mint)}
 .docActions svg {width:17px; height:17px}
 .docActions .danger {color:var(--red)}
 .btn.danger {background:var(--red)}
+.fileActions .danger {color:var(--red)}
 .review {margin:4px 0 0; padding-left:18px; font-size:.92rem; line-height:1.5; overflow-wrap:anywhere}
 .review li {margin-bottom:6px}
 .review .alert {color:var(--red); font-weight:600}
