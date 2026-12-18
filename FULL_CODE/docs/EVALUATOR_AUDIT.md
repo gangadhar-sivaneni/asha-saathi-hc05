@@ -1,5 +1,7 @@
 # HC-05 (H5) evaluator audit
 
+**Re-checked 19 December 2026 on v1.16.1** from a fresh clone of GitHub `main`: the ZIP top level is `README.md`, `.gitignore`, `FULL_CODE/`, `submission/`, `LICENSE`; `submission/H5_answers.jsonl` has 200 records, identical to a fresh `npm run submit` apart from measured latency; `npm test` 67/67 and `npm run submit:dev` + `npm run score:dev` = **1.0000, gate PASS** run from the unzipped archive. The engine (`core/`, `rules/`) is unchanged since the 18 December results below.
+
 **18 December 2026 — published app v1.12.0, commit `9f0a1759929ff60b5d97b1734a4f840a8a7e8614`.** The repository and submission directory were checked as a signed-out visitor on GitHub. The source and the test predictions below come from that same committed state. No hidden truth or organiser files were modified.
 
 ## 1. Submission package

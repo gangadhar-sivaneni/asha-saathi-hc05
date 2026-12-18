@@ -105,7 +105,7 @@ Measured on 18 December 2026 with the organisers’ unchanged `evaluate.py`. The
 |---|---|---|---|---|---|
 | 1.06 MB | 1.69 MB | 140.7 MB | 15.9 / 36.7 ms | 597 ms | yes |
 
-On a phone: APK 4.06 MB. Memory right after launch was 95 MB PSS on a Lava LXX503 (Android 14) and 110 MB PSS while answering on an Android emulator (earlier builds, see [footprint notes](FULL_CODE/docs/footprint.md)).
+On a phone: APK 4.08 MB (v1.16.1). Memory right after launch was 95 MB PSS on a Lava LXX503 (Android 14) and 110 MB PSS while answering on an Android emulator (earlier builds, see [footprint notes](FULL_CODE/docs/footprint.md)).
 
 ## Check the score yourself
 
@@ -132,7 +132,7 @@ To rebuild the submission live from the test questions: `npm run submit`. A step
 
 ## Download and install
 
-1. On your phone, tap **[Download ASHA-Saathi.apk](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest/download/ASHA-Saathi.apk)** (4.06 MB).
+1. On your phone, tap **[Download ASHA-Saathi.apk](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest/download/ASHA-Saathi.apk)** (4.08 MB).
 2. Open the file. If Android asks, allow **Install unknown apps** for your browser or file manager.
 3. If Play Protect warns about an unknown developer, tap **More details → Install anyway**. Every app from outside the Play Store gets this warning.
 4. Open **ASHA Saathi**. The protocol book is already loaded, so it works in airplane mode at once.
@@ -144,6 +144,7 @@ Android 8 or newer. Offline voice input needs Android 12+ with an on-device spee
 - **Ask:** type or speak a question in English, Hindi, Hinglish or Telugu. The answer is one of three cards: a red **REFER IMMEDIATELY** card with the danger sign, its protocol section and **Call 108 / Call 102** buttons; a refusal that points to the Medical Officer; or the protocol's own text with the cited section, which opens in full with one tap.
 - **Book:** all 107 protocol sections, searchable by topic, keyword or code. **Add protocol** adds or replaces documents (.md or .txt); a review shows every changed danger limit, danger sign and visit rule first. Delete one document or all of them, and bring the official book back with **Restore default protocols**. Deleting text never switches off a built-in danger check.
 - **Visits:** load the household register (CSV), then filter by date, village, ASHA or name. Priority 1 (high-risk and due or overdue) comes first. Tick visits as done, export the list as CSV.
+- **Connect** (new in 1.16): Call 112 / 108, field tools (care gaps, household lookup and QR) and training without an account; requests, worker inbox and backup routing with an account. See [New in 1.16](#new-in-116-asha-connect-optional).
 - **About:** response times on this phone, the protocol and rule counts, and a tester that runs a whole question file on the phone.
 - **Languages:** the app's own wording is in English, हिन्दी, తెలుగు, Hinglish and Tenglish. **Protocol quotes stay in English**, because translating clinical sentences ourselves could change a number.
 
@@ -156,6 +157,28 @@ Android 8 or newer. Offline voice input needs Android 12+ with an on-device spee
 <img src="FULL_CODE/docs/screenshots/visit-list.png" width="230" alt="Visit list">
 </p>
 </details>
+
+## New in 1.16: ASHA Connect (optional)
+
+A fifth tab, **Connect**, links households with verified care workers. It is a pilot for **synthetic training data only**, not an ambulance dispatch service. The question engine, danger rules, visit list and `submission/` are unchanged, and the evaluator scores stay at 1.0000.
+
+**Without an account (fully offline)**
+- **Emergency first:** *Call 112* and *Call 108* at the top of the tab, never behind a sign-in or a reply. A *Request assistance* button on the Ask screen and on every red danger card opens Connect.
+- **Field tools:** care-gap counts from the imported register (high priority, overdue, pending, completed), workload per village, household lookup by member ID, a printable household **QR code** (made on the phone, no library), and QR scanning on phones that support it.
+- **Training:** practice scenarios where you choose *ANSWER*, *ESCALATE* or *REFUSED* and see what the real engine decides, with its protocol citations. Progress is counted.
+
+**With an account (needs the Supabase setup below)**
+- **Request help:** send an SOS, visit or referral request for a village, with an optional note, landmark, callback number, preferred day and location (asked each time). Requests made offline wait on the phone and are sent later with the same ID, so a retry never duplicates. Old SOS requests are never sent automatically.
+- **My requests:** live status (*routed*, *acknowledged*, *assistance arranged*, *closed*), cancel, and a shareable referral card.
+- **Worker inbox:** the assigned ASHA sees new requests (with a count on the tab), can *Acknowledge*, *Forward to backup*, *Mark assistance arranged* and *Close*, and sets their availability.
+- **Automatic backup:** if the main worker does not acknowledge in time, the server moves the request to the backup worker, and the first worker can no longer accept it.
+- **Family profiles:** private nicknames for family members, each with a one-tap *Request a visit*.
+- **Administration:** an admin enrols verified staff (ASHA, ANM, coordinator) and sets each village's main worker, backup, coordinator, contact and facility.
+- **Push notifications (Android, optional):** built only when `google-services.json` is added and `docs/connect_push.sql` is run.
+
+**Setup:** run `FULL_CODE/docs/connect_setup.sql` in the Supabase SQL Editor, then bootstrap one admin (command at the end of that file). Full steps: [Connect deployment](FULL_CODE/docs/CONNECT_DEPLOYMENT.md). Server logic check: `FULL_CODE/docs/connect_smoke_test.sql` (rolled back, leaves no data).
+
+**What is tested (19 Dec 2026):** unit tests 67/67, browser end-to-end 41/41, Android debug APK builds, the database functions are live and refuse signed-out users, and the no-account features were checked by hand in the browser (QR codes decoded with an independent reader). **Not yet tested:** the signed-in flows with real accounts, the smoke-test SQL, push notifications, and a physical phone. Do not use it for real patients without clinical and privacy review.
 
 ## Safety and responsibility
 
@@ -173,6 +196,7 @@ Android 8 or newer. Offline voice input needs Android 12+ with an on-device spee
 - **Tested on one real phone (mid-range) and an emulator,** not yet on a 2 to 3 GB low-end phone. The APK is signed with a debug key, for sideloading.
 - **Voice input** has not been tested with real speech. **Sync** has been tested against a mock server, not with real accounts in the field.
 - **Translations** of the app's wording were written with AI help and should be checked by native speakers, especially the danger-card lines.
+- **ASHA Connect signed-in features** (requests, routing, family, admin) have not yet been tested with real accounts, and push notifications are not in the released APK.
 - **Phone storage is not encrypted.** Do not enter real patient data.
 
 ## Setup and commands
@@ -191,7 +215,7 @@ All commands run in `FULL_CODE/`:
 | `npm run submit:dev` then `npm run score:dev` | Dev answers, scored by the organisers' `evaluate.py` |
 | `npm run report` | Every wrong dev question and visit row, explained |
 | `npm run score:holdout` | Synthetic set A (200 questions) |
-| `npm run build:app` then `npm run e2e` | The whole app tested like a user in headless Edge or Chrome (40 checks) |
+| `npm run build:app` then `npm run e2e` | The whole app tested like a user in headless Edge or Chrome (41 checks) |
 | `npm run build:app` then `npm run serve` | The app on http://127.0.0.1:8080 |
 | `npm run zip -- ZE26H37` | The hackathon zip, from the committed state |
 
@@ -216,6 +240,7 @@ FULL_CODE/         all code
   tests/           unit tests, 1,883 danger-rule cases, 211 answer cases, synthetic sets A and B, end-to-end test
   app/www/         the app (HTML, CSS, JavaScript)
   android/         Capacitor Android project
+  supabase/        optional ASHA Connect push function (server side)
   docs/            plan, decisions, results, footprint, judge demo, evaluator audit
 .github/           CI and community files (left out of the zip)
 ```
@@ -238,26 +263,4 @@ Claude (Anthropic) through Claude Code and OpenAI Codex helped write the code, r
 
 ## Licence and data
 
-[MIT](LICENSE). Developed by **Gangadhar Sivaneni**. The licence covers our code only, not the organisers' data. All data used is the organisers' synthetic data. [Changelog](FULL_CODE/CHANGELOG.md) · [Third-party notices](FULL_CODE/THIRD_PARTY_NOTICES.md) · [Contributing](.github/CONTRIBUTING.md) · [Security policy](.github/SECURITY.md)
-
-## New in 1.16: ASHA Connect (optional)
-
-A fifth tab, **Connect**, links households with verified care workers. It is a pilot for **synthetic training data only**, not an ambulance dispatch service. The question engine, danger rules, visit list and `submission/` are unchanged, and the evaluator scores stay at 1.0000.
-
-**Without an account (fully offline)**
-- **Emergency first:** *Call 112* and *Call 108* at the top of the tab, never behind a sign-in or a reply. A *Request assistance* button on the Ask screen and on every red danger card opens Connect.
-- **Field tools:** care-gap counts from the imported register (high priority, overdue, pending, completed), workload per village, household lookup by member ID, a printable household **QR code** (made on the phone, no library), and QR scanning on phones that support it.
-- **Training:** practice scenarios where you choose *ANSWER*, *ESCALATE* or *REFUSED* and see what the real engine decides, with its protocol citations. Progress is counted.
-
-**With an account (needs the Supabase setup below)**
-- **Request help:** send an SOS, visit or referral request for a village, with an optional note, landmark, callback number, preferred day and location (asked each time). Requests made offline wait on the phone and are sent later with the same ID, so a retry never duplicates. Old SOS requests are never sent automatically.
-- **My requests:** live status (*routed*, *acknowledged*, *assistance arranged*, *closed*), cancel, and a shareable referral card.
-- **Worker inbox:** the assigned ASHA sees new requests (with a count on the tab), can *Acknowledge*, *Forward to backup*, *Mark assistance arranged* and *Close*, and sets their availability.
-- **Automatic backup:** if the main worker does not acknowledge in time, the server moves the request to the backup worker, and the first worker can no longer accept it.
-- **Family profiles:** private nicknames for family members, each with a one-tap *Request a visit*.
-- **Administration:** an admin enrols verified staff (ASHA, ANM, coordinator) and sets each village's main worker, backup, coordinator, contact and facility.
-- **Push notifications (Android, optional):** built only when `google-services.json` is added and `docs/connect_push.sql` is run.
-
-**Setup:** run `FULL_CODE/docs/connect_setup.sql` in the Supabase SQL Editor, then bootstrap one admin (command at the end of that file). Full steps: [Connect deployment](FULL_CODE/docs/CONNECT_DEPLOYMENT.md). Server logic check: `FULL_CODE/docs/connect_smoke_test.sql` (rolled back, leaves no data).
-
-**What is tested (19 Dec 2026):** unit tests 67/67, browser end-to-end 41/41, Android debug APK builds, the database functions are live and refuse signed-out users, and the no-account features were checked by hand in the browser (QR codes decoded with an independent reader). **Not yet tested:** the signed-in flows with real accounts, the smoke-test SQL, push notifications, and a physical phone. Do not use it for real patients without clinical and privacy review.
+[MIT](LICENSE). Developed by **Gangadhar Sivaneni**. The licence covers our code only, not the organisers' data. All data used is the organisers' synthetic data. [Changelog](FULL_CODE/CHANGELOG.md) · [Third-party notices](FULL_CODE/THIRD_PARTY_NOTICES.md) · [Contributing](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/blob/main/.github/CONTRIBUTING.md) · [Security policy](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/blob/main/.github/SECURITY.md)
