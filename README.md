@@ -15,9 +15,9 @@
 ![Offline first](https://img.shields.io/badge/works-offline-ef9549)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-**Zenith 2K26 · MLRIT × SCOPE Club · Track 1 Healthcare · Problem HC-05 (H5)** · Team ID pending
+**Zenith 2K26 · MLRIT × SCOPE Club · Track 1 Healthcare · Problem HC-05 (H5)** · Team ID ZE26H37
 
-<img src="FULL_CODE/docs/screenshots/overview.png" alt="Screenshots: first launch asks for protocol files, home screen, REFER IMMEDIATELY danger card, cited answer, visit list" width="100%">
+<img src="FULL_CODE/docs/screenshots/overview.png" alt="Screenshots: home screen with the default protocol book, REFER IMMEDIATELY danger card, cited answer, adding protocol files, visit list" width="100%">
 
 </div>
 
@@ -96,7 +96,7 @@ Everything except sync works without an account. The app contains the default pr
 | Footprint | Committed test run: 0.99 MB of trained weights, 1.554 MB data, 141.5 MB peak RAM, median CPU response 11.109 ms, p95 17.445 ms (i3-1005G1). APK about 3.82 MiB (4.00 MB), microphone and internet permissions. These are laptop results, not low-end Android benchmarks. See [footprint.md](FULL_CODE/docs/footprint.md). |
 | Offline | Ask, Book and Visits work in airplane mode from the first launch, without an account. |
 
-**For evaluators:** [submission audit and exact scorer output](FULL_CODE/docs/EVALUATOR_AUDIT.md). All 200 required test question IDs and 346 visit rows are present in the committed files. The organiser's test truth and the test-household visit truth are hidden; only their evaluator can compute the final test score. The automated score contributes 20% of the judging rubric, not the entire judging result.
+**For evaluators:** [submission audit and exact scorer output](FULL_CODE/docs/EVALUATOR_AUDIT.md) · [live demo and score check, step by step](FULL_CODE/docs/JUDGE_DEMO.md). All 200 required test question IDs and 346 visit rows are present in the committed files. The organiser's test truth and the test-household visit truth are hidden; only their evaluator can compute the final test score. The automated score contributes 20% of the judging rubric, not the entire judging result.
 
 ## Using the app
 - **Language:** tap the language name at the top right. Menus, buttons, danger-card headers and instructions change language. **Protocol answers stay in English**: the protocol text is the only allowed source, and translating clinical sentences ourselves could change a number. You can type questions in Hindi, Hinglish or English (Telugu and Tenglish questions are only partly understood).
