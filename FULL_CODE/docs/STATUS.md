@@ -43,6 +43,20 @@ Update this at the end of every session (see `AGENTS.md`). Newest handoff at the
 
 ## Handoff log
 
+### 2026-12-18 - evaluator-facing submission audit (Codex)
+
+Verified public GitHub `main` and v1.12.0 release as a signed-out visitor: published HEAD `9f0a1759929ff60b5d97b1734a4f840a8a7e8614` matches local HEAD. Archive and extracted source checked; all three required test files passed original `evaluate.py` loaders: 200/200 question IDs, valid leaf citations, 346 visit rows, zero duplicate pairs or unknown member IDs. Regenerated answer decisions, text and citations and all visit records matched committed outputs. ZIP layout is correct, with no excluded pack data or dependencies. No file moves needed.
+
+Re-measured: 58/58 tests, dev report 1.000, original `evaluate.py` public dev result **1.000000 / PASS** (10/10 danger, 0/30 false alarms, 39/39 visits), reproduced from extracted archive. Converted existing 200-case synthetic holdout3 into the original scorer schema, paired with public visit truth: **0.955303 / PASS** (50/50 danger, 5/150 false alarms, refusal .966667, citation .915152, facts .842424, visits 1.000000). The real hidden test score is unavailable. See `docs/EVALUATOR_AUDIT.md` for complete measurements and rubric.
+
+Edited README and evaluator documentation, and `scripts/score_dev.js` to use an installed Python with pandas/numpy before falling back to uv; confirmed wrapper returns official 1.0000. No engine, test outputs, organiser pack or APK changed. No commit/push. Remaining: team ID and Guidelines rule 12, mixed-intent danger gap, device demo/footprint and actual OAuth test.
+
+### 2026-12-18 - v1.12.0 release audit (Codex)
+
+Read-only app/source review of local HEAD `9f0a175` (three commits after `5adaab0`); no app functionality or release artifact changed. Fresh `npm test`: 58/58; `npm run report`: estimated dev 1.000, 39/39 visits; `npm run score:blind`: 211 cases, refusal/citation/key facts 1.000; `npm run score:holdout`: 200 cases, recall 1.000, false escalations 0.033, refusal 0.967, citation 0.904, key facts 0.822. APK v1.12.0 (version code 16), 4,001,309 bytes, valid archive and same debug signing certificate as prior release; SHA-256 `97DDC1530BFE4178542184217B994569EF30E63FCED529C9E95407C19AA87052`.
+
+**Release blocker:** `core/pipeline.js:281-282` bypasses fixed danger matching when `asksAbout` is true. Five extra synthetic case-plus-information questions produced ANSWER with the official book and REFUSED with no book despite matching danger rules. Example: `Child is unconscious. What counts as a danger sign?` Add mixed-intent regression tests and preserve danger precedence before release. Account review: visit progress is user-scoped/synced; imported registers remain local and imported protocol library is device-wide (`hc18:library`). Reopening Visits after a user switch is required to load the saved register. Consider per-account protocol storage and explicit register sync requirements. Empty APK requires protocol import before ordinary answers. Live OAuth, remote GitHub state (DNS failure), physical-device testing and a fresh browser E2E run remain unverified. Next: fix danger precedence, verify two-user isolation and OAuth against the real project, rerun full tests, then rebuild/release. Only this handoff note was edited.
+
 ### 2026-12-17 · Empty start · 1.12.0 (Claude)
 
 The app ships without protocol text. First screen asks for protocol files; danger checks work before that. Removed "restore original"; added "delete all". Fixed on the way: a very small book scored too low and was refused, "hot meal" read as fever, a malaria file answered about dengue. `npm run e2e` starts as a new user (40 checks). Tests 58/58, dev 1.0000, unseen set unchanged.

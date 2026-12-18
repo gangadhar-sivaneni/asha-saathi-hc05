@@ -89,12 +89,14 @@ Everything except sync works without an account. The app contains no protocol te
 ## Results (measured)
 | Measure | Value |
 |---|---|
-| Official `evaluate.py`, dev set | **1.0000**, escalation gate **PASS** (organisers' baseline: 0.3068). Dev has 40 questions and was used for tuning, so treat it as a regression check, not a forecast. |
+| Official `evaluate.py`, dev set | **1.0000**, escalation gate **PASS**, re-measured 2026-12-18 from the published commit `9f0a175` (organisers' baseline: 0.3068). Dev has 40 questions and was used for tuning, so treat it as a regression check, not a forecast. |
 | Components on dev | escalation recall 1.000 · false escalation 0.000 · refusal 1.000 · citation 1.000 · key facts 1.000 · visit list 1.000 |
-| **Unseen questions, 2026-12-17** | Official scorer on 200 new questions by an independent writer, same mix as the test: **0.9553, gate PASS** (danger 50/50, false escalation 0.033, refusal 0.967, citation 0.915, key facts 0.842). On another set of 240 it missed 1 of 70 danger cases, which fails the gate. `npm run score:holdout`. |
+| **Synthetic holdout, 2026-12-18** | Re-run using the organisers' unchanged scorer on 200 independent synthetic questions (`tests/holdout3.json`) and the 39 public dev visit rows: **0.9553, gate PASS** (danger 50/50, false escalation 0.0333, refusal 0.9667, citation 0.9152, key facts 0.8424). This is NOT the organisers' hidden test score; the JavaScript `npm run score:holdout` reports approximate question-only metrics. On another set of 240 it missed 1 of 70 danger cases, which fails the gate. |
 | Earlier unseen set | A fresh set of 195 unseen questions (written by an independent agent, scored before any change) gave refusal 0.92, citation 0.65, key facts 0.70. The 211-question set we tuned on gives 1.00. See [evaluation notes](FULL_CODE/docs/eval_results.md). |
-| Footprint | 0.96 MB of trained word weights, no neural model. Laptop median about 10 to 14 ms, peak RAM about 110 MB (i3-1005G1). APK about 3.8 MB, microphone and internet permissions. Device measurements are in [footprint.md](FULL_CODE/docs/footprint.md); the latest build has not been measured on a phone yet. |
+| Footprint | Committed test run: 0.99 MB of trained weights, 1.554 MB data, 141.5 MB peak RAM, median CPU response 11.109 ms, p95 17.445 ms (i3-1005G1). APK about 3.82 MiB (4.00 MB), microphone and internet permissions. These are laptop results, not low-end Android benchmarks. See [footprint.md](FULL_CODE/docs/footprint.md). |
 | Offline | Ask, Book and Visits work in airplane mode without an account, once the user has added protocol files. Danger checks work from the first launch. |
+
+**For evaluators:** [submission audit and exact scorer output](FULL_CODE/docs/EVALUATOR_AUDIT.md). All 200 required test question IDs and 346 visit rows are present in the committed files. The organiser's test truth and the test-household visit truth are hidden; only their evaluator can compute the final test score. The automated score contributes 20% of the judging rubric, not the entire judging result.
 
 ## Using the app
 - **Language:** tap the language name at the top right. Menus, buttons, danger-card headers and instructions change language. **Protocol answers stay in English**: the protocol text is the only allowed source, and translating clinical sentences ourselves could change a number. You can type questions in Hindi, Hinglish or English (Telugu and Tenglish questions are only partly understood).
@@ -102,9 +104,9 @@ Everything except sync works without an account. The app contains no protocol te
 - **Records to send later.** Signed-in alerts can include typed questions. Review the local queue before sharing a CSV. Automatic sync excludes question text, names, villages and raw register files. Manual delivery confirmation only clears the shared queue.
 
 ## Safety and responsibility
-- Escalation never depends on a model; rules use the protocol's exact cut-offs, and "if not sure, treat as present" (ESC-1.2) for the broad signs.
+- Hard-coded danger rules use the protocol's cut-offs, with an additional trained wording check. The current information-question filter can incorrectly skip escalation when a real case is mixed with a general question; this is a known release risk, not a guarantee of safety.
 - No diagnosis, no medicine doses beyond what the protocols state; every screen says it assists and does not replace a doctor.
-- Synthetic data only. Nothing leaves the phone unless the worker signs in to the optional cloud sync and taps *Sync now*.
+- Synthetic data only. Core calculations are local. When signed in, visit progress can sync automatically or manually; sharing queued question text requires a separate user action.
 
 ## Known limits
 - Tested on an Android emulator, not yet on a real low-end phone. The release APK is signed with the Android debug key (sideload build).
@@ -136,7 +138,7 @@ The organisers' data pack is **not** in this repository (see Setup).
 1. **Node.js 22 or newer** (free). The engine, tests and laptop demo need nothing else: **no npm packages at runtime**.
 2. **Data:** unzip the organisers' HC-05 pack at the project root, unchanged. The folder may be called `H5_Frontline_Health_Worker_Companion/` (as it unzips) or `pack/`; the scripts find either. It must contain `data/protocols/`, `data/questions_*.csv`, `data/household_register.csv` and `evaluate.py`. It is git-ignored.
 3. **Models:** none to download. Two small weight files are in `rules/` (`npm run train` rebuilds them). The rest is fixed rules, keyword search (BM25) and quoted protocol sentences.
-4. Optional, to run the official scorer: **uv** (free), which installs pandas + numpy into a throwaway environment.
+4. Optional, to run the official scorer: Python 3.9+ with pandas and numpy, or **uv** (free), which can install them into a temporary environment. The scorer wrapper first checks for an existing compatible Python, so it can run without network access.
 5. Optional, to build the APK: **Android Studio** (free) for the Android SDK and its bundled Java (`jbr`).
 
 ## Run (from `FULL_CODE/`)
@@ -155,6 +157,11 @@ Score on the dev set with the official scorer:
 ```powershell
 npm run submit:dev; npm run score:dev
 ```
+The wrapper calls the organiser's original `evaluate.py` on the public dev truth. If using a specific Python installation, set the `PYTHON` environment variable to its executable path. A direct alternative (from the organiser's pack folder) is:
+```powershell
+python evaluate.py --submission ../submission_dev --truth data/dev_truth.jsonl
+```
+For the real test evaluation, the organisers use `submission/` with their hidden test truth; never substitute the dev truth or the synthetic holdout and call that the final score.
 Line-by-line dev report, and the blind answer set:
 ```powershell
 npm run report; npm run score:blind; npm run score:danger

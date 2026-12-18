@@ -1,5 +1,9 @@
 # Evaluation results (measured numbers only)
 
+## 2026-12-18 - published v1.12.0 evaluator recheck
+
+Original organiser `evaluate.py` (Python 3.14, pandas 2.3.3, numpy 2.3.5), public dev truth: **1.000000, gate PASS**. All six components 1.0, 10/10 dangers, 0/30 false escalations, 39/39 visit rows. Reproduced from the published commit `9f0a175` extracted as a clean archive. The original scorer on existing synthetic `holdout3.json` converted to its schema, with public visit truth, measured **0.955303, gate PASS**: recall 1.000000, false escalation rate .033333, refusal .966667, citation .915152, key facts .842424, visits 1.000000. This does not reveal the hidden test score. [Full evaluator audit](EVALUATOR_AUDIT.md).
+
 ## 2026-12-17 · Judge run with the organisers' files, 1.11.1
 
 Fresh clone from GitHub, organisers' original download, their `evaluate.py`. Dev 1.0000, gate PASS (their baseline 0.3068). The committed test submission reproduces from the clone.
