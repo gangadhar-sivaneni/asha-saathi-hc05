@@ -2,6 +2,10 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com). Versions are the Android `versionName`.
 
+## [1.16.1] - 2026-12-19
+### Fixed
+- Connect → Training: progress is now counted without an account (kept for the session) and the counter updates as soon as an answer is chosen.
+
 ## [1.16.0] - 2026-12-19
 ### Added
 - Optional *Connect* tab: emergency call options and training work without an account; signed-in workers get request inbox, acknowledgement and backup routing, family profiles, referral cards and QR. Needs `docs/connect_setup.sql` on the Supabase project (see `docs/CONNECT_DEPLOYMENT.md`). Optional Firebase push builds only when `android/app/google-services.json` exists.

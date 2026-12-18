@@ -11,7 +11,7 @@ export function mountConnect(opts) {
   const panel=(title,...children)=>el('article',{class:'panel cx-panel'},el('h3',{},title),...children);
   const para=(text,cls='meta')=>el('p',{class:cls},text);
   let displayLimit=30,page=0;
-  let snap=null,owner=null,opened=false,busy=false,loading=false,notice='',poll=null,view='requests',loc=null,seen=new Set(),activeDraft=null,requestForm=null,accountStore=null,trainingIndex=0, generation=0, drain=null, failures=0, lastSnapshot='', lastChecked=0,nextDrainAt=0,drainErrors=0;
+  let snap=null,owner=null,opened=false,busy=false,loading=false,notice='',poll=null,view='requests',loc=null,seen=new Set(),activeDraft=null,requestForm=null,accountStore=null,trainingIndex=0,guestScores={}, generation=0, drain=null, failures=0, lastSnapshot='', lastChecked=0,nextDrainAt=0,drainErrors=0;
   const native=globalThis.Capacitor?.Plugins?.ConnectTools;
   const same=(uid,gen=generation)=>uid && uid===identity()?.uid && uid===owner && gen===generation;
   const noticeEl=el('p',{class:'cx-state',role:'status','aria-live':'polite'});
@@ -220,9 +220,9 @@ export function mountConnect(opts) {
   }
   const cases=[['Bachche ko jhatke aa rahe hai','ESCALATE'],['Chautha ANC kitne hafte pe hota hai?','ANSWER'],['2 saal ke bachche ko paracetamol syrup kitna dena hai?','REFUSED']];
   function training(){
-    const [q,expected]=cases[trainingIndex%cases.length],result=el('div',{role:'status'}),scores=accountStore?.get('connect-training',{})??{};
+    const [q,expected]=cases[trainingIndex%cases.length],result=el('div',{role:'status'}),scores=accountStore?.get('connect-training',{})??guestScores,progress=()=>'Training progress: '+Object.values(scores).filter(Boolean).length+' / '+cases.length+' correct.',count=para(progress());
     const speak=async()=>{try{if(native?.speak)await native.speak({text:q,language:'hi-IN'});else{const voice=speechSynthesis.getVoices().find(v=>v.localService&&v.lang.startsWith('hi'));if(!voice)throw Error();const u=new SpeechSynthesisUtterance(q);u.voice=voice;speechSynthesis.speak(u);}}catch{message('An offline Hindi voice is not available on this device.',true);}};
-    return panel('Practice only',para('Training progress: '+Object.values(scores).filter(Boolean).length+' / '+cases.length+' correct.'),para('Fictional scenarios. Selecting an answer never creates an emergency request.'),el('strong',{},q),btn('Read question aloud',speak),el('div',{class:'actions'},...['ANSWER','ESCALATE','REFUSED'].map(a=>btn(a,()=>{const r=askTraining(q);scores[trainingIndex%cases.length]=a===expected;accountStore?.set('connect-training',scores);result.replaceChildren(el('strong',{},a===expected?'Correct training choice':'Review the protocol'),para('Expected: '+expected+' · Engine: '+r.type),para(r.text),para('Citations: '+r.cited.join(', ')));}))),result,btn('Next scenario',()=>{trainingIndex++;render();},'btn'));
+    return panel('Practice only',count,para('Fictional scenarios. Selecting an answer never creates an emergency request.'),el('strong',{},q),btn('Read question aloud',speak),el('div',{class:'actions'},...['ANSWER','ESCALATE','REFUSED'].map(a=>btn(a,()=>{const r=askTraining(q);scores[trainingIndex%cases.length]=a===expected;accountStore?.set('connect-training',scores);count.textContent=progress();result.replaceChildren(el('strong',{},a===expected?'Correct training choice':'Review the protocol'),para('Expected: '+expected+' · Engine: '+r.type),para(r.text),para('Citations: '+r.cited.join(', ')));}))),result,btn('Next scenario',()=>{trainingIndex++;render();},'btn'));
   }
   addEventListener('online',()=>{if(opened)fetchState();});addEventListener('offline',()=>{if(opened)message('Offline · new requests are not delivered until confirmed by server.',true);});
   document.addEventListener('visibilitychange',()=>{if(opened&&!document.hidden)fetchState();});

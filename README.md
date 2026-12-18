@@ -241,7 +241,7 @@ Claude (Anthropic) through Claude Code and OpenAI Codex helped write the code, r
 [MIT](LICENSE). Developed by **Gangadhar Sivaneni**. The licence covers our code only, not the organisers' data. All data used is the organisers' synthetic data. [Changelog](FULL_CODE/CHANGELOG.md) · [Third-party notices](FULL_CODE/THIRD_PARTY_NOTICES.md) · [Contributing](.github/CONTRIBUTING.md) · [Security policy](.github/SECURITY.md)
 
 
-## Optional ASHA Connect pilot (v1.16.0 source)
+## Optional ASHA Connect pilot (v1.16.1 source)
 
 The new coordination workspace is designed for **synthetic training records**: citizen assistance requests, verified worker assignments, acknowledgement and backup routing, account-scoped family profiles, referral cards, field tools and training. Direct emergency calling is not contingent on login or a reply. No request status is a guarantee of dispatch. The offline evaluator path is unchanged.
 

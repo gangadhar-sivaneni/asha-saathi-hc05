@@ -43,6 +43,10 @@ Update this at the end of every session (see `AGENTS.md`). Newest handoff at the
 
 ## Handoff log
 
+### 2026-12-19 IST — ASHA Connect live check, 1.16.1
+
+User ran `docs/connect_setup.sql`. All 7 Connect RPCs now exist and refuse signed-out callers (401 / 42501); the push RPCs are absent because `connect_push.sql` is optional and not run. Scores unchanged: `npm run score:dev` 1.0000 (gate PASS), `score:blind` 211 cases refusal/citation/facts 1.000, `score:holdout` recall 1.000 / false 0.047. Guest Connect checked in the browser: emergency calls, Field tools (2,234 members → 346 pending, 28 high priority, lookup, village workload), household QR decoded by an independent spec reader (format L/mask 0, payload matches), Training. Fixed: guest training progress never counted and the counter did not refresh. Signed-in flows (requests, routing, family, admin, availability) not yet exercised: they need test accounts and an admin bootstrap.
+
 ### 2026-12-19 IST — ASHA Connect verification
 
 Re-ran on the final source: `npm test` 67/67, `npm run build:app && npm run e2e` 41/41 (includes guest Connect and the 5-tab, 5-language, 5-width layout sweep), `./gradlew assembleDebug` BUILD SUCCESSFUL (full debug APK, no google-services.json). Live Supabase probe: `rpc/connect_snapshot` returns 404 PGRST202, so `docs/connect_setup.sql` is still not applied; the app shows its "migration is not installed" message until it is.

@@ -166,6 +166,7 @@ try {
     await js(`[...$('#connect').querySelectorAll('button')].find(b=>b.textContent==='Training').click()`);
     await js(`[...$('#connect').querySelectorAll('button')].find(b=>b.textContent==='ESCALATE').click()`);
     yes(await js(`return $('#connect').innerText.includes('Correct training choice')`),'training result');
+    yes(await js(`return $('#connect').innerText.includes('Training progress: 1 / 3')`),'guest training progress');
     same(outside,[]);
     await tab('ask');
   });
