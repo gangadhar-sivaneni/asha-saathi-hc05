@@ -3,9 +3,12 @@
 // scripts/train_net.js on labelled example questions; on the phone it is a table lookup. Wording it recognises as
 // danger-like is treated as a danger sign, as ESC-1.2 asks ("if you are not sure ... treat it as present and refer").
 // meanings: local word -> English words (rules/lexicon.json), so "jwaram", "bukhar" and "fever" share one weight.
+import { negatedAt } from './text.js';
+
 export function netFeatures(tokens, meanings = new Map()) {
-  const words = tokens.map(t => /^\d/.test(t) ? '#' : t); // numbers are the fixed rules' job
-  const en = tokens.flatMap(t => meanings.get(t) ?? []).map(w => '=' + w);
+  // A word that is denied ("khoon nahi", "రక్తస్రావం లేదు") is a different feature from the word itself.
+  const words = tokens.map((t, i) => /^\d/.test(t) ? '#' : negatedAt(tokens, i + 1) ? '!' + t : t); // numbers are the fixed rules' job
+  const en = tokens.flatMap((t, i) => (meanings.get(t) ?? []).map(w => (negatedAt(tokens, i + 1) ? '!=' : '=') + w));
   return [...new Set([...words, ...words.slice(1).map((w, i) => words[i] + ' ' + w), ...en])];
 }
 export function dangerScore(net, tokens, meanings) {

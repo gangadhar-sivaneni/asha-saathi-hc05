@@ -4,15 +4,15 @@
     "section chooser (softmax regression)",
     "no neural or generative model; answers are quoted from the protocol with BM25 search"
   ],
-  "model_size_mb": 0.99,
-  "data_size_mb": 1.554,
-  "peak_ram_mb": 141.5,
-  "median_latency_ms_cpu": 11.109,
-  "p95_latency_ms_cpu": 17.445,
-  "startup_ms": 463.3,
+  "model_size_mb": 1.06,
+  "data_size_mb": 1.691,
+  "peak_ram_mb": 143.4,
+  "median_latency_ms_cpu": 11.545,
+  "p95_latency_ms_cpu": 24.656,
+  "startup_ms": 449.6,
   "offline": true,
   "measured_on": "Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz (4 threads), 15.8 GB RAM, win32, node v26.14.0",
   "questions": 200,
   "split": "test",
-  "measured_at": "2026-12-17T18:07:56.500Z"
+  "measured_at": "2026-12-18T07:07:52.982Z"
 }

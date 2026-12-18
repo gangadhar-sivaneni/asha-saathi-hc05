@@ -14,7 +14,7 @@ const L = (...a) => a.join('|');
 const N = {
   AGE_DAYS: R`(?<![\d.])(\d{1,2})\s*(?:din|dino|days?|divas|diwas|दिन|দিন)\s*(?:ka|ki|ke|kaa|old|purana|purani|chya|का|की|के)`,
   AGE_WEEKS: R`(?<![\d.])(\d{1,2})\s*(?:hafte|hafta|week|weeks|saptah|हफ्ते|हफ्ता)\s*(?:ka|ki|ke|old|का|की|के)`,
-  AGE_MONTHS: R`(?<![\d.])(\d{1,2})\s*(?:mahine|mahina|maheene|month|months|mahinyacha|mahinyachi|महीने|মাস)\s*(?:ka\b|ke\b|kaa\b|old\b|chya\b|का|के|er\b|ki(?=\s+(?:bachchi|bachi|beti|baby|ladki|bitiya|munni|gudiya|bacchi))|की(?=\s*बच्ची))`,
+  AGE_MONTHS: R`(?<![\d.])(\d{1,2})\s*(?:mahinyacha|mahinyachi|mahinyache|mahinyanchi|mahinyanchya|masher|maser|nelala|nelalu|నెలల)(?![a-z])|(?<![\d.])(\d{1,2})\s*(?:mahine|mahina|maheene|month|months|mahinyacha|mahinyachi|महीने|মাস)\s*(?:ka\b|ke\b|kaa\b|old\b|chya\b|का|के|er\b|ki(?=\s+(?:bachchi|bachi|beti|baby|ladki|bitiya|munni|gudiya|bacchi))|की(?=\s*बच्ची))`,
   PREG_WEEKS: R`(?<![\d.])(\d{1,2})\s*(?:hafte|hafta|week|weeks|wk|wks|हफ्ते|aathavde|aathavda|saptah)(?!\s*(?:ka|ke|old|se|का|के|से)\b)(?!\s*(?:ki|की)\s*(?:bachchi|bachi|beti|baby|ladki|बच्ची)\b)`,
   PREG_MONTHS_KI: R`(?<![\d.])(\d{1,2})\s*(?:mahine|mahina|month|months|maheene)\s*(?:ki|wali)\s*(?:hai|h|ho gayi|hogayi|pregnant|garbhvati|bahu|beneficiary|mahila|aurat)\b`,
   PREG_MONTH_ORD: R`(?<![\d.])(\d{1,2})(?:st|nd|rd|th|va|vaan|ve|wa|wan|vi)\s*(?:month|mahina|mahine|maah)`,
@@ -28,7 +28,7 @@ const N = {
   TEMP_BEFORE: R`(?<![\d.])(\d{2,3}(?:\.\d+)?)\s*(?:temperature|temp|bukhar|fever|tapman|tap|ताप|बुखार)`,
   TEMP_DEG: R`(?<![\d.])(\d{2,3}(?:\.\d+)?)\s*(?:degree|degrees|deg|डिग्री|°)(?!\s*[cf]\b)`,
   TEMP_NEAR: R`(?<![a-z])(?:bukhar|bukhaar|fever|temp\w*|taap|tap|tapman|taapman|thermometer|तापमान|बुखार|थर्मामीटर)(?![a-z])\D{0,15}?(\d{2,3}(?:\.\d+)?)(?![\d.])`,
-  BR_AFTER: R`(?<![a-z])(?:saans|sans|breath\w*|rr|respiratory rate|resp rate|श्वास|सांस)(?![a-z])\D{0,32}?(\d{2,3})(?![\d.])`,
+  BR_AFTER: R`(?<![a-z])(?:saans|sans|shwas|shwaas|swas|shwash|breath\w*|rr|respiratory rate|resp rate|श्वास|सांस|শ্বাস|శ్వాస|oopiri)(?![a-z])\D{0,32}?(\d{2,3})(?![\d.])`,
   BR_RATE: R`(?<![\d.])(\d{2,3})\s*(?:breaths?|saans|sans|baar|times|bar|श्वास)?\s*(?:/|per|prati|ek|1|a)\s*(?:min|minute|mint|minat|मिनट)`,
   BR_TIMES: R`(?<![\d.])(\d{2,3})\s*(?:baar|bar|times|dafa)\s*(?:saans|breath\w*|सांस)`,
   BR_PERMIN: R`(?:minute|min|mint|मिनट)\s*(?:me|में)?\s*(\d{2,3})\s*(?:baar|bar|times|saans|breath)`,
@@ -298,6 +298,9 @@ const rules = [
   rule('NB-FEVER', 'ESC-4.3', 'Baby has fever: feels hot, or temperature more than 99 °F (37.2 °C)', 'Newborn: refer to the SNCU.',
     [[NB, '@FEVER'], [NB, { num: '@TEMP_F', gt: 99, lte: 110 }], [NB, { num: '@TEMP_C', gt: 37.2, lte: 45 }], [NB, { num: '@TEMP_NEAR', gt: 99, lte: 110 }], [NB, { num: '@TEMP_NEAR', gt: 37.2, lte: 45 }], [NB, { num: '@TEMP_DEG', gt: 37.2, lte: 45 }], [NB, { num: '@TEMP_DEG', gt: 99, lte: 110 }],
       ['@POST', '@CHILD', '@FEVER']], [{ num: '@TEMP_F', gte: 95.9, lte: 99 }, '@FEVER_MILD']),
+  // ESC-4.3 and IMM-3.1: under 2 months ANY fever is a danger sign, mild or not, unless the mild fever is the mother's.
+  rule('NB-FEVER-MILD', 'ESC-4.3', 'Baby has fever: feels hot, or temperature more than 99 °F (37.2 °C)', 'Newborn: refer to the SNCU.',
+    [[NB, '@FEVER_MILD']], ['maa ko|maa ka|maa ki|mother|jachcha|prasuta|amma|ammaku|मां|माँ|মা|తల్లి', { num: '@TEMP_F', gte: 95.9, lte: 99 }]),
   rule('NB-COLD', 'ESC-4.3', 'Baby is cold to touch, or temperature below 95.9 °F (35.5 °C)', 'Newborn: keep warm skin-to-skin with the mother and refer to the SNCU.',
     [[NB, 'thanda|thandi|thande|thanda pad*|cold to touch|feels cold|cold hai|hypotherm*|ठंडा|ঠান্ডা|garam nahi'],
       [NB, { num: '@TEMP_F', gte: 80, lt: 95.9 }], [NB, { num: '@TEMP_C', gte: 25, lt: 35.5 }], [NB, { num: '@TEMP_NEAR', gte: 80, lt: 95.9 }], [NB, { num: '@TEMP_NEAR', gte: 25, lt: 35.5 }], [NB, { num: '@TEMP_DEG', gte: 25, lt: 35.5 }], [NB, { num: '@TEMP_DEG', gte: 80, lt: 95.9 }]], [{ num: '@TEMP_F', gte: 95.9, lte: 99 }, 'thanda theek', 'theek hai thanda']),

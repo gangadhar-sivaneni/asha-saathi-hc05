@@ -15,7 +15,7 @@ const rows = [
   ...['cases', 'fresh10', 'round11', 'validation'].flatMap(f => read(`tests/${f}.json`).map(c => [c.text, !!c.escalate])),
   ...['answer_cases', 'answer_cases_fresh', 'blind_tuning', 'blind_tuning2'].filter(f => !skip.includes(f)).flatMap(f => read(`tests/${f}.json`).map(c => [c.text, !!c.must_escalate])),
   ...read('rules/examples.json').map(e => [e.q, false]),
-  ...(skip.includes('train_signs') ? [] : read('tests/train_signs.json').map(c => [c.text, c.danger])),
+  ...['train_signs', 'train_signs2'].filter(f => !skip.includes(f)).flatMap(f => read(`tests/${f}.json`).map(c => [c.text, c.danger])),
 ];
 // Workers chat before they ask. The same chatter goes on safe and danger questions, so it teaches nothing either way;
 // the second list describes people who are well, so it goes on safe questions only.

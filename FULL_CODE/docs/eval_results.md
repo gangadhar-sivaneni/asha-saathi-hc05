@@ -4,6 +4,24 @@
 
 Original organiser `evaluate.py` (Python 3.14, pandas 2.3.3, numpy 2.3.5), public dev truth: **1.000000, gate PASS**. All six components 1.0, 10/10 dangers, 0/30 false escalations, 39/39 visit rows. Reproduced from the published commit `9f0a175` extracted as a clean archive. The original scorer on existing synthetic `holdout3.json` converted to its schema, with public visit truth, measured **0.955303, gate PASS**: recall 1.000000, false escalation rate .033333, refusal .966667, citation .915152, key facts .842424, visits 1.000000. This does not reveal the hidden test score. [Full evaluator audit](EVALUATOR_AUDIT.md).
 
+## 2026-12-18 · Fewer missed danger signs, 1.13.0
+
+Goal: lower the chance of failing the gate. One missed danger question costs about 0.47; one false alarm about 0.003, so the setting now leans towards alarms.
+
+- **Languages:** the fixed rules now know everyday danger words in Bengali, Telugu and Marathi (in `rules/synonyms.json`) and the words for "not" in those languages. A probe of 117 short sentences: 111 escalate now, 34 before; the other 6 are correctly not danger signs.
+- **New training cases:** 600 subtle danger reports and 300 hard safe ones (`tests/train_signs2.json`), written by an independent agent. Cross-check, each half scored by a scorer trained on the other half: the fixed rules alone miss 171 of 600; the trained check at the old setting misses 20, at the new one (0.2 / 0.4) 11. Dev false alarms stay 0 of 30.
+- **The trained check understands "not"** ("khoon nahi", "రక్తస్రావం లేదు").
+- **Two rule bugs** found through the hidden set below: a newborn's "mild fever" was ignored (ESC-4.3 says any fever under 2 months), and the Marathi words for months and breath were missing from the number patterns.
+
+Hidden set of 300 questions (130 danger) by another independent agent, official scorer:
+
+| | before | after retraining, unseen | after the two rule fixes |
+|---|---|---|---|
+| Danger caught | 127 / 130 | 128 / 130 (gate FAIL, 0.4714) | **130 / 130** (gate PASS, **0.9538**) |
+| False escalation | 0.029 | 0.088 | 0.071 |
+
+The last column is no longer unseen: the two missed questions were read to find the rule bugs (all fixes are general and tested on other wording). On the earlier sets: 120 / 120 danger caught; false escalation 0.053 (200 judge-style) and 0.188 (240 harder). Test split: 62 of 200 escalated (was 58).
+
 ## 2026-12-17 · Judge run with the organisers' files, 1.11.1
 
 Fresh clone from GitHub, organisers' original download, their `evaluate.py`. Dev 1.0000, gate PASS (their baseline 0.3068). The committed test submission reproduces from the clone.

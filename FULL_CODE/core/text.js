@@ -39,7 +39,8 @@ export const tokenize = s => (clean(s).match(/[\p{L}\p{M}\p{N}]+(?:\.\d+)?/gu) ?
 
 // "bukhar nahi hai", "jhatke bhi nahi aaye": the sign at tokens[..k) is denied when the next word (after one filler)
 // is a negation, unless the word after it says the sign goes on: "bukhar nahi utar raha", "khoon nahi ruk raha".
-const NEG = new Set(['nahi', 'not', 'नहीं', 'नही']);
+// Hindi, English, Telugu, Bengali and Marathi words for "not" or "is not there".
+const NEG = new Set(['nahi', 'not', 'नहीं', 'नही', 'ledu', 'లేదు', 'na', 'nai', 'না', 'nei', 'নেই', 'नाही', 'nahin']);
 const FILLER = new Set(['to', 'koi', 'abhi', 'bilkul', 'ekdum']);
 const GOES_ON = /^(utar|ruk|ja|jaa|ghat|kam|band|tham|gaya|gayi|gaye|chhod|nikal|mit|hat)/;
 export function negatedAt(tokens, k) {
@@ -59,7 +60,7 @@ for (const [w,n] of Object.entries({char:4,panch:5,chhah:6,terah:13,bees:20,tees
 const words = [...values.keys()].join('|');
 const reading = new RegExp(String.raw`\b(?:(one|two|ek|do)[ -]+(?:(hundred|sau)(?:[ -]+and)?[ -]+)?(?=(?:${words})\b))?(${words})(?:[ -]+(one|two|three|four|five|six|seven|eight|nine))?(?: point (${words}))?\b`, 'g');
 function numericText(raw) {
-  if (!/\b(bp|pressure|hb|haemoglobin|hemoglobin|sugar|glucose|temperature|temp|thermometer|breaths?|breathing|coughing|cough|swasa|swaasa|saans|rr|muac|fever|bukhar|pad|bumps|days?|hours?|ghante|minutes|pustules|weeks|jaundice)\b/.test(raw)) return raw;
+  if (!/\b(bp|pressure|hb|haemoglobin|hemoglobin|sugar|glucose|temperature|temp|thermometer|breaths?|breathing|coughing|cough|swasa|swaasa|saans|shwas|shwaas|swas|rr|muac|fever|bukhar|pad|bumps|days?|hours?|ghante|minutes|pustules|weeks|jaundice)\b/.test(raw)) return raw;
   return raw.replace(reading, (all, lead, hundred, word, digit, fraction) => {
     let n = values.get(word);
     if (lead && !hundred && n < 20 || digit && n < 20 || values.get(fraction) > 9) return all;

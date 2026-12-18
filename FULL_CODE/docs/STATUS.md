@@ -43,6 +43,11 @@ Update this at the end of every session (see `AGENTS.md`). Newest handoff at the
 
 ## Handoff log
 
+### 2026-12-18 · Fewer missed danger signs · 1.13.0 (Claude)
+
+Danger words in Bengali, Telugu and Marathi; "not" in those languages for rules and trained check; 900 new training cases; safer setting (0.2 / 0.4); two rule bugs fixed (newborn mild fever, Marathi month and breath words). Numbers and the honesty note in `docs/eval_results.md`. Tests 58/58, dev 1.0000. Next: a fresh hidden set would give an unbiased number again.
+
+
 ### 2026-12-18 - evaluator-facing submission audit (Codex)
 
 Verified public GitHub `main` and v1.12.0 release as a signed-out visitor: published HEAD `9f0a1759929ff60b5d97b1734a4f840a8a7e8614` matches local HEAD. Archive and extracted source checked; all three required test files passed original `evaluate.py` loaders: 200/200 question IDs, valid leaf citations, 346 visit rows, zero duplicate pairs or unknown member IDs. Regenerated answer decisions, text and citations and all visit records matched committed outputs. ZIP layout is correct, with no excluded pack data or dependencies. No file moves needed.

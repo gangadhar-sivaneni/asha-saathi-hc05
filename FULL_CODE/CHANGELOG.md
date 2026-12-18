@@ -2,6 +2,14 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com). Versions are the Android `versionName`.
 
+## [1.13.0] - 2026-12-18
+### Changed
+- Danger detection leans further towards safety: fewer missed danger signs, slightly more alerts.
+- Danger words and "not" are understood in Bengali, Telugu and Marathi.
+### Fixed
+- A newborn's mild fever is a danger sign again (ESC-4.3).
+- Ages in Marathi ("aath mahinyacha") are read for the breathing limits.
+
 ## [1.12.0] - 2026-12-17
 ### Changed
 - The app starts empty. The user adds the protocol files, and the app answers only from them. Danger checks work from the first launch.
