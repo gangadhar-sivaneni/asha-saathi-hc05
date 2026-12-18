@@ -2,6 +2,10 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com). Versions are the Android `versionName`.
 
+## [Unreleased]
+### Changed
+- `submission/` also answers the 40 dev questions, so `evaluate.py` gives the right score with either the test or the dev truth file.
+
 ## [1.14.0] - 2026-12-18
 ### Changed
 - The official protocol book is loaded by default again, so the app works offline from the first launch.

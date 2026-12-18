@@ -20,7 +20,8 @@ export const readJSONL = p => readFileSync(p, 'utf8').split(/\r?\n/).filter(l =>
 
 // The pack lives in <root>/pack, or under the name it unzips to.
 export function packDir() {
-  const fallback = ['pack', 'H5_Frontline_Health_Worker_Companion'].map(d => join(ROOT, d)).find(d => existsSync(d)) ?? join(ROOT, 'pack');
+  // Also looks next to the project folder, where a judge may have unzipped the organisers' download.
+  const fallback = ['pack', 'H5_Frontline_Health_Worker_Companion'].flatMap(d => [join(ROOT, d), join(ROOT, '..', d)]).find(d => existsSync(join(d, 'data'))) ?? join(ROOT, 'pack');
   return resolve(opt('pack', process.env.HC05_PACK ?? fallback));
 }
 

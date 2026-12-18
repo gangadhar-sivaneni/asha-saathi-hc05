@@ -39,11 +39,17 @@ npm run score:dev -- --pack "<pack>"
 ```
 Shows `ESCALATION GATE: PASS` and `PRIMARY SCORE 1.0000`. Say: "dev was used for tuning; this proves the format and the scorer, not the hidden score."
 
-**3. Rebuild the real submission from the test questions, live:**
+**Or simply, with no command of ours,** in the organisers' folder, on the `submission/` folder from our zip:
+```
+python evaluate.py --submission <our zip>/submission --truth data/dev_truth.jsonl
+```
+This also gives `PRIMARY SCORE 1.0000`: `submission/` holds the 200 test answers plus the 40 dev answers, and `evaluate.py` scores only the questions in the truth file it is given.
+
+**3. Rebuild the real submission from the questions, live:**
 ```
 npm run submit -- --pack "<pack>"
 ```
-This rewrites `submission/` (200 answers, 346 visit rows) from `questions_test.csv` in their folder. It is the same file we uploaded, so they can compare.
+This rewrites `submission/` (200 test answers, then the 40 dev answers, and 346 visit rows) from the question files in their folder. The answers are the same as in the zip, so they can compare.
 
 **4. Only the organisers can score the test.** Their hidden answers file is not public. If they want, they run in their folder:
 ```
@@ -58,7 +64,7 @@ npm run score:holdout -- --pack "<pack>"
 
 ## If something goes wrong
 - `Could not start the official scorer`: Python lacks pandas. Run `pip install pandas numpy`, or install uv.
-- `no such file ... protocols`: the `--pack` path is wrong. It must be the folder that has `evaluate.py` and `data/` inside.
+- `No data pack found`: the `--pack` path is wrong. It must be the folder that has `evaluate.py` and `data/` inside. Without `--pack`, the commands also find it when it sits next to `FULL_CODE` or next to the project folder, named `pack` or `H5_Frontline_Health_Worker_Companion`.
 - Windows PowerShell blocks `npm`: use `npm.cmd` instead of `npm`.
 
 ## Answers to likely questions

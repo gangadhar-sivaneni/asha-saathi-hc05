@@ -161,7 +161,7 @@ try {
   await check('question CSV runs and opens a result', async () => { await tab('about'); await js(`$('.inputs').open=true`); await give('#batchFile', file('q.csv', 'question_id,question_text\nQ1,BCG kab lagta hai?\nQ2,pregnant ko jhatke aa rahe hain\n')); await until(`$$('#batchList button').length===2`); await tap('#batchList button', 1); same(await js(`return [document.body.dataset.page,$('.card').classList.contains('escalate')]`), ['ask', true]); });
   await check('the 200 test questions give the same answers in the app as in submission/', async () => {
     const kind = r => (r.escalate ? 'ESCALATE' : r.refused ? 'REFUSED' : 'ANSWER');
-    const want = readFileSync(join(CODE, '..', 'submission', 'H5_answers.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)).map(r => [r.question_id, kind(r), r.cited_section_ids.join(', ')].join(' '));
+    const want = readFileSync(join(CODE, '..', 'submission', 'H5_answers.jsonl'), 'utf8').trim().split('\n').slice(0, 200).map(l => JSON.parse(l)).map(r => [r.question_id, kind(r), r.cited_section_ids.join(', ')].join(' ')); // the 200 test answers come first, then the 40 dev answers
     await tab('about');
     await js(`$('.inputs').open=true`);
     await give('#batchFile', join(packDir(), 'data', 'questions_test.csv'));

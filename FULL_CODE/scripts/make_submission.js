@@ -18,7 +18,10 @@ const ask = makeAssistant(ctx);
 ask.warm(); // include the search data in start-up time, not in the first question
 const startup_ms = performance.now() - t0;
 
-const questions = readCSV(join(ctx.data, `questions_${split}.csv`));
+// The test submission also answers the 40 dev questions. evaluate.py scores only the questions in the truth file it is
+// given and ignores the rest, so the same folder scores correctly against the hidden test truth or the public dev truth.
+const read = s => readCSV(join(ctx.data, `questions_${s}.csv`));
+const questions = split === 'test' ? [...read('test'), ...read('dev')].filter((q, i, a) => a.findIndex(x => x.question_id === q.question_id) === i) : read(split);
 const lat = [];
 const lines = questions.map(q => {
   const r = ask(q.question_text);

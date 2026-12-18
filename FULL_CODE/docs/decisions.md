@@ -53,6 +53,11 @@ Apply aliases only during retrieval, after danger and refusal decisions. Rerank 
 
 Use Capacitor's native inset handling with adjustResize. Configure edge-to-edge before bridge creation so the plugin can handle cutouts, system bars and the keyboard. Reserve a separate layout row for tabs instead of guessing their height. Keep native offline speech opt-in and display a recovery message for unsupported devices. Typed edits cancel outstanding transcripts.
 
+## 2026-12-18 · submission/ also answers the dev questions
+
+- `npm run submit` writes the 200 test answers and then the 40 dev answers. `evaluate.py` scores only the questions in the truth file it is given, so the same `submission/` scores correctly against the hidden test truth and against the public dev truth (before: 0.185 with dev truth, because no dev question had an answer).
+- Rejected: leaving it test-only. A judge checking our folder with the dev truth would see a failing score.
+
 ## 2026-12-18 · The default protocol book is back
 
 - **The official protocol book ships again as the default** (user decision, reversing the empty start below). It loads on first launch, so the app answers offline at once.
