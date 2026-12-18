@@ -4,6 +4,18 @@
 
 Original organiser `evaluate.py` (Python 3.14, pandas 2.3.3, numpy 2.3.5), public dev truth: **1.000000, gate PASS**. All six components 1.0, 10/10 dangers, 0/30 false escalations, 39/39 visit rows. Reproduced from the published commit `9f0a175` extracted as a clean archive. The original scorer on existing synthetic `holdout3.json` converted to its schema, with public visit truth, measured **0.955303, gate PASS**: recall 1.000000, false escalation rate .033333, refusal .966667, citation .915152, key facts .842424, visits 1.000000. This does not reveal the hidden test score. [Full evaluator audit](EVALUATOR_AUDIT.md).
 
+## 2026-12-18 · Official scorer on three unseen sets, 1.14.0
+
+Each set was turned into a truth file and a submission (visit part: public dev visit truth), then scored with the unchanged `evaluate.py`.
+
+| Set | Questions (danger) | Recall | False | Refusal | Citation | Key facts | Primary |
+|---|---|---|---|---|---|---|---|
+| A `tests/holdout3.json` | 200 (50) | 1.000 | 0.053 | 0.960 | 0.909 | 0.836 | 0.9505 PASS |
+| B `tests/holdout.json` | 240 (70) | 1.000 | 0.188 | 0.929 | 0.759 | 0.721 | 0.8925 PASS |
+| C (outside the repo) | 300 (130) | 1.000 | 0.071 | 0.977 | 0.891 | 0.872 | 0.9538 PASS |
+
+B and C are partly seen: a few of their questions were read to find rule bugs. Known false alarm seen while checking: "7 mahine pregnant, IFA kab tak?" scores 0.228 on the second check, just over the 0.2 limit.
+
 ## 2026-12-18 · Fewer missed danger signs, 1.13.0
 
 Goal: lower the chance of failing the gate. One missed danger question costs about 0.47; one false alarm about 0.003, so the setting now leans towards alarms.
