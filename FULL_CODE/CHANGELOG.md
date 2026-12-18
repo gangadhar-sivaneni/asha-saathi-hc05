@@ -2,6 +2,13 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com). Versions are the Android `versionName`.
 
+## [1.16.0] - 2026-12-19
+### Added
+- Optional *Connect* tab: emergency call options and training work without an account; signed-in workers get request inbox, acknowledgement and backup routing, family profiles, referral cards and QR. Needs `docs/connect_setup.sql` on the Supabase project (see `docs/CONNECT_DEPLOYMENT.md`). Optional Firebase push builds only when `android/app/google-services.json` exists.
+
+### Fixed
+- Visit-list batches no longer render while the Visits tab is hidden.
+
 ## [1.15.1] - 2026-12-18
 ### Fixed
 - The app no longer lags when ticking visits in a long list with sync on. The visit list is built in small batches (about 40 rows at a time), a sync updates ticks in place instead of rebuilding every row, and the list of waiting records is only built while it is open. Measured on a 943-visit register (desktop browser): the list render that blocks the screen dropped from about 430 ms to 18 ms, and a tick from about 20 ms to 5 ms. Not yet measured on a phone.

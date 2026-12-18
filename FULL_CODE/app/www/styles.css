@@ -46,7 +46,7 @@ h1 {font-size:1.15rem; line-height:1.25; font-weight:700; letter-spacing:-.02em;
 #account.active {width:36px; height:36px; min-height:36px; margin:0; background:var(--brand); color:#fff; font-size:.95rem}
 main {grid-row:2; height:100%; overflow:hidden auto; overscroll-behavior:contain; scroll-padding-block:12px 20px; padding-block:12px 20px}
 @media(pointer:coarse) { main {scrollbar-width:none} }
-nav {grid-row:3; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); background:var(--paper); border-top:1px solid var(--line); padding:0 max(6px,calc(50% - 240px)) env(safe-area-inset-bottom)}
+nav {grid-row:3; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); background:var(--paper); border-top:1px solid var(--line); padding:0 max(6px,calc(50% - 240px)) env(safe-area-inset-bottom)}
 nav button {display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; min-height:46px; padding-top:3px; color:var(--muted); font-size:.74rem; font-weight:500; line-height:1.3}
 nav svg {width:21px; height:21px}
 nav button[aria-selected=true] {color:var(--brand); font-weight:700}
@@ -325,3 +325,23 @@ dd {font-weight:500; overflow-wrap:anywhere}
   #visitList>div,#chapters {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:12px; align-items:start}
   #visitList h3,.chapter[open] {grid-column:1/-1}
   }
+
+/* ASHA Connect: optional coordination workspace. */
+#homeConnect { margin-bottom:12px; }
+.cx-hero {display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px;background:#dff3ec;border-radius:18px;margin-bottom:12px;color:var(--deep)}
+.cx-hero h2{margin:5px 0 8px;font-size:1.5rem}.cx-eyebrow{font-size:.73rem;font-weight:750;letter-spacing:.07em}.cx-muted{font-size:.9rem;margin:0}
+.cx-count,.cx-pill{display:inline-block;border-radius:10px;padding:5px 8px;background:#e5eee9;color:#124e40;font-size:.76rem;font-weight:650;overflow-wrap:anywhere}.cx-count{background:#fff;max-width:105px}
+.cx-safety{padding:14px;border:1px solid #f3b7b3;background:#fff1ef;border-radius:14px;color:#8b2626;margin-bottom:12px}.cx-safety p{margin:6px 0 12px;font-size:.9rem}
+.cx-state{font-size:.88rem;margin:8px 0;color:var(--deep);overflow-wrap:anywhere}.cx-state.error{color:var(--red)}
+.cx-nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.cx-nav button{padding:9px 12px;border-radius:12px;border:1px solid var(--field);font-size:.85rem;background:#fff}.cx-nav .selected{background:var(--brand);color:#fff;border-color:var(--brand)}
+.cx-panel{display:grid;gap:12px;margin:0 0 16px;padding:16px}.cx-panel h3,.cx-panel h4,.cx-panel p{margin:0}.cx-panel form{display:grid;gap:12px}
+.cx-field{display:grid;gap:5px;font-size:.85rem;font-weight:650;min-width:0}.cx-field :is(input,select,textarea){border:1px solid var(--field);border-radius:10px;padding:10px;min-height:43px;width:100%;font-size:16px;background:white;color:var(--ink)}
+.cx-consent{display:flex;align-items:flex-start;gap:9px;font-size:.85rem}.cx-consent input{flex:none;width:20px;height:20px}
+.cx-route{padding:10px;background:var(--mint);border-radius:9px}.cx-route .actions{margin-top:8px}
+.cx-request{display:grid;gap:8px;padding:12px;border:1px solid var(--field);border-radius:12px;overflow-wrap:anywhere}.cx-request.pending{border-style:dashed}.cx-request.cx-urgent{border-left:4px solid var(--red)}
+.cx-cardhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.cx-cardhead .cx-pill{max-width:62%}
+.cx-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cx-stat{padding:12px;background:var(--mint);border-radius:12px}.cx-stat strong{font-size:1.5rem}
+.cx-badge{position:absolute;top:0;right:5px;background:var(--red);color:#fff;min-width:18px;height:18px;border-radius:20px;font-size:11px;line-height:18px;text-align:center}
+nav button[data-tab=connect]{position:relative} nav button{min-width:0}
+#connect .actions{flex-wrap:wrap;gap:8px}#connect .btn{white-space:normal;min-height:44px}
+.cx-qr{display:block;max-width:100%;height:auto;margin:8px auto;image-rendering:pixelated}

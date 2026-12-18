@@ -180,7 +180,9 @@
     "removeAllAsk": "Delete all protocols from this phone? Built-in danger checks stay on.",
     "visitsBuiltIn": "No visit-planning protocol added: using the built-in visit rules.",
     "restoreDefault": "Restore default protocols",
-    "restoreDefaultAsk": "Use the default protocol book again? Protocols you added or changed will be removed from this phone."
+    "restoreDefaultAsk": "Use the default protocol book again? Protocols you added or changed will be removed from this phone.",
+    "tab_connect": "Connect",
+    "connectHelp": "Request assistance"
   },
   "hi": {
     "app_sub": "प्रोटोकॉल साथी · बिना इंटरनेट चलता है",
@@ -363,7 +365,9 @@
     "removeAllAsk": "इस फ़ोन से सभी प्रोटोकॉल हटाएँ? ख़तरे की पहले से बनी जाँच चालू रहेगी।",
     "visitsBuiltIn": "विज़िट योजना का प्रोटोकॉल नहीं जोड़ा: पहले से बने नियम चल रहे हैं।",
     "restoreDefault": "पहले से दिए प्रोटोकॉल वापस लाएँ",
-    "restoreDefaultAsk": "पहले से दी प्रोटोकॉल पुस्तक फिर से इस्तेमाल करें? आपके जोड़े या बदले प्रोटोकॉल इस फ़ोन से हट जाएँगे।"
+    "restoreDefaultAsk": "पहले से दी प्रोटोकॉल पुस्तक फिर से इस्तेमाल करें? आपके जोड़े या बदले प्रोटोकॉल इस फ़ोन से हट जाएँगे।",
+    "tab_connect": "संपर्क",
+    "connectHelp": "सहायता माँगें"
   },
   "te": {
     "app_sub": "ప్రోటోకాల్ సహాయకుడు · ఇంటర్నెట్ లేకుండా పనిచేస్తుంది",
@@ -546,7 +550,9 @@
     "removeAllAsk": "ఈ ఫోన్ నుండి అన్ని ప్రోటోకాల్‌లు తొలగించాలా? ముందే ఉన్న ప్రమాద తనిఖీలు కొనసాగుతాయి.",
     "visitsBuiltIn": "విజిట్ ప్రణాళిక ప్రోటోకాల్ జోడించలేదు: ముందే ఉన్న నియమాలు వాడుతున్నాం.",
     "restoreDefault": "డిఫాల్ట్ ప్రోటోకాల్‌లు తిరిగి తెండి",
-    "restoreDefaultAsk": "డిఫాల్ట్ ప్రోటోకాల్ పుస్తకాన్ని మళ్లీ వాడాలా? మీరు జోడించిన, మార్చిన ప్రోటోకాల్‌లు ఈ ఫోన్ నుండి తొలగిపోతాయి."
+    "restoreDefaultAsk": "డిఫాల్ట్ ప్రోటోకాల్ పుస్తకాన్ని మళ్లీ వాడాలా? మీరు జోడించిన, మార్చిన ప్రోటోకాల్‌లు ఈ ఫోన్ నుండి తొలగిపోతాయి.",
+    "tab_connect": "సంప్రదింపు",
+    "connectHelp": "సహాయం కోరండి"
   },
   "hinglish": {
     "app_sub": "protocol companion · bina internet chalta hai",
@@ -729,7 +735,9 @@
     "removeAllAsk": "Is phone se sabhi protocol hatayein? Khatre ki built-in jaanch chalu rahegi.",
     "visitsBuiltIn": "Visit planning ka protocol nahi joda: built-in niyam chal rahe hain.",
     "restoreDefault": "Default protocol wapas laayein",
-    "restoreDefaultAsk": "Default protocol book phir se istemal karein? Aapke jode ya badle protocol is phone se hat jayenge."
+    "restoreDefaultAsk": "Default protocol book phir se istemal karein? Aapke jode ya badle protocol is phone se hat jayenge.",
+    "tab_connect": "Connect",
+    "connectHelp": "Madad maangein"
   },
   "tenglish": {
     "app_sub": "protocol sahayakudu · internet lekunda panichestundi",
@@ -912,6 +920,8 @@
     "removeAllAsk": "Ee phone nundi anni protocols delete cheyala? Built-in pramada checks konasagutayi.",
     "visitsBuiltIn": "Visit planning protocol add cheyaledu: built-in rules vadutunnam.",
     "restoreDefault": "Default protocols tirigi tevandi",
-    "restoreDefaultAsk": "Default protocol book malli vadala? Meeru add chesina, marchina protocols ee phone nundi delete avutayi."
+    "restoreDefaultAsk": "Default protocol book malli vadala? Meeru add chesina, marchina protocols ee phone nundi delete avutayi.",
+    "tab_connect": "Connect",
+    "connectHelp": "Sahayam korandi"
   }
 }

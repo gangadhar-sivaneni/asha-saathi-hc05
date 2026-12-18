@@ -20,6 +20,7 @@ public class MainActivity extends BridgeActivity {
         SplashScreen.installSplashScreen(this);
         registerPlugin(OfflineVoice.class);
         registerPlugin(AccountBrowser.class);
+        registerPlugin(ConnectTools.class);
         // Capacitor installs the system bar and keyboard inset listener during startup.
         EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);

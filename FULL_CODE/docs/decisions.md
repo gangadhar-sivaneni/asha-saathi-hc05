@@ -97,3 +97,7 @@ Inline a small set of Lucide icons (ISC) as an SVG sprite in `index.html`. Rejec
 ## 2026-12-16 · Guest access and visit profiles
 
 Allow offline protocol use from launch and gate the personal register behind sign-in. Exclude all register rows from the APK and retain the original CLI evaluation pack. Use Supabase IDs to scope device storage. Never assign unowned historic data to a new account. Reopening a CSV is explicit. The existing field_records table records completion and undo events. Automatic foreground sync excludes typed questions. Use PKCE and an external Android browser for Google and email recovery.
+
+
+### 2026-12-19 — Isolated coordination pilot, peak limits
+Use a separate optional authenticated Supabase RPC workspace, not the clinical engine or existing visit records. Rejected unprotected shared tables and automatic claims of successful dispatch: routing is not delivery, user acknowledgement is separate. Server lock and idempotency logic, bounded queues and paginated active-first inboxes, polling jitter/backoff and bounded push jobs keep bursts controlled. No real patient data; server-side migration, Cron, Firebase and device testing must be completed before claiming live functionality.

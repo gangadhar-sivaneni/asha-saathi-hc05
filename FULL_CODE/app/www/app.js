@@ -1,3 +1,5 @@
+import { mountConnect } from './connect.js';
+import { connectRPC } from './connect-api.js';
 import { questionRows } from './core/imports.js';
 import { EMPTY, checkedState, effects, libraryFrom, planAdd, remove, sameBook, sectionsOf } from './core/library.js';
 import { makeAssistant } from './core/pipeline.js';
@@ -182,6 +184,8 @@ $('q').addEventListener('focus', () => {
 
 // ---- Tabs
 const tabs = document.querySelectorAll('nav button');
+let connect = null;
+$('homeConnect').onclick = () => document.querySelector('[data-tab=connect]').click();
 function pageTitle() {
   const active = [...tabs].find(tab => tab.getAttribute('aria-selected') === 'true')?.dataset.tab || 'ask';
   document.body.dataset.page = active;
@@ -207,7 +211,8 @@ tabs.forEach((b, i) => {
     tabs.forEach(x => { x.tabIndex = x === b ? 0 : -1; });
     if (b.dataset.tab === 'book' && !$('chapters').childElementCount) renderBook();
     if (b.dataset.tab === 'about') renderAbout();
-    if (b.dataset.tab === 'visits') { openSaved(); if (!cachedList) renderVisits(); }
+    if (b.dataset.tab === 'connect') connect?.open();
+    if (b.dataset.tab === 'visits') { openSaved(); renderVisits(); } else { ++renderToken; }
     pageTitle();
     document.querySelector('main').scrollTop = 0;
   });
@@ -316,6 +321,7 @@ function renderResult() {
     body,
     r.escalate && h('div', { class: 'calls' }, [108, 102].map(n =>
       h('a', { href: 'tel:' + n }, icon('phone'), t('call', { n })))),
+    r.escalate && h('button', {class:'btn ghost wide',type:'button',onclick:()=>{document.querySelector('[data-tab=connect]').click();connect?.open('Protocol reference: '+r.cited.join(', '));}}, t('connectHelp')),
     r.sources.map(s => h('details', {}, h('summary', { lang: 'en' }, h('b', {}, s.id), h('span', {}, s.title)), sourceBody(s.text))),
     r.escalate && !r.sources.length && h('p', { class: 'meta' }, t('builtInRule')),
     h('p', { class: 'meta' }, `${meta} · ${r.latency_ms.toFixed(1)} ${t('ms_phone')}`)));
@@ -504,6 +510,7 @@ function renderVisits() {
   renderVisitCheck();
   // Rows are built in small batches so a long list (hundreds of visits) never freezes a low-end phone.
   const token = ++renderToken, pending = [];
+  if ($('visits').hidden) { $('visitList').replaceChildren(); return; }
   $('visitList').replaceChildren(...[1, 2, 3].map(p => {
     const rows = list.filter(v => v.priority === p);
     if (!rows.length) return null;
@@ -511,10 +518,12 @@ function renderVisits() {
     for (const v of rows) pending.push([group, v, p]);
     return group;
   }).filter(Boolean));
+  let cursor=0;
   const fill = () => {
-    if (token !== renderToken) return;
-    for (const [group, v, p] of pending.splice(0, 40)) group.append(visitRow(v, p));
-    if (pending.length) setTimeout(fill, 0);
+    if (token !== renderToken || $('visits').hidden) return;
+    const end=Math.min(cursor+40,pending.length);
+    while(cursor<end){const [group,v,p]=pending[cursor++];group.append(visitRow(v,p));}
+    if (cursor<pending.length) setTimeout(fill, 0);
   };
   fill();
 }
@@ -769,13 +778,16 @@ function switchUser(next) {
   for (const el of document.querySelectorAll('#workspace details')) el.open=false;
   clearBatch();
   fillVillages(); renderVisits(); renderQueue(); renderAbout();
+  connect?.reset();
   setSyncMsg('');
   $('profile').close();
   document.querySelector('main').scrollTop=0;
   if (session) schedule(0);
 }
-function signOut() {
+async function signOut() {
   const previous = session;
+  if(previous && navigator.onLine) {try {await Promise.race([connect?.disablePush(),new Promise(resolve=>setTimeout(resolve,1500))]);}catch{ /* generic push expires on server; no case details are included */ }}
+  if(session?.uid!==previous?.uid)return;
   local.set(flowKey,null);
   switchUser(null);
   if (previous && navigator.onLine) logout(syncCfg,net,previous).catch(()=>{});
@@ -937,7 +949,7 @@ function renderAbout() {
   const mid = Math.floor(sorted.length / 2);
   const med = sorted.length ? ((sorted[mid] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2).toFixed(1) : '-';
   const facts = [
-    ['version', '1.15.1'],
+    ['version', '1.16.0'],
     ['ab_net', t('ab_net_v')], ['ab_model', t('ab_model_v')],
     ['ab_refusal', data.refusal.length],
     ['ab_register', register().length], ['ab_start', `${startupMs.toFixed(1)} ms`],
@@ -1118,6 +1130,41 @@ $('lang').addEventListener('change', () => { lang = $('lang').value;
   applyLang(); });
 $('day').value = defaultDay();
 applyLang();
+connect = mountConnect({
+  root:$('connect'), identity:()=>session,
+  store: uid => ({
+    get:(key,fallback)=>local.get('hc18:'+project+':'+uid+':'+key,fallback),
+    set:(key,value)=>local.set('hc18:'+project+':'+uid+':'+key,value)
+  }),
+  openAccount:openProfile,
+  api:async(name,params)=>{
+    if(!session)throw Error('Sign in required.');
+    const uid=session.uid, owner=epoch;
+    if(session.expires-Date.now()<90000){
+      await syncNow(true);
+      if(owner!==epoch||session?.uid!==uid)throw Error('Account changed.');
+    }
+    const result=await connectRPC(syncCfg,net,session,name,params);
+    if(owner!==epoch||session?.uid!==uid)throw Error('Account changed.');
+    return result;
+  },
+  badge:n=>{ const b=$('connectBadge');b.hidden=!n;b.textContent=String(n); },
+  openVisits:()=>document.querySelector('[data-tab=visits]').click(),
+  askTraining:q=>ask(q),
+  validMember:id=>register().some(r=>String(r.member_id)===id),
+  lookupHousehold:id=>{
+    if(!id)return [];
+    return (cachedList??=visitList(register(),data.vis,$('day').value||defaultDay())).filter(v=>String(v.member_id)===id);
+  },
+  readVisits:()=>{
+    const rows=(cachedList??=visitList(register(),data.vis,$('day').value||defaultDay())),pending=rows.filter(v=>!visited(doneKey(v)));
+    const counts={'High priority':pending.filter(v=>v.priority===1).length,'Overdue':pending.filter(v=>v.status==='overdue').length,'Pending':pending.length,'Completed':rows.length-pending.length};
+    const byVillage=new Map();for(const v of pending){const item=byVillage.get(v.village)??{name:v.village,count:0,high:0};item.count++;if(v.priority===1)item.high++;byVillage.set(v.village,item);}
+    const villages=[...byVillage.values()].sort((a,b)=>b.high-a.high||b.count-a.count);
+    return {counts,villages};
+  },
+  shareText:text=>sendCSV(text,'ASHA-Saathi-training-referral.txt','text/plain').catch(()=>notify('shareError'))
+});
 setTimeout(() => ask.warm(), 400);
 
 if (browser) browser.addListener('callback',({url})=>callback(url));

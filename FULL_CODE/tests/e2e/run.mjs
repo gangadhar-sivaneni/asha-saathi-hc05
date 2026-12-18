@@ -22,9 +22,10 @@ const url = `http://127.0.0.1:${server.address().port}/`, port = 9400 + (process
 const browser = spawn(exe, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${join(work, 'profile')}`, '--lang=en-US', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let target;
-for (let i = 0; i < 60 && !target; i++) { await sleep(300); try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x => x.type === 'page'); } catch { /* starting */ } }
+for (let i = 0; i < 60 && !target; i++) { await sleep(300); try { target = (await (await fetch(`http://127.0.0.1:${port}/json`,{signal:AbortSignal.timeout(1500)})).json()).find(x => x.type === 'page'); } catch { /* starting */ } }
+if(!target) { browser.kill(); server.close(); throw Error('Browser debugging endpoint did not start'); }
 const ws = new WebSocket(target.webSocketDebuggerUrl);
-await new Promise(r => { ws.onopen = r; });
+await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('Browser websocket open timed out')),8000);ws.onopen=()=>{clearTimeout(timeout);resolve();};ws.onerror=()=>{clearTimeout(timeout);reject(Error('Browser websocket failed'));};});
 let seq = 0;
 const waiting = new Map(), problems = [], outside = [];
 ws.onmessage = e => {
@@ -34,7 +35,7 @@ ws.onmessage = e => {
   if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') problems.push(m.params.args.map(a => a.value).join(' '));
   if (m.method === 'Network.requestWillBeSent' && !m.params.request.url.startsWith(url) && !/^(data|blob|about):/.test(m.params.request.url)) outside.push(m.params.request.url);
 };
-const cdp = (method, params = {}) => new Promise((ok, no) => { waiting.set(++seq, m => (m.error ? no(Error(method + ': ' + m.error.message)) : ok(m.result))); ws.send(JSON.stringify({ id: seq, method, params })); });
+const cdp = (method, params = {}) => new Promise((ok, no) => { const id=++seq,timer=setTimeout(()=>{waiting.delete(id);no(Error(method+' timed out'));},20000);waiting.set(id,m=>{clearTimeout(timer);m.error?no(Error(method+': '+m.error.message)):ok(m.result);});ws.send(JSON.stringify({id,method,params})); });
 const js = async code => {
   const r = await cdp('Runtime.evaluate', { expression: `(async()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];${code}})()`, awaitPromise: true, returnByValue: true, userGesture: true });
   if (r.exceptionDetails) throw Error((r.exceptionDetails.exception?.description ?? '').split('\n')[0] + ' in: ' + code.slice(0, 120));
@@ -66,6 +67,7 @@ const file = (name, text) => { const p = join(work, name); writeFileSync(p, text
 
 const results = [];
 const check = async (name, fn) => {
+  if(process.argv.includes('--layout-only')&&!name.startsWith('nothing overflows'))return;
   const before = problems.length;
   const limit = new Promise((_, no) => setTimeout(() => no(Error('took longer than 90 s')), 90000).unref());
   try { await Promise.race([fn(), limit]); if (problems.length > before) throw Error('page error: ' + problems.slice(before).join(' | ')); results.push(true); console.log('  ok   ' + name); }
@@ -149,14 +151,24 @@ try {
   console.log('Visits');
   const day = d => js(`$('#day').value='${d}';$('#day').dispatchEvent(new Event('change'))`);
   await check('opens without an account; a wrong file is explained', async () => { await tab('visits'); await give('#regFile', file('bad.csv', 'name,age\nA,3')); await until(`$('#regMsg').textContent`); yes(!(await js(`return $$('.visit').length`)), 'rows from bad file'); });
-  await check('register loads; 346 visits on 26 Oct 2026, priority first', async () => { await give('#regFile', register); await until(`$$('.visit').length`); await day('2026-10-26'); same(await js(`return [$$('.visit').length,$('.visit').classList.contains('p1')]`), [346, true]); await shot('visits'); });
+  await check('register loads; 346 visits on 26 Oct 2026, priority first', async () => { await give('#regFile', register); await until(`$$('.visit').length`); await day('2026-10-26'); await until(`$$('.visit').length===346`); same(await js(`return [$$('.visit').length,$('.visit').classList.contains('p1')]`), [346, true]); await shot('visits'); });
   await check('calendar sheet picks a day', async () => { await tap('#day+button'); await until(`$('#sheet[open] .days')`); await tap('.month .next'); await tap('.days button', 9); same(await js(`return $('#day').value`), '2026-11-10'); await day('2026-10-26'); });
   await check('tapping a field name opens the same sheet, not the system picker', async () => { for (const n of [0, 1, 2]) { await tap('#filters .row label > span:first-child', n); await until(`$('#sheet[open]')`, 'sheet ' + n); await js(`onBack()`); } });
-  await check('village, worker, search and tile filters, then clear', async () => { await tap('#village+button'); await tap('.options button', 1); const v = await js(`return $('#village').value`); yes(await js(`return $$('.identity').every(e=>e.textContent.startsWith(${JSON.stringify('')}+$('#village').value))`), v); await tap('#visitReset'); await tap('#worker+button'); await tap('.options button', 1); yes(await js(`return $$('.visit').length<346`), 'worker'); await tap('#visitReset'); await tap('#search'); await type('zzzz'); yes(await js(`return !$('#empty').hidden`), 'empty message'); await tap('#visitReset'); await tap('#tiles button'); same(await js(`return $$('.visit:not(.p1)').length`), 0); await tap('#visitReset'); same(await js(`return $$('.visit').length`), 346); });
+  await check('village, worker, search and tile filters, then clear', async () => { await tap('#village+button'); await tap('.options button', 1); const v = await js(`return $('#village').value`); yes(await js(`return $$('.identity').every(e=>e.textContent.startsWith(${JSON.stringify('')}+$('#village').value))`), v); await tap('#visitReset'); await tap('#worker+button'); await tap('.options button', 1); yes(await js(`return $$('.visit').length<346`), 'worker'); await tap('#visitReset'); await tap('#search'); await type('zzzz'); yes(await js(`return !$('#empty').hidden`), 'empty message'); await tap('#visitReset'); await tap('#tiles button'); same(await js(`return $$('.visit:not(.p1)').length`), 0); await tap('#visitReset'); await until(`$$('.visit').length===346`); same(await js(`return $$('.visit').length`), 346); });
   await check('tick, filter, undo; progress survives restart', async () => { await tap('.visit'); await tap('.visit', 1); await tap('#completion [data-mode=visited]'); same(await js(`return $$('.visit').length`), 2); await tap('.visit'); same(await js(`return $$('.visit').length`), 1); await open(); await tab('visits'); await day('2026-10-26'); same(await js(`return $$('.visit input:checked').length`), 1); });
-  await check('changed visit rules in the protocol change the list', async () => { await tab('book'); await give('#bookFile', file('vis.md', source('VIS').replace('| followup_interval_days | 30 |', '| followup_interval_days | 60 |'))); await accept(); await tab('visits'); await day('2026-10-26'); yes(await js(`return $$('.visit').length`) !== 346, 'same list'); await tab('book'); await give('#bookFile', join(protocols, readdirSync(protocols).find(f => f.includes('VIS')))); await accept(); await tab('visits'); await day('2026-10-26'); same(await js(`return $$('.visit').length`), 346); });
+  await check('changed visit rules in the protocol change the list', async () => { await tab('book'); await give('#bookFile', file('vis.md', source('VIS').replace('| followup_interval_days | 30 |', '| followup_interval_days | 60 |'))); await accept(); await tab('visits'); await day('2026-10-26'); await until(`$$('.visit').length===Number($('#visitSummary').textContent.match(/[0-9]+/)?.[0])`); yes(await js(`return $$('.visit').length`) !== 346, 'same list'); await tab('book'); await give('#bookFile', join(protocols, readdirSync(protocols).find(f => f.includes('VIS')))); await accept(); await tab('visits'); await day('2026-10-26'); await until(`$$('.visit').length===346`); same(await js(`return $$('.visit').length`), 346); });
   await check('danger alerts and visits wait in the queue; remove register', async () => { yes(/\d/.test(await js(`return $('#queueText').textContent`)), 'queue'); await js(`$('.data').open=true`); await tap('#regReset'); await until(`$('#sheet[open]')`); await tap('#sheet .btn:not(.ghost)'); await sleep(200); same(await js(`return $$('.visit').length`), 0); });
 
+  console.log('Connect');
+  await check('guest emergency options and training never require cloud or submit requests', async () => {
+    await tab('connect');
+    yes(await js(`return $('#connect').innerText.includes('Call 112') && $('#connect').innerText.includes('Sign in')`),'guest controls');
+    await js(`[...$('#connect').querySelectorAll('button')].find(b=>b.textContent==='Training').click()`);
+    await js(`[...$('#connect').querySelectorAll('button')].find(b=>b.textContent==='ESCALATE').click()`);
+    yes(await js(`return $('#connect').innerText.includes('Correct training choice')`),'training result');
+    same(outside,[]);
+    await tab('ask');
+  });
   console.log('Other');
   await check('question CSV runs and opens a result', async () => { await tab('about'); await js(`$('.inputs').open=true`); await give('#batchFile', file('q.csv', 'question_id,question_text\nQ1,BCG kab lagta hai?\nQ2,pregnant ko jhatke aa rahe hain\n')); await until(`$$('#batchList button').length===2`); await tap('#batchList button', 1); same(await js(`return [document.body.dataset.page,$('.card').classList.contains('escalate')]`), ['ask', true]); });
   await check('the 200 test questions give the same answers in the app as in submission/', async () => {
@@ -173,11 +185,11 @@ try {
   await check('no training or fictional-data wording anywhere', async () => { const s = readFileSync(join(www, 'strings.json'), 'utf8') + readFileSync(join(www, 'index.html'), 'utf8'); yes(!/fiction|training only|fake data|kalpanik|kalpita|काल्पनिक|కల్పిత/i.test(s), 'found'); });
   await check('works offline after start, and no request ever left the app', async () => { await cdp('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 }); same((await ask('zinc kitne din dena hai dast me?')).type, 'answer'); await cdp('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }); same(outside, []); });
   await check('account screen opens, says accounts are off here, closes', async () => { await tap('#account'); await until(`$('#profile[open]')`); yes(await js(`return !$('#noService').hidden`), 'message'); await tap('#closeProfile'); same(await js(`return !!$('#profile[open]')`), false); });
-  await check('nothing overflows or is cut: 5 languages, 5 widths, 4 tabs and sheets', async () => {
+  await check('nothing overflows or is cut: 5 languages, 5 widths, 5 tabs and sheets', async () => {
     await give('#regFile', register); await sleep(800); const bad = [];
     for (const [w, h] of [[320, 568], [360, 728], [412, 800], [768, 1000], [1200, 800]]) { await size(w, h, w < 700);
       for (const l of LANGS) { await js(`$('#lang').value='${l}';$('#lang').dispatchEvent(new Event('change'))`);
-        for (const p of ['ask', 'visits', 'book', 'about', 'sheet']) { await js(p === 'sheet' ? `$('#lang+button').click()` : `$('[data-tab=${p}]').click()`); await sleep(30);
+        for (const p of ['ask', 'visits', 'book', 'connect', 'about', 'sheet']) { await js(p === 'sheet' ? `$('#lang+button').click()` : `$('[data-tab=${p}]').click()`); await sleep(30);
           const o = await js(`const root=$('dialog[open]')||document.body;return [...root.querySelectorAll('*')].filter(e=>e.offsetParent&&!e.closest('svg,.examples,.tableWrap,.sr,option,select')&&getComputedStyle(e).display!=='inline'&&e.clientWidth&&e.scrollWidth>e.clientWidth+1&&!e.querySelector('.examples,.sr')).map(e=>e.tagName+'#'+e.id+'.'+e.className+' '+e.textContent.trim().slice(0,25)).slice(0,3)`);
           if (o.length) bad.push([w, l, p, ...o].join(' ')); if (p === 'sheet') await js(`$('#sheet').close()`); } } }
     if (bad.length) throw Error(bad.slice(0, 8).join('\n       ')); });

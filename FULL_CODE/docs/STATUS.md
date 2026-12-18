@@ -43,6 +43,19 @@ Update this at the end of every session (see `AGENTS.md`). Newest handoff at the
 
 ## Handoff log
 
+### 2026-12-19 IST — ASHA Connect verification
+
+Re-ran on the final source: `npm test` 67/67, `npm run build:app && npm run e2e` 41/41 (includes guest Connect and the 5-tab, 5-language, 5-width layout sweep), `./gradlew assembleDebug` BUILD SUCCESSFUL (full debug APK, no google-services.json). Live Supabase probe: `rpc/connect_snapshot` returns 404 PGRST202, so `docs/connect_setup.sql` is still not applied; the app shows its "migration is not installed" message until it is.
+
+### 2026-12-19 IST — ASHA Connect implementation and peak hardening
+
+App/evaluation role: added separate optional synthetic coordination workspace (citizen requests, verified worker inbox, admin enrolment, availability and backup assignment, family, referral, QR and training), Android ConnectTools and optional Firebase transport. Clinical engine and submission files unchanged; all 67 automated tests passed, unchanged organiser dev scorer 1.0000 / gate PASS, 211-question tuned regression 1.000 refusal/citation/facts. Native ConnectTools compiled directly against Android 36 and Capacitor class jars; this is not a full APK build.
+
+Peak hardening: single-flight drain, maximum 20 queued entries, five sends per drain, SOS priority, stable IDs, expired urgent records not auto-sent, bounded error retry; polling jitter/backoff, active-first request pagination, bounded card render, cached visit aggregation, DB indexes and bounded parallel push dispatch. On laptop (node scripts/bench_connect.js): 2,234 rows → 346 visits, 64.60 ms; 22,340 synthetic rows → 3,460 visits, 309.30 ms; 1,000 QR codes 72.64 ms; 200 synthetic requests with 500 concurrent drain triggers/batch, no duplicate sends, one concurrent send, 3.48 ms in-memory. Peak RSS 145.82 MB. None are cloud or device throughput measurements.
+
+User confirmed migration not yet run. See docs/CONNECT_DEPLOYMENT.md and transactional connect_smoke_test.sql. No actual SQL, Cron, push or physical-device verification yet; no release or push. The earlier browser pass was 37/40 because visit-list tests checked partially rendered batches; waits were fixed, fresh browser run passed 40/41, including corrected visit checks, guest Connect training, and all 200 test-question decisions/citations; final responsive sweep timed out. Hidden visit DOM construction was then deferred and batching switched to a cursor; isolated layout rerun did not initialize (0/0). Do not deploy for real patient use without clinical and privacy validation.
+
+
 ### 2026-12-18 — mixed-intent and submission fixes after 1a068e0
 
 Updated core/rules.js and core/pipeline.js for mixed reports and routine secondary checks, tests/safety.test.js for mixed questions with and without model assistance, scripts/make_submission.js for separate outputs, README and judge notes. All five previously missed reports now escalate. npm test passed 59/59, npm run report and the official dev scorer returned 1.0000, and the 211-question check stayed at 1.000 for refusal, citation and facts. Original Python scorer with synthetic questions and public visits yielded 0.951152 and 0.905204. Harder-set false alarms fell from 32 to 25 out of 170, with 70/70 danger cases detected. Both sets were used for regression checks. Regenerated submission files passed official loaders with 200 test IDs, zero dev IDs, 346 visits and a 200-question footprint. The 40 development answers remain in submission_dev.

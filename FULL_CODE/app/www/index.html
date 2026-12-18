@@ -87,6 +87,7 @@
     <button role="tab" data-tab="ask" aria-selected="true"><svg aria-hidden="true"><use href="#i-ask"/></svg><span data-t="tab_ask"></span></button>
     <button role="tab" data-tab="visits" aria-selected="false"><svg aria-hidden="true"><use href="#i-calendar-check"/></svg><span data-t="tab_visits"></span></button>
     <button role="tab" data-tab="book" aria-selected="false"><svg aria-hidden="true"><use href="#i-book-open"/></svg><span data-t="tab_book"></span></button>
+    <button role="tab" data-tab="connect" aria-selected="false"><svg aria-hidden="true"><use href="#i-heart-pulse"/></svg><span data-t="tab_connect"></span><span id="connectBadge" hidden class="cx-badge"></span></button>
     <button role="tab" data-tab="about" aria-selected="false"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-t="tab_about"></span></button>
   </nav>
 
@@ -150,6 +151,7 @@
       </div>
       </div>
       <div class="askSecondary">
+        <button type="button" class="btn danger wide" id="homeConnect"><svg aria-hidden="true"><use href="#i-heart-pulse"/></svg><span data-t="connectHelp"></span></button>
         <div class="tiles urgentTiles">
           <button type="button" id="dangerBook"><i><svg aria-hidden="true"><use href="#i-triangle-alert"/></svg></i><span data-t="ESC"></span></button>
           <a href="tel:108"><i><svg aria-hidden="true"><use href="#i-ambulance"/></svg></i><span data-call="108"></span></a>
@@ -225,6 +227,8 @@
       <button type="button" class="btn ghost wide" id="restoreDefault" data-restore hidden data-t="restoreDefault"></button>
       <button type="button" class="btn ghost wide" id="removeAll" hidden data-t="removeAll"></button>
     </section>
+
+    <section id="connect" role="tabpanel" hidden></section>
 
     <section id="about" role="tabpanel" hidden>
       <div id="stats" class="stats"></div>
