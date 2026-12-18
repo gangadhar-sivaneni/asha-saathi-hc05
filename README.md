@@ -240,9 +240,24 @@ Claude (Anthropic) through Claude Code and OpenAI Codex helped write the code, r
 
 [MIT](LICENSE). Developed by **Gangadhar Sivaneni**. The licence covers our code only, not the organisers' data. All data used is the organisers' synthetic data. [Changelog](FULL_CODE/CHANGELOG.md) · [Third-party notices](FULL_CODE/THIRD_PARTY_NOTICES.md) · [Contributing](.github/CONTRIBUTING.md) · [Security policy](.github/SECURITY.md)
 
+## New in 1.16: ASHA Connect (optional)
 
-## Optional ASHA Connect pilot (v1.16.1 source)
+A fifth tab, **Connect**, links households with verified care workers. It is a pilot for **synthetic training data only**, not an ambulance dispatch service. The question engine, danger rules, visit list and `submission/` are unchanged, and the evaluator scores stay at 1.0000.
 
-The new coordination workspace is designed for **synthetic training records**: citizen assistance requests, verified worker assignments, acknowledgement and backup routing, account-scoped family profiles, referral cards, field tools and training. Direct emergency calling is not contingent on login or a reply. No request status is a guarantee of dispatch. The offline evaluator path is unchanged.
+**Without an account (fully offline)**
+- **Emergency first:** *Call 112* and *Call 108* at the top of the tab, never behind a sign-in or a reply. A *Request assistance* button on the Ask screen and on every red danger card opens Connect.
+- **Field tools:** care-gap counts from the imported register (high priority, overdue, pending, completed), workload per village, household lookup by member ID, a printable household **QR code** (made on the phone, no library), and QR scanning on phones that support it.
+- **Training:** practice scenarios where you choose *ANSWER*, *ESCALATE* or *REFUSED* and see what the real engine decides, with its protocol citations. Progress is counted.
 
-Deployment and peak-readiness checklist: [Connect deployment](FULL_CODE/docs/CONNECT_DEPLOYMENT.md). The database migration, Cron and optional Firebase dispatcher must be configured and tested against the actual project before live multi-account and background-notification claims. The new Android APK has not been published.
+**With an account (needs the Supabase setup below)**
+- **Request help:** send an SOS, visit or referral request for a village, with an optional note, landmark, callback number, preferred day and location (asked each time). Requests made offline wait on the phone and are sent later with the same ID, so a retry never duplicates. Old SOS requests are never sent automatically.
+- **My requests:** live status (*routed*, *acknowledged*, *assistance arranged*, *closed*), cancel, and a shareable referral card.
+- **Worker inbox:** the assigned ASHA sees new requests (with a count on the tab), can *Acknowledge*, *Forward to backup*, *Mark assistance arranged* and *Close*, and sets their availability.
+- **Automatic backup:** if the main worker does not acknowledge in time, the server moves the request to the backup worker, and the first worker can no longer accept it.
+- **Family profiles:** private nicknames for family members, each with a one-tap *Request a visit*.
+- **Administration:** an admin enrols verified staff (ASHA, ANM, coordinator) and sets each village's main worker, backup, coordinator, contact and facility.
+- **Push notifications (Android, optional):** built only when `google-services.json` is added and `docs/connect_push.sql` is run.
+
+**Setup:** run `FULL_CODE/docs/connect_setup.sql` in the Supabase SQL Editor, then bootstrap one admin (command at the end of that file). Full steps: [Connect deployment](FULL_CODE/docs/CONNECT_DEPLOYMENT.md). Server logic check: `FULL_CODE/docs/connect_smoke_test.sql` (rolled back, leaves no data).
+
+**What is tested (19 Dec 2026):** unit tests 67/67, browser end-to-end 41/41, Android debug APK builds, the database functions are live and refuse signed-out users, and the no-account features were checked by hand in the browser (QR codes decoded with an independent reader). **Not yet tested:** the signed-in flows with real accounts, the smoke-test SQL, push notifications, and a physical phone. Do not use it for real patients without clinical and privacy review.
