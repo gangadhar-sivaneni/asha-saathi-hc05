@@ -53,6 +53,12 @@ Apply aliases only during retrieval, after danger and refusal decisions. Rerank 
 
 Use Capacitor's native inset handling with adjustResize. Configure edge-to-edge before bridge creation so the plugin can handle cutouts, system bars and the keyboard. Reserve a separate layout row for tabs instead of guessing their height. Keep native offline speech opt-in and display a recovery message for unsupported devices. Typed edits cancel outstanding transcripts.
 
+## 2026-12-18 · The default protocol book is back
+
+- **The official protocol book ships again as the default** (user decision, reversing the empty start below). It loads on first launch, so the app answers offline at once.
+- Uploading stays: users can add, replace or delete documents. "Restore default protocols" returns to the shipped book; it is offered on the empty screen and in the Book tab when the book differs.
+- An empty book is saved as empty, so deleting everything is not undone by a restart. Nothing saved, or unreadable saved data, means the default book.
+
 ## 2026-12-17 · The app starts empty
 
 - **No protocol text ships in the app** (user decision). A new user adds the protocol files; the app stores them on the phone. Alternative, recommended and declined: keep the official book built in, so that the app can answer on first launch.

@@ -2,6 +2,11 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com). Versions are the Android `versionName`.
 
+## [1.14.0] - 2026-12-18
+### Changed
+- The official protocol book is loaded by default again, so the app works offline from the first launch.
+- Uploading your own protocols stays; "Restore default protocols" brings the default book back.
+
 ## [1.13.0] - 2026-12-18
 ### Changed
 - Danger detection leans further towards safety: fewer missed danger signs, slightly more alerts.

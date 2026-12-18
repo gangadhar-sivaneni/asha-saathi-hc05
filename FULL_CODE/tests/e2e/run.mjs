@@ -42,9 +42,11 @@ const js = async code => {
 };
 const until = async (code, what = code, ms = 8000) => { for (let t = 0; t < ms; t += 100) { if (await js(`return !!(${code})`)) return; await sleep(100); } throw Error('timed out waiting for ' + what); };
 // A real tap: scroll to the element, wait until it stops moving (sheets slide in), make sure nothing covers it, press and release the pointer there.
-const tap = async (sel, nth = 0) => {
+const tap = async (sel, nth = 0, again = true) => {
   const at = await js(`const e=$$(${JSON.stringify(sel)})[${nth}];if(!e)return null;e.scrollIntoView({block:'center',inline:'center'});let b=e.getBoundingClientRect();for(let i=0,still=0;i<60&&still<2;i++){await new Promise(r=>setTimeout(r,30));const n=e.getBoundingClientRect();still=n.x===b.x&&n.y===b.y?still+1:0;b=n}const x=b.x+b.width/2,y=b.y+b.height/2,top=document.elementFromPoint(x,y);return {x,y,w:b.width,h:b.height,hit:!!top&&(e===top||e.contains(top)||top.contains(e)),top:top?.outerHTML.slice(0,80)}`);
   if (!at || !at.w) throw Error('not visible: ' + sel);
+  // Nothing found at the point usually means the page was still scrolling; measure once more before failing.
+  if (!at.hit && again) { await sleep(400); return tap(sel, nth, false); }
   if (!at.hit) throw Error(`covered: ${sel} by ${at.top}`);
   for (const type of ['mousePressed', 'mouseReleased']) await cdp('Input.dispatchMouseEvent', { type, x: at.x, y: at.y, button: 'left', clickCount: 1 });
   await sleep(80);
@@ -88,17 +90,24 @@ try {
   await cdp('Emulation.setScrollbarsHidden', { hidden: true });
   await shot('start');
 
-  console.log('A new user, empty app');
-  await check('nothing is preloaded: no protocol text, question or household in the app files', async () => {
+  console.log('First launch');
+  await check('the default protocol book is loaded; no household row or test answer is in the app', async () => {
     const all = readdirSync(www, { recursive: true }).filter(f => /\.(json|js|html|css)$/.test(f)).map(f => readFileSync(join(www, f), 'utf8')).join('\n');
-    for (const f of official) { const line = readFileSync(f, 'utf8').split('\n').filter(l => l.startsWith('- ') && l.length > 90)[0]; yes(!line || !all.includes(line.slice(2, 80)), f); }
     yes(!all.includes('Manoj Paswan') && !/"question_id":"Q-/.test(all), 'household or question');
-    same(await js(`const b=await (await fetch('bundle.json')).json();return b.sections.length`), 0);
+    same(await js(`return [$('.setup').hidden,$$('#topicTiles button').length,$('#bookCount').textContent]`), [true, 6, '107 sections']);
+    same((await ask('3rd ANC kab hota hai?')).ids[0], 'ANC-1.2');
+    await tab('book'); same(await js(`return [$$('.chapter').length,$('#restoreDefault').hidden,!!$('[data-add]')]`), [9, true, true]);
   });
-  await check('the start screen asks for protocols and hides what needs them', async () => { same(await js(`return [!$('.setup').hidden,$('.examples').hidden,$('#homeBook').hidden]`), [true, true, true]); await tab('book'); yes(await js(`return !$('#noSections').hidden&&$('#noSections').textContent.length>10`), 'book message'); await tab('visits'); yes(await js(`return $('#workspace').classList.contains('empty')`), 'visits'); await tab('ask'); });
-  await check('danger signs are caught before any file is added; other questions ask for protocols', async () => { const r = await ask('BP 150/100, 32 hafte pregnant'); same([r.type, r.calls.length, r.ids], ['escalate', 2, []]); await shot('start-danger'); same((await ask('3rd ANC kab hota hai?')).type, 'empty'); await shot('start-ask'); });
-  await check('add all nine official files together from the start screen', async () => { await js(`$('#q').value='';$('#q').dispatchEvent(new Event('input'))`); yes(await js(`return $('.setup [data-add]').getBoundingClientRect().height>=44`), 'button'); await give('#bookFile', ...official.slice().reverse()); await until(`$('#sheet[open] .review')`, 'review'); same(await js(`return [$$('.review li').length,$$('.review .alert').length]`), [9, 0]); await shot('review-nine'); await tap('#sheet .btn:not(.ghost)'); await until(`!$('#sheet[open]')`); await sleep(400); same(await js(`return [$('.setup').hidden,$$('#topicTiles button').length,$('#bookCount').textContent]`), [true, 6, '107 sections']); });
-  await check('they are still there after a restart', async () => { await open(); same(await js(`return $('#bookCount').textContent`), '107 sections'); });
+  await check('delete all: setup screen; danger signs still caught; other questions ask for protocols', async () => {
+    await tap('#removeAll'); await until(`$('#sheet[open]')`); await tap('#sheet .btn.danger'); await sleep(300);
+    await tab('ask'); same(await js(`return [!$('.setup').hidden,$('.examples').hidden,$('#homeBook').hidden]`), [true, true, true]); await shot('start');
+    const r = await ask('BP 150/100, 32 hafte pregnant'); same([r.type, r.calls.length, r.ids], ['escalate', 2, []]); await shot('start-danger');
+    same((await ask('3rd ANC kab hota hai?')).type, 'empty'); await shot('start-ask');
+    await open(); yes(await js(`return !$('.setup').hidden`), 'an empty book must stay empty after a restart');
+  });
+  await check('restore the default book from the setup screen', async () => { await tap('.setup [data-restore]'); await until(`$('#sheet[open]')`); await tap('#sheet .btn:not(.ghost)'); await sleep(400); same(await js(`return [$('.setup').hidden,$('#bookCount').textContent]`), [true, '107 sections']); same((await ask('3rd ANC kab hota hai?')).ids[0], 'ANC-1.2'); });
+  await check('upload all nine official files together: same book', async () => { await tab('book'); await give('#bookFile', ...official.slice().reverse()); await until(`$('#sheet[open] .review')`, 'review'); same(await js(`return [$$('.review li').length,$$('.review .alert').length]`), [9, 0]); await shot('review-nine'); await tap('#sheet .btn:not(.ghost)'); await until(`!$('#sheet[open]')`); await sleep(400); same(await js(`return [$$('.chapter').length,$('#bookCount').textContent]`), [9, '107 sections']); });
+  await check('the book is still there after a restart', async () => { await open(); same(await js(`return $('#bookCount').textContent`), '107 sections'); });
   await tab('ask');
   await js(`document.querySelector('main').scrollTop=0`);
   await shot('home');
@@ -133,9 +142,9 @@ try {
     yes((await ask('BP 142/92, 32 hafte pregnant')).type !== 'escalate', '142/92 escalated'); const r = await ask('BP 152/92, 32 hafte pregnant'); same(r.type, 'escalate'); yes(r.text.includes('150/100') && !r.text.includes('140/90'), r.text); });
   await check('adding the original danger document again brings its limit back', async () => { await tab('book'); await give('#bookFile', join(protocols, readdirSync(protocols).find(f => f.includes('ESC')))); await accept(); same((await ask('BP 142/92, 32 hafte pregnant')).type, 'escalate'); });
   await check('delete the added protocol', async () => { await tab('book'); await js(`$('.chapter.EYE').open=true`); await tap('.chapter.EYE .docActions .danger'); await until(`$('#sheet[open]')`); await shot('delete'); await tap('#sheet .btn.danger'); await sleep(300); same(await js(`return $$('.chapter').length`), 9); yes(!(await ask('school ke bachchon ki aankh ki jaanch saal me kitni baar?')).ids.includes('EYE-1.1'), 'still answers'); });
-  await check('delete one, then all; danger checks stay; add everything again', async () => { await tab('book'); await js(`$('.chapter.IMM').open=true`); await tap('.chapter.IMM .docActions .danger'); await until(`$('#sheet[open]')`); await tap('#sheet .btn.danger'); await sleep(300); await tab('ask'); same(await js(`return $$('#topicTiles button').length`), 5); yes(!(await ask('BCG kab lagta hai?')).ids.some(i => i.startsWith('IMM')), 'IMM cited'); await tab('book'); await tap('#removeAll'); await until(`$('#sheet[open]')`); await tap('#sheet .btn.danger'); await sleep(300); same(await js(`return [$$('.chapter').length,localStorage.getItem('hc18:library'),$('#removeAll').hidden]`), [0, null, true]); const r = await ask('BP 150/100, 32 hafte pregnant'); same([r.type, r.ids], ['escalate', []]); await give('#bookFile', ...official); await accept(); same(await js(`return $$('#topicTiles button').length`), 6); });
+  await check('delete one, then all; danger checks stay; add everything again', async () => { await tab('book'); await js(`$('.chapter.IMM').open=true`); await tap('.chapter.IMM .docActions .danger'); await until(`$('#sheet[open]')`); await tap('#sheet .btn.danger'); await sleep(300); await tab('ask'); same(await js(`return $$('#topicTiles button').length`), 5); yes(!(await ask('BCG kab lagta hai?')).ids.some(i => i.startsWith('IMM')), 'IMM cited'); await tab('book'); await tap('#removeAll'); await until(`$('#sheet[open]')`); await tap('#sheet .btn.danger'); await sleep(300); same(await js(`return [$$('.chapter').length,JSON.parse(localStorage.getItem('hc18:library')).docs,$('#removeAll').hidden,$('#restoreDefault').hidden]`), [0, {}, true, false]); const r = await ask('BP 150/100, 32 hafte pregnant'); same([r.type, r.ids], ['escalate', []]); await give('#bookFile', ...official); await accept(); same(await js(`return $$('#topicTiles button').length`), 6); });
   await check('unusable files are refused with a message', async () => { await tab('book'); for (const [n, t] of [['empty.md', ''], ['bin.txt', 'PK\0\0abc'], ['twice.md', '### ANC-1.1 A\nx\n### ANC-1.1 B\ny']]) { await give('#bookFile', file(n, t)); await until(`$('#bookMsg').classList.contains('error')`, n); same(await js(`return [$$('.chapter').length,!!$('#sheet[open]')]`), [9, false], n); } });
-  await check('damaged saved data does not stop the app', async () => { for (const v of ['{bad', '5', '{"docs":{"EYE":{"sections":5}}}']) { await js(`localStorage.setItem('hc18:library',${JSON.stringify(v)})`); await open(); yes(await js(`return !$('.setup').hidden`), v); } await give('#bookFile', ...official); await accept(); same((await ask('3rd ANC kab hota hai?')).ids[0], 'ANC-1.2'); });
+  await check('damaged saved data does not stop the app', async () => { for (const v of ['{bad', '5', '{"docs":{"EYE":{"sections":5}}}']) { await js(`localStorage.setItem('hc18:library',${JSON.stringify(v)})`); await open(); yes(await js(`return $$('.chapter').length===9||!$('.setup').hidden`), v); } await give('#bookFile', ...official); await accept(); same((await ask('3rd ANC kab hota hai?')).ids[0], 'ANC-1.2'); });
 
   console.log('Visits');
   const day = d => js(`$('#day').value='${d}';$('#day').dispatchEvent(new Event('change'))`);

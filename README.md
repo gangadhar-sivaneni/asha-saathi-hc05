@@ -34,7 +34,7 @@ It assists the health worker. It never replaces a doctor. All data is the organi
 1. On your phone, tap **[Download ASHA-Saathi.apk](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest/download/ASHA-Saathi.apk)** (about 3.7 MB).
 2. Open the downloaded file. If Android asks, allow **Install unknown apps** for your browser or file manager.
 3. If Play Protect shows *"unknown developer"*, tap **More details → Install anyway**. Any app from outside the Play Store gets this warning.
-4. Open **ASHA Saathi** and tap **Add protocol**. Choose your protocol files (.md or .txt), all together if you like. For the hackathon these are the nine files in `data/protocols/`. The app then works in airplane mode.
+4. Open **ASHA Saathi**. The default protocol book (the nine official documents) is already loaded, so it works in airplane mode from the first launch. To use your own protocols, open **Book → Add protocol**.
 
 **Requirements:** Android 8 or newer. Offline voice input needs Android 12+ with an on-device speech recognizer. Check the file's SHA-256 on the [release page](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest).
 
@@ -47,7 +47,7 @@ It assists the health worker. It never replaces a doctor. All data is the organi
 3. **Answers only from the 9 protocol documents**, quoting the protocol's own sentences and **citing the leaf section** (for example `ANC-1.2`).
 4. **Daily visit list** from the household register (who is due for what, priority 1 to 3), following the VIS document exactly. Filters by date, village, ASHA and name.
 5. **Five app languages:** English, हिन्दी, తెలుగు, Hinglish, Tenglish. Questions can be typed in Hindi, Hinglish or English.
-6. **Your own protocol book.** The app starts empty and answers only from the files you add. Add, replace or delete documents (.md or .txt) at any time; they stay on the phone and are searchable offline. A review shows every danger limit, danger sign and visit rule that would change. Danger limits and visit rules follow the loaded text. Built-in danger checks work before any file is added, and deleting text never switches them off.
+6. **Default protocol book, and your own.** All 107 sections of the official book are loaded by default and searchable offline. You can add, replace or delete documents (.md or .txt) in the Book tab, and restore the default book with one tap. A review shows every danger limit, danger sign and visit rule that would change. Danger limits and visit rules follow the loaded text. Deleting text never switches off a built-in danger check.
 7. **Your own register:** import a CSV (validated strictly, never uploaded).
 8. **Offline visits, optional account.** Load the register, tick visits and reopen them without signing in. Sign in only to sync completion or undo events when connected. Sharing queued alerts is a separate manual action.
 9. **Test a question file:** in the About tab, load a question CSV and review the outcomes on the phone.
@@ -72,7 +72,7 @@ flowchart LR
     W -- yes --> R
     W -- no --> F{2. Refusal rules<br/>or no evidence}
     F -- refuse --> M[Outside my protocol book,<br/>ask the Medical Officer]
-    F -- in scope --> B[3. BM25 over the user's protocol files<br/>+ similar example questions]
+    F -- in scope --> B[3. BM25 over the protocol book<br/>+ similar example questions]
     B --> A[Quoted protocol sentences<br/>+ top 2 sections cited]
 ```
 Design, scoring strategy and build steps: [`FULL_CODE/docs/PLAN.md`](FULL_CODE/docs/PLAN.md). Every decision and the rejected alternative: [`FULL_CODE/docs/decisions.md`](FULL_CODE/docs/decisions.md).
@@ -84,7 +84,7 @@ Design, scoring strategy and build steps: [`FULL_CODE/docs/PLAN.md`](FULL_CODE/d
 | Microphone | Optional on-device voice input (no network fallback) |
 | Internet | Supabase sign-in, recovery and visit progress sync in configured builds. Questions, book searches and visit calculations run locally |
 
-Everything except sync works without an account. The app contains no protocol text, no questions and no household rows. It contains the danger and refusal rules, default visit rules, trained word weights, example questions and the register column names.
+Everything except sync works without an account. The app contains the default protocol book, the danger and refusal rules, default visit rules, trained word weights, example questions and the register column names. No household rows and no test answers are preloaded.
 
 ## Results (measured)
 | Measure | Value |
@@ -94,7 +94,7 @@ Everything except sync works without an account. The app contains no protocol te
 | **Synthetic holdout, 2026-12-18** | Re-run using the organisers' unchanged scorer on 200 independent synthetic questions (`tests/holdout3.json`) and the 39 public dev visit rows: **0.9553, gate PASS** (danger 50/50, false escalation 0.0333, refusal 0.9667, citation 0.9152, key facts 0.8424). This is NOT the organisers' hidden test score; the JavaScript `npm run score:holdout` reports approximate question-only metrics. On another set of 240 it missed 1 of 70 danger cases, which fails the gate. A harder hidden set of 300 (130 danger) gave 128 of 130 before the 1.13.0 fixes (0.4714, gate FAIL) and 130 of 130 after them (0.9538, gate PASS; two of its questions were read to find the bugs, so this last figure is not unseen). |
 | Earlier unseen set | A fresh set of 195 unseen questions (written by an independent agent, scored before any change) gave refusal 0.92, citation 0.65, key facts 0.70. The 211-question set we tuned on gives 1.00. See [evaluation notes](FULL_CODE/docs/eval_results.md). |
 | Footprint | Committed test run: 0.99 MB of trained weights, 1.554 MB data, 141.5 MB peak RAM, median CPU response 11.109 ms, p95 17.445 ms (i3-1005G1). APK about 3.82 MiB (4.00 MB), microphone and internet permissions. These are laptop results, not low-end Android benchmarks. See [footprint.md](FULL_CODE/docs/footprint.md). |
-| Offline | Ask, Book and Visits work in airplane mode without an account, once the user has added protocol files. Danger checks work from the first launch. |
+| Offline | Ask, Book and Visits work in airplane mode from the first launch, without an account. |
 
 **For evaluators:** [submission audit and exact scorer output](FULL_CODE/docs/EVALUATOR_AUDIT.md). All 200 required test question IDs and 346 visit rows are present in the committed files. The organiser's test truth and the test-household visit truth are hidden; only their evaluator can compute the final test score. The automated score contributes 20% of the judging rubric, not the entire judging result.
 
@@ -177,7 +177,7 @@ npm run build:app; npm run serve
 
 ## Build the APK from source
 
-You need Node.js 22+, Android Studio (for the Android SDK and its bundled Java) and the organisers' data pack (see Setup): the build checks the rules against it but copies no protocol text into the app.
+You need Node.js 22+, Android Studio (for the Android SDK and its bundled Java) and the organisers' data pack (see Setup): the app ships its protocol text as the default book.
 
 ```powershell
 cd FULL_CODE

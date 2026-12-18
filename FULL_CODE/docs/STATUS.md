@@ -43,6 +43,11 @@ Update this at the end of every session (see `AGENTS.md`). Newest handoff at the
 
 ## Handoff log
 
+### 2026-12-18 · Default book back, uploads kept · 1.14.0 (Claude)
+
+The nine official documents ship again as the default book; uploads, replacement, deletion and "Restore default protocols" stay. `npm run e2e` now starts from the default book (40 checks, 3 runs in a row). Tests 58/58, dev 1.0000; scoring unchanged.
+
+
 ### 2026-12-18 · Fewer missed danger signs · 1.13.0 (Claude)
 
 Danger words in Bengali, Telugu and Marathi; "not" in those languages for rules and trained check; 900 new training cases; safer setting (0.2 / 0.4); two rule bugs fixed (newborn mild fever, Marathi month and breath words). Numbers and the honesty note in `docs/eval_results.md`. Tests 58/58, dev 1.0000. Next: a fresh hidden set would give an unbiased number again.

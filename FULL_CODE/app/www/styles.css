@@ -137,6 +137,7 @@ body:not([data-page=ask]) :is(.worker,.sub) {display:none}
 .setup i {display:grid; place-items:center; width:44px; height:44px; margin:0 auto 8px; border-radius:12px; background:var(--mint); color:var(--brand)}
 .setup p {margin:6px 0 12px; color:var(--muted); font-size:.92rem}
 .setup .btn {width:100%}
+.setup .btn + .btn {margin-top:8px}
 .setup .meta {margin:10px 0 0; font-size:.82rem}
 
 /* ---- Result cards */

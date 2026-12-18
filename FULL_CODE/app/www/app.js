@@ -1,5 +1,5 @@
 import { questionRows } from './core/imports.js';
-import { EMPTY, checkedState, effects, planAdd, remove, sectionsOf } from './core/library.js';
+import { EMPTY, checkedState, effects, libraryFrom, planAdd, remove, sameBook, sectionsOf } from './core/library.js';
 import { makeAssistant } from './core/pipeline.js';
 import { plain } from './core/answer.js';
 import { visitList, visRules, parseDate } from './core/visits.js';
@@ -47,9 +47,11 @@ const data = await fetch('bundle.json').then(r => r.json()).catch(error => {
 // Optional cloud sync: only active when the build ships a valid sync-config.json (see docs/supabase_setup.sql).
 const syncCfg = await fetch('sync-config.json').then(r => r.ok ? r.json() : null).catch(() => null);
 const t0 = performance.now();
-// The app ships without any protocol. The user's protocols belong to this phone, not to an account.
+// The app ships with the default protocol book. The user may add, replace or delete protocols; the result belongs to this
+// phone, not to an account. Nothing saved yet (first launch, or unreadable data) means the default book.
 const visDefault = data.vis;
-let library = checkedState(local.get('hc18:library', EMPTY));
+const defaults = libraryFrom(data.sections), saved = local.get('hc18:library', null);
+let library = saved?.docs && typeof saved.docs === 'object' ? checkedState(saved) : defaults;
 data.sections = sectionsOf(library);
 data.vis = visRules(data.sections, visDefault).vis;
 let ask = makeAssistant(data);
@@ -894,7 +896,7 @@ function renderAbout() {
   const mid = Math.floor(sorted.length / 2);
   const med = sorted.length ? ((sorted[mid] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2).toFixed(1) : '-';
   const facts = [
-    ['version', '1.13.0'],
+    ['version', '1.14.0'],
     ['ab_net', t('ab_net_v')], ['ab_model', t('ab_model_v')],
     ['ab_refusal', data.refusal.length],
     ['ab_register', register().length], ['ab_start', `${startupMs.toFixed(1)} ms`],
@@ -940,7 +942,7 @@ function clearBatch() {
 function applyLibrary(next) {
   const sections = sectionsOf(next);
   const ready = makeAssistant({ ...data, sections }); // throws before anything is changed
-  if (!local.set('hc18:library', sections.length ? next : null)) return false;
+  if (!local.set('hc18:library', next)) return false;
   library = next;
   stopListening();
   data.sections = sections;
@@ -959,6 +961,7 @@ function libraryState() {
   const empty = !data.sections.length;
   document.querySelector('.setup').hidden = !empty;
   document.querySelector('.examples').hidden = $('homeBook').hidden = $('removeAll').hidden = empty;
+  $('restoreDefault').hidden = sameBook(library, defaults);
   for (const id of ['lookup', 'topic']) $(id).closest('.search,.lineHead').hidden = empty;
   $('visRules').hidden = topics.includes('VIS');
   // Danger signs have their own tile; scope and visit planning are for the app, not for daily reading.
@@ -980,6 +983,7 @@ async function deleteDoc(code) {
   const text = t('deleteAsk', { name: topicName(code) }) + (code === 'ESC' ? ' ' + t('deleteSafe') : '');
   if (await confirmSheet(text, t('delDoc'), true)) use(remove(library, code));
 }
+for (const b of document.querySelectorAll('[data-restore]')) b.onclick = async () => { if (await confirmSheet(t('restoreDefaultAsk'), t('restoreDefault'))) use(defaults); };
 $('removeAll').onclick = async () => { if (await confirmSheet(t('removeAllAsk'), t('removeAll'), true)) use(EMPTY); };
 for (const b of document.querySelectorAll('[data-add]')) b.onclick = () => $('bookFile').click();
 $('bookFile').onchange = async () => {

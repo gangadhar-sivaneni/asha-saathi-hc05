@@ -1,4 +1,4 @@
-// The protocol documents on this phone. The app ships with none: every document here was added by the user.
+// The protocol documents on this phone: the default book that ships with the app, plus what the user added, replaced or deleted.
 // State is small and plain: { docs: { ANC: { title, file, at, sections: [{id, group, title, text}] } } }.
 // One document = one code (ANC, IMM, EYE). Pure functions; the app decides where the state is saved.
 import { parseDocument } from './protocols.js';
@@ -14,6 +14,11 @@ const byCode = sections => {
   for (const s of sections) m.has(codeOf(s)) ? m.get(codeOf(s)).push(s) : m.set(codeOf(s), [s]);
   return m;
 };
+// The shipped book as library state, one document per code.
+export const libraryFrom = sections => ({ docs: Object.fromEntries([...byCode(sections)].map(([code, list]) => [code, {
+  title: String(list[0].doc ?? code).replace(/^\d+_[A-Z]+_/, '').replace(/_/g, ' '), file: `${list[0].doc ?? code}.md`, at: '',
+  sections: list.map(({ id, group, title, text }) => ({ id, group, title, text })) }])) });
+export const sameBook = (a, b) => JSON.stringify(sectionsOf(a).map(s => [s.id, s.title, s.text])) === JSON.stringify(sectionsOf(b).map(s => [s.id, s.title, s.text]));
 export const sectionsOf = state => Object.values(state.docs).flatMap(d => d.sections.map(s => ({ ...s, doc: d.title })));
 
 // Saved data can be old or damaged: keep only what still has the right shape.
