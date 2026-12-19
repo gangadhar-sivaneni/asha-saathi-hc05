@@ -35,6 +35,21 @@
 | **Footprint** | 1.06 MB trained weights, 140.7 MB peak RAM, 15.9 ms median and 36.7 ms p95 on a laptop CPU. |
 | **Try it** | [Download the APK](https://github.com/gangadhar-sivaneni/asha-saathi-hc05/releases/latest/download/ASHA-Saathi.apk) · [Check the score in 3 commands](#check-the-score-yourself) · [Judge demo guide](FULL_CODE/docs/JUDGE_DEMO.md) |
 
+## Glossary
+
+| Abbreviation | Full Form |
+|---|---|
+| ASHA | Accredited Social Health Activist |
+| ANM | Auxiliary Nurse Midwife |
+| ANC | Antenatal Care |
+| PNC | Postnatal Care |
+| MO | Medical Officer |
+| BP | Blood Pressure |
+| IFA | Iron and Folic Acid |
+| APK | Android Package Kit |
+| CSV | Comma-Separated Values |
+| SOS | Emergency Distress Signal |
+
 ## The problem
 
 An ASHA or ANM visits households with a low-end Android phone and patchy 2G. She follows up mothers, newborns, children and people with chronic disease across hundreds of households. She needs answers from a protocol book she cannot carry, in her own language, often with no signal at all.
