@@ -1011,7 +1011,7 @@ function renderAbout() {
 }
 
 // ---- Safety check and decision log (About). Both run on this phone only.
-const VERSION = '1.18.0';
+const VERSION = '1.19.0';
 const AUDIT_COLS = ['time', 'version', 'decision', 'rules', 'signs', 'values', 'cited', 'question'];
 const auditRows = () => store.get('audit', []);
 // Every red card and refusal is recorded (rule, signs found, section) so a reviewer can reproduce it. Never synced.
@@ -1256,6 +1256,15 @@ connect = mountConnect({
     return result;
   },
   badge:n=>{ const b=$('connectBadge');b.hidden=!n;b.textContent=String(n); },
+  // Separate experiences: a family sees "My ASHA" (no register, no test tools); an ASHA sees Visits and an "Inbox".
+  onRole:role=>{
+    const before=document.body.dataset.role;
+    document.body.dataset.role = role ?? 'guest';
+    const label=document.querySelector('[data-tab=connect] span[data-t]');
+    label.dataset.t = role==='citizen' ? 'tab_myasha' : ['asha','anm','coordinator'].includes(role) ? 'tab_inbox' : 'tab_connect';
+    label.textContent = t(label.dataset.t);
+    if(role==='citizen' && before!=='citizen' && !document.querySelector('[data-tab=ask][aria-selected=true]')) document.querySelector('[data-tab=connect]').click();
+  },
   openVisits:()=>document.querySelector('[data-tab=visits]').click(),
   askTraining:q=>ask(q),
   validMember:id=>register().some(r=>String(r.member_id)===id),

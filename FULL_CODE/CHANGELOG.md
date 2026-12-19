@@ -2,6 +2,15 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com). Versions are the Android `versionName`.
 
+## [1.19.0] - 2026-12-19
+### Added
+- **Separate family and ASHA experiences** after sign-in, decided by the server role:
+  - **Family account:** tabs Ask, Book, **My ASHA**, About. "My ASHA" shows the chosen village, its ASHA and availability, three big buttons (SOS, ask ASHA to visit home, help with a referral) and the latest requests. The household register (Visits) and the test tools are hidden.
+  - **ASHA account:** tabs Ask, Visits, Book, **Inbox** (with a count), About. Connect opens straight on the inbox; family-only pages are hidden.
+- `docs/connect_demo_setup.md`: how to make one account an ASHA and another a family and fill test requests.
+### Fixed
+- Worker and admin pages no longer crash before the first server reply.
+
 ## [1.18.0] - 2026-12-19
 ### Added
 - **Values from your question** on every result card (BP, temperature, weeks, age in days or months, Hb, MUAC, breathing rate, weight, sugar), also in English, Hindi and Telugu number words and digits, and stored in the decision log. Display only: the decision itself is unchanged.

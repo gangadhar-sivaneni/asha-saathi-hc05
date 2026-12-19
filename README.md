@@ -158,6 +158,18 @@ Android 8 or newer. Offline voice input needs Android 12+ with an on-device spee
 </p>
 </details>
 
+## New in 1.19: separate family and ASHA pages
+
+After sign-in the app shows what each person needs. The server decides the role: an account enrolled in `connect_staff` as ASHA is a worker; every other account is a family member.
+
+| | Family account | ASHA account |
+|---|---|---|
+| Tabs | Ask · Book · **My ASHA** · About | Ask · **Visits** · Book · **Inbox** · About |
+| Main page | *My ASHA*: my village, my ASHA and whether she is available, big buttons for **SOS**, **ask ASHA to visit home** and **help with a referral**, and the status of my requests | *Inbox*: requests from families in her villages, SOS first, with Acknowledge, Forward to backup, Mark assistance arranged, Close, and her availability |
+| Hidden | The household register (Visits) and test tools | Family-only pages |
+
+How a family reaches its ASHA: the family picks its village once; each request goes to that village's main ASHA (set by an administrator), and to the backup worker if she does not acknowledge in time. Set-up steps for a demo with one ASHA and one family account: [`connect_demo_setup.md`](FULL_CODE/docs/connect_demo_setup.md).
+
 ## New in 1.18: clearer Connect, account backup, friendlier import
 
 - **Values from your question:** the result card repeats the numbers the worker typed (for example *From your question: BP 150/100 · 32 weeks*), so she reads the protocol answer against her own readings. The decision is unchanged; the values are also saved in the decision log.

@@ -360,3 +360,11 @@ nav button[data-tab=connect]{position:relative} nav button{min-width:0}
 .cx-you {border-color:var(--teal); background:var(--mint)}
 .cx-youline {font-weight:600}
 #syncUser h4 {margin:16px 0 0}
+/* Family accounts see their own page only: no household register, no test tools. */
+body[data-role=citizen] [data-tab=visits], body[data-role=citizen] #about .inputs {display:none}
+.cx-asha {margin:10px 0; padding:12px 14px; border-radius:14px; background:var(--mint)}
+.cx-asha strong {font-size:1.1rem; color:var(--deep)}
+.cx-quick {display:grid; gap:10px; margin-top:12px}
+.cx-quick .btn {min-height:56px; font-size:1rem}
+.cx-guide summary {font-weight:600; cursor:pointer}
+.cx-guide ol {margin:8px 0 0; padding-left:20px; font-size:.9rem; line-height:1.45}

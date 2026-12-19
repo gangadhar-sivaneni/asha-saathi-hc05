@@ -33,7 +33,7 @@ export function mountConnect(opts) {
     opts.badge?.(n);
   }
   function reset(){
-    clearTimeout(poll);poll=null;generation++;page=0;displayLimit=30;failures=0;lastSnapshot='';lastChecked=0;nextDrainAt=0;drainErrors=0;view='requests'; owner=identity()?.uid??null;snap=null;busy=false;loading=false;notice='';message('');loc=null;seen=new Set();activeDraft=null;requestForm=null;
+    clearTimeout(poll);poll=null;generation++;page=0;displayLimit=30;failures=0;lastSnapshot='';lastChecked=0;nextDrainAt=0;drainErrors=0;view=''; owner=identity()?.uid??null;snap=null;busy=false;loading=false;notice='';message('');loc=null;seen=new Set();activeDraft=null;requestForm=null;
     accountStore=owner?store(owner):null;
     const uid=owner,gen=generation,storage=accountStore;
     drain=createOutboxDrainer({
@@ -42,8 +42,9 @@ export function mountConnect(opts) {
       remove:id=>{if(!storage.set('connect-outbox',(storage.get('connect-outbox',[])??[]).filter(x=>x.p_id!==id)))throw Error('Server confirmed request, but local storage could not be updated.');},
       active:()=>same(uid,gen),online:()=>navigator.onLine
     });
+    opts.onRole?.(owner?accountStore?.get('connect-role',null)??'citizen':null);
     updateBadge();render();
-    if(opened)start();
+    if(owner)start();
   }
   async function fetchState(force=false){
     const uid=owner,gen=generation;
@@ -64,6 +65,8 @@ export function mountConnect(opts) {
       const fingerprint=JSON.stringify(next),changed=fingerprint!==lastSnapshot;
       const oldVillages=JSON.stringify(snap?.villages??null);
       snap=next;lastSnapshot=fingerprint;
+      if(accountStore?.get('connect-role',null)!==next.role)accountStore?.set('connect-role',next.role);
+      opts.onRole?.(next.role);
       if(oldVillages!==JSON.stringify(next.villages??[]))accountStore?.set('connect-villages',next.villages??[]);
       const fresh=next.requests.filter(r=>r.assigned&&r.status==='routed'&&!seen.has(r.id));
       seen=new Set(next.requests.filter(r=>r.assigned&&r.status==='routed').map(r=>r.id));
@@ -96,23 +99,47 @@ export function mountConnect(opts) {
   }
   // Plain-language guide: who sees what in Connect. Shown on the home view and when signed out.
   const ROLE_NAME={citizen:'Family member',asha:'ASHA worker',anm:'ANM',coordinator:'PHC coordinator',admin:'Administrator'};
+  const STATE={available:'Available',busy:'On a visit',unavailable:'Unavailable',unknown:'Availability not reported'};
+  const FAMILY_STEPS=['Choose your village once on "My ASHA".','Tap SOS, "Ask ASHA to visit home" or "Help with a referral". Add a short note.','Your village\'s ASHA gets it in her inbox. Follow the status: sent to ASHA → ASHA saw it → help arranged → closed.'];
+  const WORKER_STEPS=['An administrator enrols your account as ASHA and gives you your villages.','"Inbox" lists requests from families in your villages, newest SOS first.','Tap Acknowledge, then "Assistance arranged", then Close. Set yourself "On a visit" when busy. If you do not acknowledge in time, your backup worker gets it.'];
+  // Plain-language guide. Signed out: both roles side by side. Signed in: only your own steps, folded away.
   function roleGuide(role){
-    const you=role?ROLE_NAME[role]??role:'Not signed in';
-    const col=(title,on,lines)=>el('div',{class:'cx-role'+(on?' cx-you':'')},el('h4',{},title+(on?' (you)':'')),el('ol',{},...lines.map(l=>el('li',{},l))));
     const worker=['asha','anm','coordinator'].includes(role);
-    return panel('How Connect works',para('You are using Connect as: '+you+'. Emergency calls (112, 108) always work, with or without an account.','cx-youline'),
-      el('div',{class:'cx-roles'},
-        col('For families',role==='citizen',['Sign in with any account.','Tap "Request help" and choose your village: SOS, home visit or referral.','Your village\'s ASHA gets it in her inbox. Watch the status in "Requests": routed → acknowledged → help arranged → closed.']),
-        col('For ASHA workers',worker,['An administrator first enrols your account as an ASHA and assigns your villages.','"Worker inbox" shows requests from families in your villages.','Tap Acknowledge, then Mark help arranged, then Close. If you do not acknowledge in time, the request moves to your backup worker.'])),
-      role==='admin'?para('Administrator: enrol workers and set each village\'s main and backup worker in "Administration".'):null);
+    const col=(title,lines)=>el('div',{class:'cx-role'},el('h4',{},title),el('ol',{},...lines.map(l=>el('li',{},l))));
+    if(!role)return panel('How Connect works',para('Families ask for help; ASHA workers receive and answer it. Emergency calls (112, 108) always work, with or without an account.','cx-youline'),
+      el('div',{class:'cx-roles'},col('For families (any account)',FAMILY_STEPS),col('For ASHA workers (enrolled by an admin)',WORKER_STEPS)));
+    return el('details',{class:'panel cx-panel cx-guide'},el('summary',{},'How this works for you · '+(ROLE_NAME[role]??role)),
+      el('ol',{},...(worker?WORKER_STEPS:role==='admin'?['Enrol workers and set each village\'s main and backup worker in "Administration".']:FAMILY_STEPS).map(l=>el('li',{},l))));
+  }
+  // Family home: one village, its ASHA, and three big buttons. Families never see the register or other families.
+  function home(){
+    const villages=snap?.villages??accountStore?.get('connect-villages',[])??[];
+    let homeId=accountStore?.get('connect-home-village','')??'';
+    if(!villages.some(v=>v.id===homeId))homeId=villages[0]?.id??'';
+    const sel=select('home',villages.map(v=>[v.id,v.name]),homeId);
+    sel.onchange=()=>{accountStore?.set('connect-home-village',sel.value);render();};
+    const v=villages.find(x=>x.id===homeId);
+    const quick=(kind,label,cls)=>btn(label,()=>{loc=null;activeDraft={kind,village:sel.value};requestForm=null;setView('new');},cls);
+    const latest=(snap?.requests??[]).filter(r=>r.mine).slice(0,3);
+    return el('div',{},panel('My ASHA',
+      villages.length?fld('My village',sel):para(snap?'No villages are set up yet. Ask your administrator.':'Loading… connect to the internet once.'),
+      v?el('div',{class:'cx-asha'},el('strong',{},v.primary_name??'No ASHA assigned yet'),
+        para(v.primary_name?'Your ASHA for '+v.name+' · '+(STATE[v.primary_state]??v.primary_state):'Requests wait until an ASHA is assigned to '+v.name+'.'),
+        v.contact?el('div',{class:'actions'},btn('Call ASHA',()=>dial(v.contact),'btn'),btn('SMS ASHA',()=>sms(v.contact))):null):null,
+      el('div',{class:'cx-quick'},quick('sos','SOS: urgent help','btn danger'),quick('visit','Ask ASHA to visit home','btn'),quick('referral','Help with a referral','btn ghost'))),
+      panel('My latest requests',...(latest.length?latest.map(card):[para('No requests yet.')]),latest.length?btn('All my requests',()=>setView('requests')):null),
+      roleGuide('citizen'));
   }
   function open(prefill=''){opened=true;if(owner!==(identity()?.uid??null))reset();if(prefill){loc=null;view='new';activeDraft={kind:'referral',note:prefill};requestForm=null;}render();start();}
   function render(){
     noticeEl.textContent=notice;
-    const roles=snap?.role??'citizen';
-    const entries=[['requests','Requests'],['new','Request help'],['family','Family'],['tools','Field tools'],['training','Training']];
-    if(['asha','anm','coordinator'].includes(roles))entries.splice(1,0,['worker','Worker inbox']);
-    if(roles==='admin')entries.push(['admin','Administration']);
+    const roles=snap?.role??accountStore?.get('connect-role',null)??'citizen';
+    const isWorker=['asha','anm','coordinator'].includes(roles);
+    const entries=!owner?[['requests','Overview'],['tools','Field tools'],['training','Training']]
+      :isWorker?[['worker','Inbox'],['tools','Field tools'],['training','Training']]
+      :roles==='admin'?[['admin','Administration'],['requests','Requests'],['new','Request help'],['tools','Field tools'],['training','Training']]
+      :[['home','My ASHA'],['new','Request help'],['requests','My requests'],['family','Family']];
+    if(!entries.some(([id])=>id===view))view=entries[0][0];
     nav.replaceChildren(...entries.map(([id,label])=>el('button',{type:'button',class:id===view?'selected':'',onclick:()=>setView(id),'aria-pressed':String(id===view)},label)));
     if(!owner){
       content.replaceChildren(roleGuide(null),panel('Connect your account',para('Sign in to send a request to a verified worker and track it. Emergency phone calls above do not require an account.'),btn('Sign in',openAccount,'btn'),btn('Explore training and field tools',()=>{view='training';render();})));
@@ -120,13 +147,14 @@ export function mountConnect(opts) {
       if(view==='tools')content.append(tools());
       return;
     }
+    if(view==='home'){content.replaceChildren(home());return;}
     if(view==='new'){if(!requestForm||!content.contains(requestForm))content.replaceChildren(newRequest());return;}
     if(view==='family'){content.replaceChildren(family());return;}
     if(view==='tools'){content.replaceChildren(tools());return;}
     if(view==='training'){content.replaceChildren(training());return;}
-    if(view==='admin'&&roles==='admin'){content.replaceChildren(admin());return;}
-    if(view==='worker'&&['asha','anm','coordinator'].includes(roles)){content.replaceChildren(worker());return;}
-    content.replaceChildren(roleGuide(roles),requests());
+    if(view==='admin'){content.replaceChildren(snap?admin():para('Loading…'));return;}
+    if(view==='worker'){content.replaceChildren(roleGuide(roles),snap?worker():para('Loading your inbox… connect to the internet once.'));return;}
+    content.replaceChildren(requests());
   }
   function pageControls(){
     const total=snap?.visible_total??0, current=snap?.page??0;
