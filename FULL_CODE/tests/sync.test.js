@@ -65,3 +65,17 @@ test('upload with nothing queued makes no request; a 401 from the table means si
   await assert.rejects(upload(cfg, spy(reply(401)), { access: 'A', expires: 10 ** 12 }, [rec], 0), { code: 'auth' });
   await assert.rejects(upload(cfg, spy(reply(400)), { access: 'A', expires: 10 ** 12 }, [rec], 0), { code: 'server' });
 });
+
+test('downloadAll pages through every row of this user; latestRegister asks for the newest backup only', async () => {
+  const { downloadAll, latestRegister } = await import('../core/sync.js');
+  const page = n => Array.from({ length: n }, (_, i) => ({ id: String(i) }));
+  const f = spy(reply(200, page(500)), reply(200, page(3)));
+  const rows = await downloadAll(cfg, f, { uid: 'u1', access: 'A' });
+  assert.equal(rows.length, 503);
+  assert.match(f.calls[0].url, /user_id=eq\.u1/); assert.match(f.calls[1].url, /offset=500/);
+  assert.equal(f.calls[0].init.headers.Authorization, 'Bearer A');
+  const g = spy(reply(200, [{ time: 't', item: '3 members', detail: 'member_id,dob\n' }]));
+  assert.equal((await latestRegister(cfg, g, { uid: 'u1', access: 'A' })).item, '3 members');
+  assert.match(g.calls[0].url, /kind=eq\.register_backup/); assert.match(g.calls[0].url, /limit=1/);
+  assert.equal(await latestRegister(cfg, spy(reply(200, [])), { uid: 'u1', access: 'A' }), null);
+});

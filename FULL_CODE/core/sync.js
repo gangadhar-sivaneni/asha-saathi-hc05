@@ -131,3 +131,23 @@ export async function downloadProgress(cfg,fetchFn,s,source) {
     if (part.length<250) return rows;
   }
 }
+
+// Everything this account has synced (all registers), newest last, for "Download my synced data".
+export async function downloadAll(cfg, fetchFn, s) {
+  const rows = [];
+  if (!s?.uid) return rows;
+  const params = new URLSearchParams({ select: 'id,time,source,kind,member_id,item,village,detail', user_id: 'eq.' + s.uid, order: 'time.asc,id.asc', limit: '500' });
+  for (;;) {
+    params.set('offset', String(rows.length));
+    const part = await call(cfg, fetchFn, '/rest/v1/field_records?' + params, { method: 'GET', headers: { Authorization: 'Bearer ' + s.access }, cache: 'no-store' });
+    if (!Array.isArray(part)) throw new SyncError('server');
+    rows.push(...part);
+    if (part.length < 500) return rows;
+  }
+}
+// The newest register backup of this account (kind "register_backup": the CSV is kept in detail), or null.
+export async function latestRegister(cfg, fetchFn, s) {
+  const params = new URLSearchParams({ select: 'time,item,detail', user_id: 'eq.' + s.uid, kind: 'eq.register_backup', order: 'time.desc', limit: '1' });
+  const part = await call(cfg, fetchFn, '/rest/v1/field_records?' + params, { method: 'GET', headers: { Authorization: 'Bearer ' + s.access }, cache: 'no-store' });
+  return Array.isArray(part) && part[0]?.detail ? part[0] : null;
+}

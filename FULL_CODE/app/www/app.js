@@ -5,8 +5,9 @@ import { EMPTY, checkedState, effects, libraryFrom, planAdd, remove, sameBook, s
 import { makeAssistant } from './core/pipeline.js';
 import { plain } from './core/answer.js';
 import { visitList, visRules, parseDate } from './core/visits.js';
-import { parseRegister, exportCSV, remainingRecords } from './core/csv.js';
-import { syncEnabled, signIn, signUp, upload, refresh, SyncError, beginAuth, completeAuth, logout, updatePassword, digest, progressKey, mergeProgress, downloadProgress } from './core/sync.js';
+import { readRegister, exportCSV, toCSV, remainingRecords } from './core/csv.js';
+import { readings } from './core/readings.js';
+import { syncEnabled, signIn, signUp, upload, refresh, downloadAll, latestRegister, SyncError, beginAuth, completeAuth, logout, updatePassword, digest, progressKey, mergeProgress, downloadProgress } from './core/sync.js';
 
 const $ = id => document.getElementById(id);
 // h('div', {class: 'x'}, 'text', child) -> element. textContent only: protocol text is never parsed as HTML.
@@ -318,6 +319,7 @@ function renderResult() {
   $('result').replaceChildren(h('div', { class: `card ${r.type.toLowerCase()}` },
     h('div', { class: 'cardHead' }, h('i', {}, icon({ ESCALATE: 'triangle-alert', REFUSED: 'stethoscope', EMPTY: 'book-open', ANSWER: 'shield-check' }[r.type])),
       h('h2', {}, t('head_' + r.type))),
+    r.values?.length && h('p', { class: 'values' }, h('strong', {}, t('fromQuestion') + ': '), r.values.join(' · ')),
     body,
     r.escalate && h('div', { class: 'calls' }, [108, 102].map(n =>
       h('a', { href: 'tel:' + n }, icon('phone'), t('call', { n })))),
@@ -333,6 +335,7 @@ $('askForm').addEventListener('submit', e => {
   const q = $('q').value.trim();
   if (!q) { $('q').focus(); return; }
   last = ask(q);
+  last.values = readings(q);
   // With no protocol on the phone a refusal would wrongly say "outside my book".
   if (last.type === 'REFUSED' && !data.sections.length) last = { ...last, type: 'EMPTY', reason: '' };
   audit(last, q);
@@ -580,12 +583,15 @@ $('regLoad').addEventListener('click', () => $('regFile').click());
 $('regFile').addEventListener('change', async () => {
   const file = $('regFile').files[0];
   $('regFile').value = '';
-  if (!file) return;
+  if (file) loadRegisterText(await file.text());
+});
+// Shared by file import and "Restore register from account". Bad rows are skipped and reported, not fatal.
+async function loadRegisterText(text) {
   const owner=epoch;
   $('regLoad').disabled = $('regReset').disabled = true;
   try {
-    const next = parseRegister(await file.text(), parseDate, data.vis);
-    if (owner!==epoch) return;
+    const { rows: next, skipped } = readRegister(text, parseDate, data.vis);
+    if (owner!==epoch) return false;
     const id='csv-'+await digest(JSON.stringify([session?.uid ?? 'guest',next]));
     if (owner!==epoch || !store.set('register',{id,rows:next})) return;
     importID=id;
@@ -593,16 +599,19 @@ $('regFile').addEventListener('change', async () => {
     cachedList = null;
     clearFilters();
     $('day').value = defaultDay();
-    $('regMsg').textContent = t('reg_ok', { n: custom.length });
-    fillVillages(); renderVisits(); document.querySelector('.data').open=false; schedule(0);
+    $('regMsg').textContent = t('reg_ok', { n: custom.length }) +
+      (skipped.length ? ' · ' + t('reg_skipped', { n: skipped.length, list: skipped.slice(0, 3).map(x => `row ${x.row}: ${x.field}`).join(', ') }) : '');
+    fillVillages(); renderVisits(); document.querySelector('.data').open=!!skipped.length; schedule(0);
+    return true;
   } catch (err) {
-    if(owner!==epoch)return;
+    if(owner!==epoch)return false;
     $('regMsg').textContent = err.row ? t('badRow',err) : t('reg_err');
     $('visitCsvState').textContent = $('regMsg').textContent;
+    return false;
   } finally {
     $('regLoad').disabled = $('regReset').disabled = false;
   }
-});
+}
 function openSaved() {
   const saved=store.get('register',null);
   if(custom || !saved?.rows?.length)return;
@@ -869,6 +878,43 @@ $('syUp').onclick=()=>authenticate('up');
 $('forgot').onclick=()=>authenticate('forgot');
 $('google').onclick=()=>authenticate('google');
 $('syOut').onclick=signOut;
+// ---- Account data: back up the loaded register, restore it on another phone, download everything synced.
+async function freshSession() {
+  if (session.expires - Date.now() < 90000) {
+    const f = await refresh(syncCfg, net, session);
+    if (f.uid !== session.uid) throw new SyncError('auth');
+    session = f; local.set(sessionKey, f);
+  }
+  return session;
+}
+async function accountTask(fn) {
+  if (!session) return;
+  const owner = epoch, buttons = ['syBackup', 'syRestore', 'syExport'].map($);
+  buttons.forEach(b => b.disabled = true); $('syData').textContent = t('sync_wait');
+  try { const msg = await fn(); if (owner === epoch) $('syData').textContent = msg; }
+  catch (e) { if (owner === epoch) $('syData').textContent = t(e.code === 'network' ? 'sync_err_net' : 'sync_err'); }
+  finally { buttons.forEach(b => b.disabled = false); }
+}
+$('syBackup').onclick = () => accountTask(async () => {
+  if (!custom) return t('needRegister');
+  const cols = [...new Set([...data.registerColumns, ...custom.flatMap(Object.keys)])];
+  const s = await freshSession();
+  await upload(syncCfg, net, s, [{ id: crypto.randomUUID(), time: new Date().toISOString(), source: importID, kind: 'register_backup',
+    member_id: '', item: `${custom.length} members`, village: '', detail: toCSV(custom, cols) }]);
+  return t('backupDone', { n: custom.length });
+});
+$('syRestore').onclick = () => accountTask(async () => {
+  const rec = await latestRegister(syncCfg, net, await freshSession());
+  if (!rec) return t('restoreNone');
+  return await loadRegisterText(rec.detail) ? t('restoreDone', { n: custom.length, time: new Date(rec.time).toLocaleString() }) : $('regMsg').textContent;
+});
+$('syExport').onclick = () => accountTask(async () => {
+  const rows = (await downloadAll(syncCfg, net, await freshSession()))
+    .map(r => r.kind === 'register_backup' ? { ...r, detail: `(register backup: ${r.item})` } : r);
+  if (!rows.length) return t('q_empty');
+  await sendCSV(exportCSV(rows, ['time', 'kind', 'source', 'member_id', 'item', 'village', 'detail', 'id']), 'asha-saathi-synced-data.csv');
+  return t('exportDone', { n: rows.length });
+});
 $('autoSync').onchange=()=>{
   store.set('auto',$('autoSync').checked);
   clearTimeout(timer);
@@ -965,15 +1011,15 @@ function renderAbout() {
 }
 
 // ---- Safety check and decision log (About). Both run on this phone only.
-const VERSION = '1.17.0';
-const AUDIT_COLS = ['time', 'version', 'decision', 'rules', 'signs', 'cited', 'question'];
+const VERSION = '1.18.0';
+const AUDIT_COLS = ['time', 'version', 'decision', 'rules', 'signs', 'values', 'cited', 'question'];
 const auditRows = () => store.get('audit', []);
 // Every red card and refusal is recorded (rule, signs found, section) so a reviewer can reproduce it. Never synced.
 function audit(r, question) {
   if (!r.escalate && !r.refused) return;
   const rows = auditRows();
   rows.push({ time: new Date().toISOString(), version: VERSION, decision: r.escalate ? 'REFER' : 'REFUSE',
-    rules: (r.rule_ids ?? []).join(' '), signs: r.signs || r.reason || '', cited: (r.cited ?? []).join(' '), question });
+    rules: (r.rule_ids ?? []).join(' '), signs: r.signs || r.reason || '', values: (r.values ?? []).join('; '), cited: (r.cited ?? []).join(' '), question });
   store.set('audit', rows.slice(-300));
   renderLog();
 }

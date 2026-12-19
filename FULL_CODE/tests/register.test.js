@@ -29,3 +29,15 @@ test('delivery confirmation retains later, duplicate and rechecked records',()=>
   assert.deepEqual(remainingRecords([b],[a]),[b]);
   assert.deepEqual(remainingRecords([b],[]),[b]);
 });
+
+test('forgiving import: friendly headers, semicolons, dates, yes/no, and bad rows skipped not fatal', async () => {
+  const { readRegister } = await import('../core/csv.js');
+  const text = 'Member ID;Village Name;Date of Birth;Pregnant;LMP;ANC visit dates\n' +
+    'A1;Amrapur;04/08/1996;Yes;20-Jun-2026;\nA2;Amrapur;31/02/2026;No;;\nA1;Amrapur;1990-01-01;no;;\nA3;Amrapur;1 Jan 2020;n;;\n';
+  const { rows, skipped } = readRegister(text, parseDate, vis);
+  assert.deepEqual(rows.map(r => [r.member_id, r.village, r.dob, r.pregnant ?? '', r.lmp_date ?? '']),
+    [['A1', 'Amrapur', '1996-08-04', 'Y', '2026-06-20'], ['A3', 'Amrapur', '2020-01-01', 'N', '']]);
+  assert.deepEqual(skipped, [{ row: 3, field: 'dob' }, { row: 4, field: 'member_id' }]);
+  assert.throws(() => readRegister('name,age\nx,1\n', parseDate, vis), /columns/);
+  assert.throws(() => readRegister('member_id,dob\nA,not-a-date\n', parseDate, vis), /rows/);
+});

@@ -94,6 +94,18 @@ export function mountConnect(opts) {
     };
     poll=setTimeout(tick,0);
   }
+  // Plain-language guide: who sees what in Connect. Shown on the home view and when signed out.
+  const ROLE_NAME={citizen:'Family member',asha:'ASHA worker',anm:'ANM',coordinator:'PHC coordinator',admin:'Administrator'};
+  function roleGuide(role){
+    const you=role?ROLE_NAME[role]??role:'Not signed in';
+    const col=(title,on,lines)=>el('div',{class:'cx-role'+(on?' cx-you':'')},el('h4',{},title+(on?' (you)':'')),el('ol',{},...lines.map(l=>el('li',{},l))));
+    const worker=['asha','anm','coordinator'].includes(role);
+    return panel('How Connect works',para('You are using Connect as: '+you+'. Emergency calls (112, 108) always work, with or without an account.','cx-youline'),
+      el('div',{class:'cx-roles'},
+        col('For families',role==='citizen',['Sign in with any account.','Tap "Request help" and choose your village: SOS, home visit or referral.','Your village\'s ASHA gets it in her inbox. Watch the status in "Requests": routed → acknowledged → help arranged → closed.']),
+        col('For ASHA workers',worker,['An administrator first enrols your account as an ASHA and assigns your villages.','"Worker inbox" shows requests from families in your villages.','Tap Acknowledge, then Mark help arranged, then Close. If you do not acknowledge in time, the request moves to your backup worker.'])),
+      role==='admin'?para('Administrator: enrol workers and set each village\'s main and backup worker in "Administration".'):null);
+  }
   function open(prefill=''){opened=true;if(owner!==(identity()?.uid??null))reset();if(prefill){loc=null;view='new';activeDraft={kind:'referral',note:prefill};requestForm=null;}render();start();}
   function render(){
     noticeEl.textContent=notice;
@@ -103,7 +115,7 @@ export function mountConnect(opts) {
     if(roles==='admin')entries.push(['admin','Administration']);
     nav.replaceChildren(...entries.map(([id,label])=>el('button',{type:'button',class:id===view?'selected':'',onclick:()=>setView(id),'aria-pressed':String(id===view)},label)));
     if(!owner){
-      content.replaceChildren(panel('Connect your account',para('Sign in to send a request to a verified worker and track it. Emergency phone calls above do not require an account.'),btn('Sign in',openAccount,'btn'),btn('Explore training and field tools',()=>{view='training';render();})));
+      content.replaceChildren(roleGuide(null),panel('Connect your account',para('Sign in to send a request to a verified worker and track it. Emergency phone calls above do not require an account.'),btn('Sign in',openAccount,'btn'),btn('Explore training and field tools',()=>{view='training';render();})));
       if(view==='training')content.append(training());
       if(view==='tools')content.append(tools());
       return;
@@ -114,7 +126,7 @@ export function mountConnect(opts) {
     if(view==='training'){content.replaceChildren(training());return;}
     if(view==='admin'&&roles==='admin'){content.replaceChildren(admin());return;}
     if(view==='worker'&&['asha','anm','coordinator'].includes(roles)){content.replaceChildren(worker());return;}
-    content.replaceChildren(requests());
+    content.replaceChildren(roleGuide(roles),requests());
   }
   function pageControls(){
     const total=snap?.visible_total??0, current=snap?.page??0;
@@ -132,7 +144,7 @@ export function mountConnect(opts) {
       box.append(el('div',{class:'cx-request pending'},el('strong',{},pendingLabel),para(r.p_kind+' · '+r.p_village+(expired?' · expired; review before resending':'')),btn('Remove local pending copy',()=>{setOutbox(outbox().filter(x=>x.p_id!==r.p_id));render();}),expired?btn('Review as new',()=>{activeDraft={kind:r.p_kind,village:r.p_village,note:r.p_note,contact:r.p_contact,landmark:r.p_landmark};requestForm=null;setView('new');}):null));
     }
     const mine=(snap?.requests??[]).filter(r=>r.mine);
-    if(snap?.visible_total>snap.requests.length)box.append(para('Showing '+snap.requests.length+' of '+snap.visible_total+' visible requests, active cases first. Use the page controls for additional records.'));
+    if(snap&&snap.visible_total>snap.requests.length)box.append(para('Showing '+snap.requests.length+' of '+snap.visible_total+' visible requests, active cases first. Use the page controls for additional records.'));
     if(!mine.length&&snap)box.append(para('No requests yet.'));
     box.append(...mine.slice(0,displayLimit).map(card),pageControls()??'');if(mine.length>displayLimit)box.append(btn('Show more requests',()=>{displayLimit+=30;render();}));return box;
   }
@@ -189,7 +201,7 @@ export function mountConnect(opts) {
     const box=panel(snap.role==='coordinator'||snap.role==='anm'?'PHC coordination':'Worker inbox',para('Your verified account · '+snap.staff?.display_name),el('div',{class:'cx-stats'},...counts),fld('Availability (reported by you)',availability),btn('Save availability',()=>mutate('connect_availability',{p_state:availability.value},'Availability updated.')),push,para('Foreground updates work while this app is open. Background notifications require Firebase and the server dispatcher.'),...rows.slice(0,displayLimit).map(card));
     box.append(pageControls()??'');
     if(rows.length>displayLimit)box.append(btn('Show more requests',()=>{displayLimit+=30;render();}));
-    if(snap?.visible_total>snap.requests.length)box.append(para('Large inbox: active cases appear first. Counts cover every visible record.'));
+    if(snap&&snap.visible_total>snap.requests.length)box.append(para('Large inbox: active cases appear first. Counts cover every visible record.'));
     if(!rows.length)box.append(para('No assigned requests.'));
     return box;
   }

@@ -158,6 +158,13 @@ Android 8 or newer. Offline voice input needs Android 12+ with an on-device spee
 </p>
 </details>
 
+## New in 1.18: clearer Connect, account backup, friendlier import
+
+- **Values from your question:** the result card repeats the numbers the worker typed (for example *From your question: BP 150/100 · 32 weeks*), so she reads the protocol answer against her own readings. The decision is unchanged; the values are also saved in the decision log.
+- **Account data:** signed-in workers can back up the loaded register to their account, restore it on another phone (ticks come back with the next sync) and download everything they have synced as CSV.
+- **Connect guide:** a short "How Connect works" panel shows what a family does (sign in, request help, follow the status) and what an ASHA does (enrolled by an admin, inbox, acknowledge, arrange, close; backup takes over if she does not acknowledge in time), and which role you are.
+- **Register import:** accepts friendlier headers, semicolon or tab files, dates like 18/12/2026 or 18-Dec-2026 and Yes/No words, and skips bad rows with a list instead of rejecting the file.
+
 ## New in 1.17: proof you can check on the phone
 
 - **Safety check (About tab).** One button runs 290 saved questions on the phone itself, offline: 160 danger reports that must be referred, 100 routine questions that must not be, and 30 out-of-scope questions that must be refused. It shows the result (for example *290 of 290 checks passed in 2.4 s*) and fingerprints of the danger rules and of the protocol book in use, so a judge or supervisor can confirm in seconds that the safety layer on this device is intact, including after protocols were changed. The same 290 cases run in `npm test` (`tests/selftest.test.js`).

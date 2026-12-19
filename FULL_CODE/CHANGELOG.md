@@ -2,6 +2,16 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com). Versions are the Android `versionName`.
 
+## [1.18.0] - 2026-12-19
+### Added
+- **Values from your question** on every result card (BP, temperature, weeks, age in days or months, Hb, MUAC, breathing rate, weight, sugar), also in English, Hindi and Telugu number words and digits, and stored in the decision log. Display only: the decision itself is unchanged.
+- **Account data** (account panel, when signed in): *Back up register* stores the loaded register in your account, *Restore register* brings it back on another phone (your visit ticks return with the next sync), *Download my synced data* exports every synced record as CSV.
+- **Connect: "How Connect works"** guide at the top, showing what families and ASHA workers each do and which role you are signed in as.
+### Changed
+- **Register import is forgiving:** header spellings like "Member ID" or "Date of birth", semicolon or tab separators, dates such as 18/12/2026 or 18-Dec-2026, Yes/No words. Bad rows are skipped and listed (row and column) instead of rejecting the whole file.
+### Fixed
+- Connect crashed while signed in before the first server reply (no data yet).
+
 ## [1.17.0] - 2026-12-19
 ### Added
 - About → **Safety check**: runs 290 saved danger, routine and out-of-scope questions on the phone (offline) and shows pass/fail, time taken and fingerprints of the rules and protocol book. The same cases are a unit test (`tests/selftest.test.js`), built into the app by `scripts/selftest_cases.js`.
