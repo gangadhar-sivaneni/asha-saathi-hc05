@@ -1011,7 +1011,7 @@ function renderAbout() {
 }
 
 // ---- Safety check and decision log (About). Both run on this phone only.
-const VERSION = '1.19.0';
+const VERSION = '1.19.1';
 const AUDIT_COLS = ['time', 'version', 'decision', 'rules', 'signs', 'values', 'cited', 'question'];
 const auditRows = () => store.get('audit', []);
 // Every red card and refusal is recorded (rule, signs found, section) so a reviewer can reproduce it. Never synced.

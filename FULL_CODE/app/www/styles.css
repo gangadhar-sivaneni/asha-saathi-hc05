@@ -368,3 +368,5 @@ body[data-role=citizen] [data-tab=visits], body[data-role=citizen] #about .input
 .cx-quick .btn {min-height:56px; font-size:1rem}
 .cx-guide summary {font-weight:600; cursor:pointer}
 .cx-guide ol {margin:8px 0 0; padding-left:20px; font-size:.9rem; line-height:1.45}
+details.cx-panel {display:block}
+details.cx-panel>summary {padding:2px 0}

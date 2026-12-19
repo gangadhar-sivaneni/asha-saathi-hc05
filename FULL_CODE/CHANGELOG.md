@@ -2,6 +2,10 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com). Versions are the Android `versionName`.
 
+## [1.19.1] - 2026-12-19
+### Fixed
+- Family and ASHA pages: the "How this works" box overflowed its card, so the bottom of the page was cut off behind the tab bar.
+
 ## [1.19.0] - 2026-12-19
 ### Added
 - **Separate family and ASHA experiences** after sign-in, decided by the server role:
