@@ -1,4 +1,4 @@
-import { meaningsOf, normalize, tokenize } from './text.js';
+import { meaningsOf, negatedAt, normalize, tokenize } from './text.js';
 import { asksAbout, matchRules } from './rules.js';
 import { buildIndex, buildExamples, retrieve, STOP } from './retrieve.js';
 import { extract } from './answer.js';
@@ -295,9 +295,14 @@ export function makeAssistant({ sections, escalation: builtIn, baseline, lexicon
     // focus = the clause that asks: the last one with "?" or a question word, else the last clause.
     const asks = clauses.filter(c => c.includes('?') || ASK.test(c));
     const focus = searchTerms(normalize((asks.length ? asks : clauses).pop() ?? '', synonyms).tokens);
-    const terms = searchTerms(norm.tokens);
+    let terms = searchTerms(norm.tokens);
     // A short name in capitals (JE, HPV, JSSK) is what the question is about, wherever it stands in the sentence.
     for (const name of String(question).match(/\b[A-Z]{2,5}\b/g) ?? []) if (!PEOPLE.has(name)) focus.push(...searchTerms([name.toLowerCase()]));
+    // A sign the worker says is absent ("bleeding nahi hai", "no fever") is not her topic: keep it out of the book search
+    // (only symptom words, so "doodh nahi pee raha" still searches doodh). The danger rules above judge negation themselves.
+    const t = norm.tokens, said = new Set(t.filter((w, i) => !negatedAt(t, i + 1) && t[i - 1] !== 'no'));
+    const denied = new Set(searchTerms(t.filter((w, i) => SYMPTOM.test(w) && !said.has(w))));
+    if (denied.size && terms.some(w => !denied.has(w))) { terms = terms.filter(w => !denied.has(w)); focus.splice(0, focus.length, ...focus.filter(w => !denied.has(w))); }
     if (terms.includes('hb')) {
       const followUp = terms.some(w => ['dobara','retest','repeat','goli','treatment','ilaj','ilaaj','karna','sudhar'].includes(w));
       terms.push(followUp ? 'treatment' : 'haemoglobin');

@@ -2,6 +2,11 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com). Versions are the Android `versionName`.
 
+## [1.19.2] - 2026-12-19
+### Fixed
+- A question that says a sign is absent ("bleeding nahi hai, 3rd ANC kab hota hai?", "no bleeding. when is the 3rd ANC visit?") is answered from the section it asks about (ANC-1.2) instead of quoting the bleeding danger section. Danger checks are unchanged: a present sign is still referred.
+- The decision-log hint said "use fictional data only", which the app's wording check forbids; it now says not to enter real patient data, in all five languages.
+
 ## [1.19.1] - 2026-12-19
 ### Fixed
 - Family and ASHA pages: the "How this works" box overflowed its card, so the bottom of the page was cut off behind the tab bar.

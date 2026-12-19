@@ -43,6 +43,10 @@ Update this at the end of every session (see `AGENTS.md`). Newest handoff at the
 
 ## Handoff log
 
+### 2026-12-19 IST — negated signs in the book search, 1.19.2
+
+`core/pipeline.js`: symptom words the question denies (`negatedAt`, or "no" before) are left out of the book search, so "bleeding nahi hai, 3rd ANC kab hota hai?" cites ANC-1.2 instead of ESC-2.1. Danger matching untouched. `app/www/strings.json`: logHelp no longer says "fictional" (failing e2e wording check since 1.17.0). Measured after: `npm test` 73/73 (new test in tests/safety.test.js), e2e 41/41, `npm run score:dev` 1.0000 gate PASS, `score:blind` 211 cases 1.000/1.000/1.000, holdout3 and holdout identical before and after (holdout: citation 0.760, key facts 0.708), `score:danger` 0 missed on all sets, 200 submitted answers unchanged.
+
 ### 2026-12-19 IST — ASHA Connect live check, 1.16.1
 
 User ran `docs/connect_setup.sql`. All 7 Connect RPCs now exist and refuse signed-out callers (401 / 42501); the push RPCs are absent because `connect_push.sql` is optional and not run. Scores unchanged: `npm run score:dev` 1.0000 (gate PASS), `score:blind` 211 cases refusal/citation/facts 1.000, `score:holdout` recall 1.000 / false 0.047. Guest Connect checked in the browser: emergency calls, Field tools (2,234 members → 346 pending, 28 high priority, lookup, village workload), household QR decoded by an independent spec reader (format L/mask 0, payload matches), Training. Fixed: guest training progress never counted and the counter did not refresh. Signed-in flows (requests, routing, family, admin, availability) not yet exercised: they need test accounts and an admin bootstrap.

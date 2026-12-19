@@ -87,3 +87,13 @@ test('explicit absent breathing takes precedence in each input language', {skip}
   assert.equal(schedule.cited[0],'IMM-2.2');
   assert.match(schedule.text,/6 weeks.*10 weeks.*14 weeks/s);
 });
+
+test('a sign said to be absent does not pull the answer to its danger section', {skip}, () => {
+  for (const q of ['bleeding nahi hai, 3rd ANC kab hota hai?', 'no bleeding. when is the 3rd ANC visit?']) {
+    const r = ask(q);
+    assert.equal(r.type, 'ANSWER', q);
+    assert.deepEqual(r.cited, ['ANC-1.2'], q);
+  }
+  // Still referred when the sign is present.
+  assert.equal(ask('bleeding ho raha hai, 3rd ANC kab hai?').type, 'ESCALATE');
+});
