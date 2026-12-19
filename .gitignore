@@ -20,3 +20,4 @@ FULL_CODE/docs/CHATGPT_CONTEXT.md
 # optional cloud sync: your own Supabase URL + anon key stay local
 FULL_CODE/sync.config.json
 FULL_CODE/app/www/sync-config.json
+FULL_CODE/app/www/selftest.json

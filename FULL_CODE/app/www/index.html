@@ -234,6 +234,21 @@
       <div id="stats" class="stats"></div>
       <p class="note"><svg aria-hidden="true"><use href="#i-shield-check"/></svg><span><span data-t="note"></span></span></p>
       <dl id="facts" class="panel"></dl>
+      <section class="panel proof" id="safety">
+        <h3 data-t="safeTitle"></h3>
+        <p class="meta" data-t="safeHelp"></p>
+        <div class="proofActions"><button id="safeRun" data-t="safeRun"></button></div>
+        <p id="safeResult" role="status"></p>
+        <ul id="safeFails"></ul>
+        <p class="meta" id="safePrint"></p>
+      </section>
+      <section class="panel proof" id="decisionLog">
+        <h3 data-t="logTitle"></h3>
+        <p class="meta" data-t="logHelp"></p>
+        <p id="logCount" role="status"></p>
+        <div id="logList"></div>
+        <div class="proofActions"><button id="logExport" data-t="logExport"></button><button id="logClear" data-t="logClear" class="danger"></button></div>
+      </section>
       <details class="inputs">
         <summary><svg aria-hidden="true"><use href="#i-clipboard-list"/></svg><span data-t="files"></span></summary>
         <p class="meta" data-t="fileHelp"></p>

@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { load, CODE } from './lib.js';
+import { selftestCases } from './selftest_cases.js';
 
 const www = join(CODE, 'app', 'www');
 mkdirSync(join(www, 'core'), { recursive: true });
@@ -21,6 +22,7 @@ bundle.registerColumns = Object.keys(register[0]);
 delete bundle.register;
 bundle.vis = JSON.parse(readFileSync(join(CODE, 'rules', 'vis_rules.json'), 'utf8')); // built-in defaults; the app reads the tables of the user's own VIS document
 writeFileSync(join(www, 'bundle.json'), JSON.stringify({ built_at: new Date().toISOString(), ...bundle }));
+writeFileSync(join(www, 'selftest.json'), JSON.stringify(selftestCases(CODE))); // cases for About → Safety check
 console.log(`app/www ready: default book of ${bundle.sections.length} sections, no household rows, ${bundle.escalation.length} built-in danger rules`);
 
 // Optional cloud sync: ship the user's own Supabase URL + anon key if they created sync.config.json (git-ignored).

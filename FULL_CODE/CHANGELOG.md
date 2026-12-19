@@ -2,6 +2,11 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com). Versions are the Android `versionName`.
 
+## [1.17.0] - 2026-12-19
+### Added
+- About → **Safety check**: runs 290 saved danger, routine and out-of-scope questions on the phone (offline) and shows pass/fail, time taken and fingerprints of the rules and protocol book. The same cases are a unit test (`tests/selftest.test.js`), built into the app by `scripts/selftest_cases.js`.
+- About → **Decision log**: every referral and refusal is recorded locally with rule IDs, signs, cited section, version and question; view the latest, export as CSV, or clear. Not synced; latest 300 kept.
+
 ## [1.16.1] - 2026-12-19
 ### Fixed
 - Connect → Training: progress is now counted without an account (kept for the session) and the counter updates as soon as an answer is chosen.

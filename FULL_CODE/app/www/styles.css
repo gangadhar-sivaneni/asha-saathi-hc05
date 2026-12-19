@@ -59,7 +59,7 @@ nav button[aria-selected=true] svg {fill:#bfe6d9}
 .btn.soft {background:var(--mint); color:var(--deep)}
 .btn.ghost {background:var(--paper); color:var(--brand); box-shadow:inset 0 0 0 1px var(--field)}
 .btn svg,.calls svg {width:18px; height:18px}
-.actions,.fileActions {display:flex; flex-wrap:wrap; gap:8px; margin:12px 0}
+.actions,.fileActions,.proofActions {display:flex; flex-wrap:wrap; gap:8px; margin:12px 0}
 .actions .btn {flex:1 1 150px}
 .lineHead {display:flex; align-items:center; justify-content:space-between; gap:12px; margin:4px 0}
 .lineHead button {display:flex; align-items:center; gap:2px; color:var(--brand); font-size:.875rem; text-align:right}
@@ -256,7 +256,7 @@ th {background:var(--mint)}
 dt {font-size:.82rem; color:var(--muted)}
 dd {font-weight:500; overflow-wrap:anywhere}
 .inputs {margin:16px 0; padding:0 16px}
-.fileActions button,#batchFilter {flex:1 1 130px; padding:8px 12px; border-radius:12px; background-color:var(--mint); color:var(--deep)}
+.fileActions button,.proofActions button,#batchFilter {flex:1 1 130px; padding:8px 12px; border-radius:12px; background-color:var(--mint); color:var(--deep)}
 #batchFilter {width:100%; margin:6px 0}
 #batchList {max-height:44vh; overflow:auto; margin-bottom:12px}
 #batchList button {display:block; width:100%; padding:12px 4px; border-top:1px solid var(--line); text-align:left; font-weight:400}
@@ -345,3 +345,10 @@ dd {font-weight:500; overflow-wrap:anywhere}
 nav button[data-tab=connect]{position:relative} nav button{min-width:0}
 #connect .actions{flex-wrap:wrap;gap:8px}#connect .btn{white-space:normal;min-height:44px}
 .cx-qr{display:block;max-width:100%;height:auto;margin:8px auto;image-rendering:pixelated}
+.proof {padding:14px 16px; margin-top:12px}
+.proof h3 {margin:0 0 6px; font-size:1.05rem}
+#safeResult:not(:empty),#logCount {font-weight:600; margin:8px 0}
+#safeFails {margin:4px 0 8px; padding-left:20px; font-size:.85rem; color:var(--red)}
+#logList p {margin:6px 0; font-size:.85rem}
+#logList small {display:block; color:var(--muted)}
+.proofActions .danger {color:var(--red)}

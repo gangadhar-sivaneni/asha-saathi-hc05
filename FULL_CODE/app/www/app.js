@@ -335,6 +335,7 @@ $('askForm').addEventListener('submit', e => {
   last = ask(q);
   // With no protocol on the phone a refusal would wrongly say "outside my book".
   if (last.type === 'REFUSED' && !data.sections.length) last = { ...last, type: 'EMPTY', reason: '' };
+  audit(last, q);
   times.unshift(last.latency_ms);
   times.length = Math.min(times.length, 10);
   renderResult();
@@ -949,7 +950,7 @@ function renderAbout() {
   const mid = Math.floor(sorted.length / 2);
   const med = sorted.length ? ((sorted[mid] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2).toFixed(1) : '-';
   const facts = [
-    ['version', '1.16.1'],
+    ['version', VERSION],
     ['ab_net', t('ab_net_v')], ['ab_model', t('ab_model_v')],
     ['ab_refusal', data.refusal.length],
     ['ab_register', register().length], ['ab_start', `${startupMs.toFixed(1)} ms`],
@@ -958,7 +959,67 @@ function renderAbout() {
   $('stats').replaceChildren(...[['ab_docs', topics.length], ['ab_sections', data.sections.length], ['ab_rules', data.escalation.length + ask.edition.signs.length]]
     .map(([k, v]) => h('p', {}, h('strong', {}, String(v)), t(k))));
   $('facts').replaceChildren(...facts.map(([k, v]) => h('div', {}, h('dt', {}, t(k)), h('dd', {}, String(v)))));
+  renderLog();
+  $('safePrint').textContent = '';
+  $('safeResult').textContent = '';
 }
+
+// ---- Safety check and decision log (About). Both run on this phone only.
+const VERSION = '1.17.0';
+const AUDIT_COLS = ['time', 'version', 'decision', 'rules', 'signs', 'cited', 'question'];
+const auditRows = () => store.get('audit', []);
+// Every red card and refusal is recorded (rule, signs found, section) so a reviewer can reproduce it. Never synced.
+function audit(r, question) {
+  if (!r.escalate && !r.refused) return;
+  const rows = auditRows();
+  rows.push({ time: new Date().toISOString(), version: VERSION, decision: r.escalate ? 'REFER' : 'REFUSE',
+    rules: (r.rule_ids ?? []).join(' '), signs: r.signs || r.reason || '', cited: (r.cited ?? []).join(' '), question });
+  store.set('audit', rows.slice(-300));
+  renderLog();
+}
+function renderLog() {
+  const rows = auditRows();
+  $('logCount').textContent = rows.length ? t('logCount', { n: rows.length }) : t('logEmpty');
+  $('logExport').disabled = $('logClear').disabled = !rows.length;
+  $('logList').replaceChildren(...rows.slice(-5).reverse().map(r =>
+    h('p', {}, h('strong', {}, `${t(r.decision === 'REFER' ? 'logRefer' : 'logRefuse')} · ${r.rules || '-'}`),
+      h('small', {}, [new Date(r.time).toLocaleString(), r.cited, r.signs].filter(Boolean).join(' · ')))));
+}
+$('logExport').onclick = async () => {
+  try { await sendCSV(exportCSV(auditRows(), AUDIT_COLS), 'asha-saathi-decision-log.csv'); }
+  catch (err) { if (err.name !== 'AbortError') notify('shareError'); }
+};
+$('logClear').onclick = async () => {
+  const n = auditRows().length, owner = epoch;
+  if (!n || !await confirmSheet(t('logClearConfirm', { n }), t('logClear'), true) || owner !== epoch) return;
+  if (store.set('audit', null)) renderLog();
+};
+let safeCases = null, safeRunning = false;
+async function safetyFingerprints() {
+  const short = async x => (await digest(JSON.stringify(x))).slice(0, 12);
+  return t('safePrint', { v: VERSION, a: await short([data.escalation, data.refusal]), b: await short(data.sections.map(s => [s.id, s.text])) });
+}
+$('safeRun').onclick = async () => {
+  if (safeRunning) return;
+  safeRunning = true; $('safeRun').disabled = true; $('safeFails').replaceChildren();
+  const owner = epoch;
+  try {
+    safeCases ??= await fetch('selftest.json').then(r => r.json());
+    const bad = [], t0 = performance.now();
+    for (let i = 0; i < safeCases.length; i++) {
+      const [text, want] = safeCases[i], r = ask(text);
+      if (want === 'E' ? !r.escalate : want === 'N' ? r.escalate : !r.refused) bad.push([text, want]);
+      if (i % 20 === 0) { $('safeResult').textContent = t('safeRunning', { done: i, n: safeCases.length }); await new Promise(res => setTimeout(res, 0)); }
+      if (owner !== epoch) return;
+    }
+    const sec = ((performance.now() - t0) / 1000).toFixed(1);
+    $('safeResult').textContent = t('safeResult', { ok: safeCases.length - bad.length, n: safeCases.length, sec });
+    $('safeFails').replaceChildren(...(bad.length ? [h('li', {}, t('safeFailHead'))] : []),
+      ...bad.slice(0, 5).map(([text, want]) => h('li', {}, `${text.slice(0, 80)} (${t('safe' + want)})`)));
+    $('safePrint').textContent = await safetyFingerprints();
+  } catch { $('safeResult').textContent = t('batchInvalid'); }
+  finally { safeRunning = false; $('safeRun').disabled = false; }
+};
 
 // A question file is checked in memory only. Its questions are never queued or saved.
 let results = [], busy = false, state = '';

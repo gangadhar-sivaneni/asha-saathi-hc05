@@ -158,6 +158,11 @@ Android 8 or newer. Offline voice input needs Android 12+ with an on-device spee
 </p>
 </details>
 
+## New in 1.17: proof you can check on the phone
+
+- **Safety check (About tab).** One button runs 290 saved questions on the phone itself, offline: 160 danger reports that must be referred, 100 routine questions that must not be, and 30 out-of-scope questions that must be refused. It shows the result (for example *290 of 290 checks passed in 2.4 s*) and fingerprints of the danger rules and of the protocol book in use, so a judge or supervisor can confirm in seconds that the safety layer on this device is intact, including after protocols were changed. The same 290 cases run in `npm test` (`tests/selftest.test.js`).
+- **Decision log (About tab).** Every red card and every refusal is recorded on the phone with the rule IDs that fired, the danger signs found, the protocol section cited, the app version and the question. A Medical Officer can review the latest entries on screen or export them as CSV. It never syncs, keeps the latest 300 entries and can be cleared.
+
 ## New in 1.16: ASHA Connect (optional)
 
 A fifth tab, **Connect**, links households with verified care workers. It is a pilot for **synthetic training data only**, not an ambulance dispatch service. The question engine, danger rules, visit list and `submission/` are unchanged, and the evaluator scores stay at 1.0000.
